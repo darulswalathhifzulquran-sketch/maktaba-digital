@@ -1,0 +1,37 @@
+from rest_framework import serializers
+from .models import Author,Category,Book,Edition,Volume,Chapter,Page,Bookmark,Note
+class AuthorSerializer(serializers.ModelSerializer):
+    class Meta: model=Author;fields=['id','name_ar','name_en','death_year_ah','biography']
+class CategorySerializer(serializers.ModelSerializer):
+    class Meta: model=Category;fields=['id','name_ar','name_en','slug','parent']
+class EditionSerializer(serializers.ModelSerializer):
+    class Meta: model=Edition;fields=['id','book','name','publisher','editor','year','verified','source_url']
+class PageSerializer(serializers.ModelSerializer):
+    class Meta: model=Page;fields=['id','volume','chapter','number','display_label','text_ar']
+class ChapterSerializer(serializers.ModelSerializer):
+    class Meta: model=Chapter;fields=['id','parent','title_ar','order']
+class VolumeSerializer(serializers.ModelSerializer):
+    chapters=ChapterSerializer(many=True,read_only=True)
+    class Meta: model=Volume;fields=['id','number','title','chapters']
+class EditionDetailSerializer(EditionSerializer):
+    volumes=VolumeSerializer(many=True,read_only=True)
+    class Meta(EditionSerializer.Meta): fields=EditionSerializer.Meta.fields+['volumes']
+class BookSerializer(serializers.ModelSerializer):
+    author=AuthorSerializer(read_only=True)
+    categories=CategorySerializer(many=True,read_only=True)
+    class Meta: model=Book;fields=['id','title_ar','title_en','slug','author','categories','description','cover_url']
+class BookDetailSerializer(BookSerializer):
+    editions=EditionDetailSerializer(many=True,read_only=True)
+    class Meta(BookSerializer.Meta): fields=BookSerializer.Meta.fields+['editions']
+class BookmarkSerializer(serializers.ModelSerializer):
+    user=serializers.HiddenField(default=serializers.CurrentUserDefault())
+    class Meta: model=Bookmark;fields=['id','user','page','label','created_at'];read_only_fields=['created_at']
+    def validate_page(self,page):
+        if page.volume.edition.book.status!='published' or not page.volume.edition.verified: raise serializers.ValidationError('Unavailable book')
+        return page
+class NoteSerializer(serializers.ModelSerializer):
+    user=serializers.HiddenField(default=serializers.CurrentUserDefault())
+    class Meta: model=Note;fields=['id','user','page','text','selected_text','created_at'];read_only_fields=['created_at']
+    def validate_page(self,page):
+        if page.volume.edition.book.status!='published' or not page.volume.edition.verified: raise serializers.ValidationError('Unavailable book')
+        return page

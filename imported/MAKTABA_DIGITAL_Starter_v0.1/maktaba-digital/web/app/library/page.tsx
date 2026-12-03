@@ -1,0 +1,145 @@
+
+import Link from "next/link";
+import { getJson, Paginated, Book } from "@/lib/api";
+import styles from "./library.module.css";
+
+export default async function Library({
+  searchParams,
+}: {
+  searchParams: Promise<{ page?: string; category?: string }>;
+}) {
+  const params = await searchParams;
+  let data: Paginated<Book> | null = null;
+
+  try {
+    data = await getJson<Paginated<Book>>(
+      `/books/?page=${encodeURIComponent(params.page || "1")}`
+    );
+  } catch {
+    // Keep the library accessible when the API is unavailable.
+  }
+
+  let books = data?.results || [];
+
+  if (params.category) {
+    books = books.filter((book) =>
+      book.categories.some(
+        (category) => category.slug === params.category
+      )
+    );
+  }
+
+  const currentPage = Math.max(1, Number(params.page) || 1);
+
+  const pageHref = (page: number) => {
+    const query = new URLSearchParams();
+    query.set("page", String(page));
+
+    if (params.category) {
+      query.set("category", params.category);
+    }
+
+    return `/library?${query.toString()}`;
+  };
+
+  return (
+    <main className={styles.library}>
+      <section className={styles.hero}>
+        <p className={styles.eyebrow}>
+          MAKTABA DIGITAL · ISLAMIC KNOWLEDGE LIBRARY
+        </p>
+
+        <h1 className={styles.title}>
+          Explore the Library
+        </h1>
+
+        <div className={styles.arabicTitle} lang="ar" dir="rtl">
+          المكتبة الإسلامية
+        </div>
+
+        <p className={styles.description}>
+          Discover classical Islamic books in a beautifully
+          organized digital library. Read, explore, and
+          continue your journey of knowledge.
+        </p>
+      </section>
+
+      <section className={styles.content}>
+        <div style={{ marginBottom: 28 }}>
+          <h2 style={{ fontSize: 25, fontWeight: 700 }}>
+            Discover Books
+          </h2>
+
+          <p style={{ color: "#667784", marginTop: 8 }}>
+            Explore our collection of Islamic literature.
+          </p>
+        </div>
+
+        <div className={styles.bookGrid}>
+          {books.map((book) => (
+            <Link
+              href={`/library/${book.slug}`}
+              key={book.id}
+              className={styles.bookCard}
+            >
+              <div className={styles.bookCover}>
+                <span
+                  style={{
+                    fontFamily: '"Amiri", serif',
+                    fontSize: 30,
+                    lineHeight: 1.6,
+                  }}
+                  lang="ar"
+                  dir="rtl"
+                >
+                  {book.title_ar}
+                </span>
+              </div>
+
+              <h3 className={styles.bookTitle} lang="ar">
+                {book.title_ar}
+              </h3>
+
+              <p className={styles.author} lang="ar">
+                {book.author.name_ar}
+              </p>
+
+              <span className={styles.openBook}>
+                Explore Book →
+              </span>
+            </Link>
+          ))}
+        </div>
+
+        {!books.length && (
+          <p className={styles.empty}>
+            No published books found in this collection.
+          </p>
+        )}
+
+        <nav
+          className={styles.pagination}
+          aria-label="Library pagination"
+        >
+          {data?.previous && currentPage > 1 && (
+            <Link
+              className={styles.pageButton}
+              href={pageHref(currentPage - 1)}
+            >
+              ← Previous
+            </Link>
+          )}
+
+          {data?.next && (
+            <Link
+              className={styles.pageButton}
+              href={pageHref(currentPage + 1)}
+            >
+              Next →
+            </Link>
+          )}
+        </nav>
+      </section>
+    </main>
+  );
+}

@@ -1,0 +1,118 @@
+from django.db.models import Q
+from django.http import FileResponse, Http404
+from django.shortcuts import get_object_or_404
+from rest_framework import viewsets,permissions,filters,generics
+from rest_framework.pagination import PageNumberPagination
+from rest_framework.decorators import action
+from rest_framework.response import Response
+from rest_framework.views import APIView
+from .models import Author,Category,Book,Edition,Page,Bookmark,Note,Volume
+from .serializers import (AuthorSerializer,CategorySerializer,BookSerializer,BookDetailSerializer,EditionSerializer,EditionDetailSerializer,PageSerializer,BookmarkSerializer,NoteSerializer)
+from .normalization import normalize_arabic
+class SinglePagePagination(PageNumberPagination):
+    page_size=1
+
+PUBLIC_BOOKS = Book.objects.filter(
+    status=Book.Status.PUBLISHED
+).distinct()
+class AuthorViewSet(viewsets.ReadOnlyModelViewSet):
+    queryset=Author.objects.filter(books__in=PUBLIC_BOOKS).distinct().order_by('name_ar')
+    serializer_class=AuthorSerializer
+class CategoryViewSet(viewsets.ReadOnlyModelViewSet):
+    queryset=Category.objects.all().order_by('name_ar');serializer_class=CategorySerializer
+class BookViewSet(viewsets.ReadOnlyModelViewSet):
+    queryset=PUBLIC_BOOKS.select_related('author').prefetch_related('categories','editions').order_by('title_ar')
+    lookup_field='slug'
+    filter_backends=[filters.SearchFilter]
+    search_fields=['title_ar','title_en','author__name_ar']
+    def get_serializer_class(self):return BookDetailSerializer if self.action=='retrieve' else BookSerializer
+    @action(detail=True,methods=['get'],pagination_class=SinglePagePagination)
+    def pages(self,request,slug=None):
+        book=self.get_object()
+        qs=Page.objects.filter(volume__edition__book=book,volume__edition__verified=True).select_related('volume','chapter').order_by('volume__number','number')
+        if request.query_params.get('edition'):
+            qs=qs.filter(volume__edition_id=request.query_params['edition'])
+        return self.get_paginated_response(PageSerializer(self.paginate_queryset(qs),many=True).data)
+class EditionViewSet(viewsets.ReadOnlyModelViewSet):
+    queryset=Edition.objects.filter(verified=True,book__status=Book.Status.PUBLISHED).prefetch_related('volumes__chapters')
+    serializer_class=EditionDetailSerializer
+class OwnerViewSet(viewsets.ModelViewSet):
+    permission_classes=[permissions.IsAuthenticated]
+    def get_queryset(self):return self.queryset.filter(user=self.request.user)
+    def perform_create(self,serializer):serializer.save(user=self.request.user)
+class BookmarkViewSet(OwnerViewSet):
+    queryset=Bookmark.objects.select_related('page')
+    serializer_class=BookmarkSerializer
+class NoteViewSet(OwnerViewSet):
+    queryset=Note.objects.select_related('page')
+    serializer_class=NoteSerializer
+class SearchAPIView(generics.ListAPIView):
+    serializer_class=PageSerializer
+    def get_queryset(self):
+        q=normalize_arabic(self.request.query_params.get('q',''))
+        qs=Page.objects.filter(volume__edition__verified=True,volume__edition__book__status=Book.Status.PUBLISHED).select_related('volume__edition__book')
+        if len(q)<2: return qs.none()
+        qs=qs.filter(search_text__icontains=q)
+        if self.request.query_params.get('book'):
+            qs=qs.filter(volume__edition__book__slug=self.request.query_params['book'])
+        return qs.order_by('volume__edition__book_id','volume__number','number')
+class HealthAPIView(APIView):
+    permission_classes=[permissions.AllowAny]
+    def get(self,request):return Response({'status':'ok','service':'maktaba-api'})
+
+class AdminPDFPreviewAPIView(APIView):
+    permission_classes = [permissions.IsAdminUser]
+
+    def get(self, request, volume_id):
+        volume = get_object_or_404(Volume, pk=volume_id)
+
+        if not volume.pdf_file:
+            raise Http404('PDF not found')
+
+        try:
+            pdf = volume.pdf_file.open('rb')
+        except (FileNotFoundError, OSError):
+            raise Http404('PDF file unavailable')
+
+        response = FileResponse(
+            pdf,
+            content_type='application/pdf',
+            as_attachment=False,
+            filename='book.pdf'
+        )
+        response['Cache-Control'] = 'private, no-store'
+        response['X-Content-Type-Options'] = 'nosniff'
+        return response
+
+
+class PublishedPDFAPIView(APIView):
+    permission_classes = [permissions.AllowAny]
+
+    def get(self, request, volume_id):
+        volume = get_object_or_404(
+            Volume.objects.select_related("edition__book"),
+            pk=volume_id,
+            edition__book__status=Book.Status.PUBLISHED,
+        )
+
+        if not volume.pdf_file:
+            raise Http404("PDF not found")
+
+        try:
+            pdf = volume.pdf_file.open("rb")
+        except (FileNotFoundError, OSError):
+            raise Http404("PDF file unavailable")
+
+        response = FileResponse(
+            pdf,
+            content_type="application/pdf",
+            as_attachment=False,
+            filename="book.pdf",
+        )
+        response["Cache-Control"] = "no-store"
+        response["X-Content-Type-Options"] = "nosniff"
+        response["Content-Security-Policy"] = "frame-ancestors 'self'"
+
+        return response
+
+  

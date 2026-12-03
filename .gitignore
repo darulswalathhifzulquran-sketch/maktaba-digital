@@ -1,0 +1,23 @@
+
+# Local dependencies and generated files
+**/.venv/
+**/venv/
+**/node_modules/
+**/.next/
+**/__pycache__/
+*.pyc
+
+# Private settings and local data
+.env
+.env.*
+!.env.example
+!.env.sample
+*.sqlite3
+*.sqlite3-*
+*.dump
+*.rar
+**/media/
+
+# Imported backups and OCR experiments
+**/maktaba-digital-backup/
+**/ocr_tests/

@@ -1,0 +1,12 @@
+{
+  "title_ar": "كتاب تجريبي",
+  "title_en": "Demonstration Book",
+  "author_ar": "مؤلف تجريبي",
+  "slug": "demo-book",
+  "edition": "Sample text edition",
+  "rights_note": "Synthetic test content, not a real edition; demo only",
+  "pages": [
+    {"volume": 1, "number": 1, "text_ar": "هذا نص تجريبي للبحث والقراءة. هذا المثال ليس من كتاب حقيقي."},
+    {"volume": 1, "number": 2, "text_ar": "مكتبة رقمية عربية للتعلم والاختبار."}
+  ]
+}
