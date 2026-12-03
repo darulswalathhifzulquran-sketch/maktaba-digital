@@ -1,5 +1,6 @@
 
 import { NextRequest, NextResponse } from "next/server";
+import { API } from "@/lib/api";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -18,7 +19,7 @@ export async function GET(
 
   try {
     const response = await fetch(
-      `http://backend:8000/api/v1/public/volumes/${volumeId}/pdf/`,
+      `${API}/public/volumes/${volumeId}/pdf/`,
       {
         cache: "no-store",
         redirect: "manual",

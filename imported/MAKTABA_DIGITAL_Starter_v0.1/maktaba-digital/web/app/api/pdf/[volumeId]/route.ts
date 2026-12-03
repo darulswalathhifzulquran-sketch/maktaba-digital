@@ -1,5 +1,6 @@
 
 import { NextRequest, NextResponse } from 'next/server';
+import { API } from '@/lib/api';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -20,11 +21,9 @@ export async function GET(
     return new NextResponse('Admin login required', { status: 401 });
   }
 
-  const backend = 'http://backend:8000';
-
   try {
     const response = await fetch(
-      `${backend}/api/v1/admin/volumes/${volumeId}/pdf/`,
+      `${API}/admin/volumes/${volumeId}/pdf/`,
       {
         method: 'GET',
         headers: {

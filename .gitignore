@@ -21,3 +21,5 @@
 # Imported backups and OCR experiments
 **/maktaba-digital-backup/
 **/ocr_tests/
+**/staticfiles/
+*.tsbuildinfo
