@@ -1,0 +1,4 @@
+# Optional extraction dependencies. The hosted PDF-only app does not need these.
+-r requirements.txt
+PyMuPDF
+pdfplumber

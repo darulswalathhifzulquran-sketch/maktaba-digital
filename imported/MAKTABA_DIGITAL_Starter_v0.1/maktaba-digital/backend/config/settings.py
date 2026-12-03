@@ -27,6 +27,28 @@ STATIC_URL='/static/'
 STATIC_ROOT=BASE_DIR / 'staticfiles'
 MEDIA_URL = '/media/'
 MEDIA_ROOT = Path(os.environ.get('DJANGO_MEDIA_ROOT', str(BASE_DIR / 'media')))
+if os.environ.get('DJANGO_STORAGE_BACKEND') == 's3':
+    STORAGES = {
+        'default': {
+            'BACKEND': 'storages.backends.s3.S3Storage',
+            'OPTIONS': {
+                'bucket_name': os.environ.get('AWS_STORAGE_BUCKET_NAME', 'maktaba-pdfs'),
+                'endpoint_url': os.environ['AWS_ENDPOINT_URL_S3'],
+                'region_name': os.environ['AWS_REGION'],
+                'access_key': os.environ['AWS_ACCESS_KEY_ID'],
+                'secret_key': os.environ['AWS_SECRET_ACCESS_KEY'],
+                'addressing_style': 'path',
+                'signature_version': 's3v4',
+                'default_acl': None,
+                'file_overwrite': False,
+                'querystring_auth': True,
+                'querystring_expire': 300,
+                'max_memory_size': 5 * 1024 * 1024,
+                'object_parameters': {'CacheControl': 'private, no-store'},
+            },
+        },
+        'staticfiles': {'BACKEND': 'django.contrib.staticfiles.storage.StaticFilesStorage'},
+    }
 DEFAULT_AUTO_FIELD='django.db.models.BigAutoField'
 CORS_ALLOWED_ORIGINS=[x.strip() for x in os.environ.get('CORS_ALLOWED_ORIGINS','http://localhost:3000').split(',') if x.strip()]
 CSRF_TRUSTED_ORIGINS=[x.strip() for x in os.environ.get('CSRF_TRUSTED_ORIGINS','').split(',') if x.strip()]

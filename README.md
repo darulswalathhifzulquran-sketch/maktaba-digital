@@ -3,21 +3,53 @@
 Next.js website with a Django API/Admin, PostgreSQL and persistent PDF storage.
 Docker is optional. Existing Docker Compose development remains supported.
 
-## Deploy the backend
+## Free hosting setup
 
-[Deploy backend and database to Render](https://render.com/deploy?repo=https://github.com/darulswalathhifzulquran-sketch/maktaba-digital)
+No existing Supabase project is used or modified. This configuration creates
+**only a Free Render web service**, with no paid disk or Render database.
+Use a new, separate **Neon Free** project in **Singapore (`aws-ap-southeast-1`)**
+for PostgreSQL and S3-compatible PDF storage. Select Free, not Launch or Scale.
+Neon's current Free plan includes limited database, object storage, compute and
+transfer allowances; review https://neon.com/pricing for current quotas.
 
-The root `render.yaml` creates a Python web service, PostgreSQL database and 1 GB
-PDF disk in Singapore. These are **paid resources**: review the charges in Render
-before approving creation. Database credentials and the Django secret are wired
-automatically; the external hostname is detected automatically. Migrations run
-before deploy, and Django Admin static files are collected at build time.
+1. In https://console.neon.tech create a separate project named `maktaba-digital`
+   on Free in Singapore. Copy its pooled PostgreSQL connection string.
+2. In that project's **Connect → Storage**, copy the four S3 parameters. If it
+   needs a credential, create one on this project's branch with `storage:read`
+   and `storage:write`. Never use another project's credentials. The backend
+   creates its private `maktaba-pdfs` bucket on first start.
+3. [Deploy the Free backend to Render](https://render.com/deploy?repo=https://github.com/darulswalathhifzulquran-sketch/maktaba-digital).
+   The Blueprint prompts for these four values; put them directly in Render:
 
-After it is live, open the service's Shell and run:
+   | Render ENV | Neon value |
+   | --- | --- |
+   | `DATABASE_URL` | Pooled database connection string (keep `sslmode=require`) |
+   | `AWS_ENDPOINT_URL_S3` | Storage endpoint |
+   | `AWS_ACCESS_KEY_ID` | Storage Access Key ID |
+   | `AWS_SECRET_ACCESS_KEY` | Storage Secret Access Key |
 
-```bash
-python manage.py createsuperuser
-```
+   `AWS_REGION=ap-southeast-1` is preconfigured for Singapore. All credentials
+   belong only in backend environment variables, never in Git or `NEXT_PUBLIC_`.
+   If the provider asks for an upgrade or a payment method, stop: this setup is
+   intended to stay on the Free plans without adding billing details.
+4. When the backend is live, open its `/admin/`. Username: `admin`. The initial
+   random password is generated in Render's `DJANGO_SUPERUSER_PASSWORD` ENV:
+   reveal it privately in the dashboard. It is never printed in application logs.
+   No paid hosting Shell is needed. On restart, existing administrators/passwords
+   are left unchanged. After saving the password, the bootstrap password ENV can
+   be removed if desired.
+
+On first start the service runs committed migrations, checks/creates its private
+PDF bucket and creates the first administrator. Local SQLite/filesystem mode and
+Docker development remain available. OCR is optional: install
+`backend/requirements-ocr.txt` if needed; the Dockerfile still includes it.
+
+**Free hosting limits:** Render sleeps after 15 idle minutes and can take about
+one minute to wake. Its free compute hours, build minutes and transfer quotas are
+limited. Neon also has usage limits; this is a small-library/hobby setup, not an
+unlimited always-on service. No PDF or database is kept on Render's temporary disk.
+Keep your own database/PDF backups. No cloud services have been provisioned just
+by adding these files to GitHub.
 
 Keep the backend URL. `/api/v1/health/` should return `{"status":"ok","service":"maktaba-api"}`.
 
@@ -51,7 +83,7 @@ preview links for staff previews across those separate domains.
 
 Deployment creates an empty database. GitHub deliberately excludes database dumps
 and uploaded media. To preserve an existing collection, migrate the database
-records and copy its media files to the backend disk, retaining relative paths.
+records and copy its media files to the private object-storage bucket, retaining relative paths.
 Do not publish private backups or credentials in Git. The OCR worker is not
 deployed by this PDF-only setup; existing extraction code is left available.
 
