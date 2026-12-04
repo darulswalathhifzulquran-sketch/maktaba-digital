@@ -163,3 +163,5 @@
     font-size: 21px;
   }
 }
+:global(html[data-theme="dark"]) .library{--ivory:#121c1a;--text:#e3ebe7;--muted:#a9bbb3;--border:#3a4d44}
+:global(html[data-theme="dark"]) .bookCard{background:#1c2b26}

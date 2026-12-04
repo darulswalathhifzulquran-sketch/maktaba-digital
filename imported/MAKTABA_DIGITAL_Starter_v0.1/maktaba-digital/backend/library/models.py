@@ -17,6 +17,15 @@ class Author(Timestamped):
     name_en=models.CharField(max_length=255,blank=True)
     death_year_ah=models.PositiveIntegerField(null=True,blank=True)
     biography=models.TextField(blank=True)
+    birth_year_ah=models.PositiveIntegerField(null=True,blank=True)
+    full_name=models.CharField(max_length=500,blank=True)
+    source_url=models.URLField(blank=True)
+    specialties=models.CharField(max_length=500,blank=True)
+    notable_works=models.JSONField(default=list,blank=True)
+    search_name=models.TextField(blank=True,editable=False)
+    def save(self,*args,**kwargs):
+        self.search_name=normalize_arabic(self.name_ar+' '+self.name_en+' '+self.full_name)
+        super().save(*args,**kwargs)
     def __str__(self): return self.name_ar
 class Book(Timestamped):
     class Status(models.TextChoices):
@@ -29,6 +38,10 @@ class Book(Timestamped):
     description=models.TextField(blank=True)
     status=models.CharField(max_length=20,choices=Status.choices,default=Status.DRAFT,db_index=True)
     cover_url=models.URLField(blank=True)
+    search_title=models.TextField(blank=True,editable=False)
+    def save(self,*args,**kwargs):
+        self.search_title=normalize_arabic(self.title_ar+' '+self.title_en)
+        super().save(*args,**kwargs)
     def __str__(self):return self.title_ar
 class Edition(Timestamped):
     book=models.ForeignKey(Book,on_delete=models.CASCADE,related_name='editions')

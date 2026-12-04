@@ -71,4 +71,35 @@ class AuthorCatalogueTests(TestCase):
             author=Author.objects.create(name_ar=name)
             Book.objects.create(title_ar=name,slug=f'author-{i}',author=author,status='published')
         result=APIClient().get('/api/v1/authors/')
-        self.assertEqual([item['name_ar'] for item in result.data['results']],['Known author'])
+        self.assertNotIn('غير محدد في بيانات النسخة',[item['name_ar'] for item in result.data['results']])
+        self.assertNotIn('كلام الله تعالى',[item['name_ar'] for item in result.data['results']])
+        self.assertEqual(APIClient().get('/api/v1/authors/',{'q':'Known author'}).data['count'],1)
+
+
+class AdvancedCatalogueTests(TestCase):
+    def setUp(self):
+        self.author=Author.objects.create(name_ar='الإمام المُجرّب',death_year_ah=650)
+        self.book=Book.objects.create(title_ar='أَحْكَامُ الصلاة',slug='advanced-test',author=self.author,status='published')
+    def test_arabic_normalization_and_century_scopes(self):
+        client=APIClient()
+        self.assertEqual(client.get('/api/v1/books/',{'q':'احكام الصلاة','century':'7'}).data['count'],1)
+        self.assertEqual(client.get('/api/v1/books/',{'q':'احكام الصلاة','century':'8'}).data['count'],0)
+        self.assertEqual(client.get('/api/v1/authors/',{'q':'الامام المجرب','available':'1'}).data['count'],1)
+        self.assertEqual(client.get('/api/v1/books/',{'q':'احكام -الصلاة'}).data['count'],0)
+        self.assertEqual(client.get('/api/v1/books/',{'q':'الصلاة زكاة','mode':'any'}).data['count'],1)
+    def test_unavailable_pdf_and_unverified_text_are_excluded(self):
+        from .models import Edition,Volume,Page
+        edition=Edition.objects.create(book=self.book,name='Edition',rights_note='Test',verified=True)
+        volume=Volume.objects.create(edition=edition,number=1)
+        page=Page.objects.create(volume=volume,number=1,text_ar='نص تجريبي للصلاة',is_text_verified=False)
+        client=APIClient()
+        self.assertEqual(client.get('/api/v1/books/',{'q':'احكام','pdf':'1'}).data['count'],0)
+        self.assertEqual(client.get('/api/v1/search/',{'q':'نص تجريبي'}).data['count'],0)
+        page.is_text_verified=True;page.save()
+        self.assertEqual(client.get('/api/v1/search/',{'q':'نص تجريبي','author':self.author.pk}).data['count'],1)
+        self.assertEqual(client.get('/api/v1/search/',{'q':'نص تجريبي','author':'invalid'}).data['count'],0)
+    def test_directory_supports_authors_without_local_books(self):
+        Author.objects.create(name_ar='Directory only researcher',death_year_ah=800)
+        client=APIClient()
+        self.assertEqual(client.get('/api/v1/authors/',{'q':'Directory only'}).data['count'],1)
+        self.assertEqual(client.get('/api/v1/authors/',{'q':'Directory only','available':'1'}).data['count'],0)

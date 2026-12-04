@@ -1,26 +1,28 @@
 import {T} from "@/components/Interface";
 
 import Link from "next/link";
-import { getJson, Paginated, Book } from "@/lib/api";
+import { getJson, Paginated, Book,Category } from "@/lib/api";
 import styles from "./library.module.css";
 
 export default async function Library({
   searchParams,
 }: {
-  searchParams: Promise<{ page?: string; category?: string; collection?:string }>;
+  searchParams: Promise<{ page?: string; category?: string; collection?:string;sort?:string }>;
 }) {
   const params = await searchParams;
   let data: Paginated<Book> | null = null;
 
   try {
     data = await getJson<Paginated<Book>>(
-      `/books/?page=${encodeURIComponent(params.page || "1")}${params.category ? "&category=" + encodeURIComponent(params.category) : "&collection=" + encodeURIComponent(params.collection || "academic")}`
+      `/books/?page=${encodeURIComponent(params.page || "1")}${params.category ? "&category=" + encodeURIComponent(params.category) : "&collection=" + encodeURIComponent(params.collection || "academic")}&sort=${encodeURIComponent(params.sort||"title")}`
     );
   } catch {
     // Keep the library accessible when the API is unavailable.
   }
 
-  let books = data?.results || [];
+  const books = data?.results || [];
+  let selected:Category|undefined;let parent:Category|undefined;
+  if(params.category){try{const cats=(await getJson<Paginated<Category>>("/categories/")).results;selected=cats.find(c=>c.slug===params.category);parent=cats.find(c=>c.id===selected?.parent);}catch{}}
 
   const currentPage = Math.max(1, Number(params.page) || 1);
 
@@ -28,6 +30,7 @@ export default async function Library({
     const query = new URLSearchParams();
     query.set("page", String(page));
 
+    if (params.sort) query.set("sort",params.sort);
     if (params.collection) query.set("collection",params.collection);
     if (params.category) {
       query.set("category", params.category);
@@ -55,7 +58,7 @@ export default async function Library({
       </section>
 
       <section className={styles.content}><nav className="collection-switch" aria-label="Kithab collections"><Link href="/library"><T text="Academic Kithabs"/></Link><Link href="/library?category=awrad"><T text="Mawlid, Ratib & Adhkar"/></Link><Link href="/library?collection=all"><T text="All Kithabs"/></Link></nav>
-        <div style={{ marginBottom: 28 }}>
+        <div className="arabic">{parent&&<Link href={`/library?category=${parent.slug}`}>{parent.name_ar} ← </Link>}{selected?.name_ar}</div><p>{data?.count||0} <T text="available kithabs"/> · <Link href="/search"><T text="Advanced search"/></Link></p><form className="catalogue-filters" method="get">{params.category&&<input type="hidden" name="category" value={params.category}/>}<input type="hidden" name="collection" value={params.collection||"academic"}/><label><T text="Sort by"/><select name="sort" defaultValue={params.sort||"title"}><option value="title">العنوان</option><option value="recent">الأحدث</option><option value="author">المؤلف</option></select></label><button className="btn"><T text="Apply filters"/></button></form><div style={{ marginBottom: 28 }}>
           <h2 style={{ fontSize: 25, fontWeight: 700 }}>
             <T text="Discover Kithabs"/></h2>
 

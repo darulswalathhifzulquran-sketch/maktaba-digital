@@ -1,6 +1,7 @@
 import {T} from "@/components/Interface";
 
 import Link from "next/link";
+import {FavoriteButton} from "@/components/MyShelf";
 import { getJson, Book } from "@/lib/api";
 
 type PDFVolume = {
@@ -13,6 +14,7 @@ type PDFEdition = {
   id: number;
   name: string;
   verified: boolean;
+  publisher?:string;editor?:string;year?:string;source_url?:string;rights_note?:string;
   volumes?: PDFVolume[];
 };
 
@@ -45,7 +47,7 @@ export default async function BookDetail({
   const editions = (book.editions || []) as PDFEdition[];
 
   return (
-    <main
+    <main className="book-detail"
       style={{
         background: "#F7F5F0",
         minHeight: "100vh",
@@ -120,6 +122,7 @@ export default async function BookDetail({
             {book.description}
           </p>
 
+          <FavoriteButton slug={book.slug} title={book.title_ar} author={book.author.name_ar}/><div>{book.categories.map(c=><Link className="tag arabic" key={c.id} href={`/library?category=${c.slug}`}>{c.name_ar}</Link>)}</div>{editions.map(e=><details className="edition-card" key={e.id}><summary lang="ar">{e.name} · <T text="Edition details"/></summary><dl>{[["Publisher",e.publisher],["Editor",e.editor],["Publication year",e.year]].map(([label,value])=>value&&<div key={label}><dt><T text={label!}/></dt><dd dir="auto">{value}</dd></div>)}{e.source_url&&<div><dt><T text="Source"/></dt><dd><a href={e.source_url} target="_blank" rel="noreferrer"><T text="View source ↗"/></a></dd></div>}{e.rights_note&&<div><dt><T text="Edition provenance"/></dt><dd dir="auto">{e.rights_note}</dd></div>}</dl><p className="muted"><T text="PDF page numbers can differ from the printed page numbering."/></p></details>)}
           <hr
             style={{
               border: 0,

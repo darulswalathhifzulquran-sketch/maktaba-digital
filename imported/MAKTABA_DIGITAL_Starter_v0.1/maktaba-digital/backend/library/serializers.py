@@ -1,13 +1,16 @@
 from rest_framework import serializers
 from .models import Author,Category,Book,Edition,Volume,Chapter,Page,Bookmark,Note
 class AuthorSerializer(serializers.ModelSerializer):
-    class Meta: model=Author;fields=['id','name_ar','name_en','death_year_ah','biography']
+    book_count=serializers.IntegerField(read_only=True,default=0)
+    class Meta: model=Author;fields=['id','name_ar','name_en','death_year_ah','biography','birth_year_ah','full_name','source_url','specialties','notable_works','book_count']
 class CategorySerializer(serializers.ModelSerializer):
     class Meta: model=Category;fields=['id','name_ar','name_en','slug','parent']
 class EditionSerializer(serializers.ModelSerializer):
-    class Meta: model=Edition;fields=['id','book','name','publisher','editor','year','verified','source_url']
+    class Meta: model=Edition;fields=['id','book','name','publisher','editor','year','verified','source_url','rights_note']
 class PageSerializer(serializers.ModelSerializer):
-    class Meta: model=Page;fields=['id','volume','chapter','number','display_label','text_ar']
+    book_title=serializers.CharField(source="volume.edition.book.title_ar",read_only=True)
+    book_slug=serializers.CharField(source="volume.edition.book.slug",read_only=True)
+    class Meta: model=Page;fields=['id','volume','chapter','number','display_label','text_ar','pdf_page_number','book_title','book_slug']
 class ChapterSerializer(serializers.ModelSerializer):
     class Meta: model=Chapter;fields=['id','parent','title_ar','order']
 class VolumeSerializer(serializers.ModelSerializer):

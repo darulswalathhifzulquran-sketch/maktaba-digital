@@ -24,7 +24,13 @@ class EditionAdmin(admin.ModelAdmin):
             obj.verified=True;obj.save(update_fields=['verified']);count+=1
         self.message_user(request,f'{count} editions verified; ensure rights and accuracy manually reviewed.')
 
-for m in [Author, Category, Chapter, Page, Bookmark, Note]:
+@admin.register(Author)
+class AuthorAdmin(admin.ModelAdmin):
+    list_display=['name_ar','birth_year_ah','death_year_ah']
+    search_fields=['name_ar','full_name','search_name']
+    list_filter=['death_year_ah']
+
+for m in [Category, Chapter, Page, Bookmark, Note]:
     admin.site.register(m)
 
 

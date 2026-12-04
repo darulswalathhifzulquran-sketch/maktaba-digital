@@ -1,4 +1,4 @@
-from django.db.models import Q
+from django.db.models import Q, Count
 from django.http import FileResponse, Http404, StreamingHttpResponse, HttpResponse
 from django.shortcuts import get_object_or_404
 from rest_framework import viewsets,permissions,filters,generics
@@ -9,6 +9,7 @@ from rest_framework.views import APIView
 from .models import Author,Category,Book,Edition,Page,Bookmark,Note,Volume
 from .serializers import (AuthorSerializer,CategorySerializer,BookSerializer,BookDetailSerializer,EditionSerializer,EditionDetailSerializer,PageSerializer,BookmarkSerializer,NoteSerializer)
 from .normalization import normalize_arabic
+from .catalogue_search import text_query, century_filter
 class SinglePagePagination(PageNumberPagination):
     page_size=1
 
@@ -16,8 +17,16 @@ PUBLIC_BOOKS = Book.objects.filter(
     status=Book.Status.PUBLISHED
 ).distinct()
 class AuthorViewSet(viewsets.ReadOnlyModelViewSet):
-    queryset=Author.objects.filter(books__in=PUBLIC_BOOKS).exclude(name_ar__in=['غير محدد في بيانات النسخة','كلام الله تعالى']).distinct().order_by('name_ar')
+    queryset=Author.objects.exclude(name_ar__in=['غير محدد في بيانات النسخة','كلام الله تعالى']).annotate(book_count=Count('books',filter=Q(books__status='published'),distinct=True))
     serializer_class=AuthorSerializer
+    def get_queryset(self):
+        qs=super().get_queryset()
+        p=self.request.query_params
+        if p.get('q'): qs=qs.filter(text_query(p['q'],['search_name']))
+        if p.get('available')=='1': qs=qs.filter(book_count__gt=0)
+        qs=century_filter(qs,p.get('century'))
+        order={'name':'name_ar','death':'death_year_ah','books':'-book_count'}.get(p.get('sort'),'name_ar')
+        return qs.order_by(order,'id')
 class SubjectPagination(PageNumberPagination):
     page_size=200
 
@@ -35,7 +44,12 @@ class BookViewSet(viewsets.ReadOnlyModelViewSet):
         author=self.request.query_params.get('author')
         if author:
             qs=qs.filter(author_id=author) if author.isdecimal() else qs.none()
-        category=self.request.query_params.get('category')
+        p=self.request.query_params
+        if p.get('q'): qs=qs.filter(text_query(p['q'],['search_title','author__search_name'],p.get('mode','all')))
+        qs=century_filter(qs,p.get('century'),'author__')
+        if p.get('pdf')=='1': qs=qs.filter(editions__verified=True,editions__volumes__pdf_file__gt='').distinct()
+        qs=qs.order_by({'recent':'-created_at','title':'title_ar','author':'author__name_ar','oldest':'created_at'}.get(p.get('sort'),'title_ar'),'id')
+        category=p.get('category')
         if category:
             return qs.filter(categories__slug__in=self.category_slugs(category)).distinct()
         if self.request.query_params.get('collection')=='academic':
@@ -73,12 +87,15 @@ class NoteViewSet(OwnerViewSet):
 class SearchAPIView(generics.ListAPIView):
     serializer_class=PageSerializer
     def get_queryset(self):
-        q=normalize_arabic(self.request.query_params.get('q',''))
-        qs=Page.objects.filter(volume__edition__verified=True,volume__edition__book__status=Book.Status.PUBLISHED).select_related('volume__edition__book')
+        p=self.request.query_params
+        q=p.get('q','').strip()
+        qs=Page.objects.filter(volume__edition__verified=True,is_text_verified=True,volume__edition__book__status=Book.Status.PUBLISHED).select_related('volume__edition__book')
         if len(q)<2: return qs.none()
-        qs=qs.filter(search_text__icontains=q)
-        if self.request.query_params.get('book'):
-            qs=qs.filter(volume__edition__book__slug=self.request.query_params['book'])
+        qs=qs.filter(text_query(q,['search_text'],p.get('mode','all')))
+        if p.get('book'): qs=qs.filter(volume__edition__book__slug=p['book'])
+        if p.get('author'): qs=qs.filter(volume__edition__book__author_id=p['author']) if p['author'].isdecimal() else qs.none()
+        if p.get('category'): qs=qs.filter(volume__edition__book__categories__slug__in=BookViewSet().category_slugs(p['category'])).distinct()
+        qs=century_filter(qs,p.get('century'),'volume__edition__book__author__')
         return qs.order_by('volume__edition__book_id','volume__number','number')
 class HealthAPIView(APIView):
     permission_classes=[permissions.AllowAny]
