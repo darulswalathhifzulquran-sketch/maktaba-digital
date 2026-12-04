@@ -1,0 +1,10 @@
+"use client";
+import {createContext,useContext,useEffect,useState} from "react";
+import dictionary from "@/lib/interface-translations.json";
+type Language="en"|"ar"|"es"|"fr"|"ur"|"ml";
+const choices:Language[]=["en","ar","es","fr","ur","ml"];
+const Context=createContext({language:"en" as Language,dark:false,setLanguage:(_l:Language)=>{},setDark:(_d:boolean)=>{},t:(text:string)=>text});
+export function InterfaceProvider({children}:{children:React.ReactNode}){const [language,setLanguage]=useState<Language>("en"),[dark,setDark]=useState(false),[loaded,setLoaded]=useState(false);useEffect(()=>{try{const l=localStorage.getItem("maktaba-language") as Language;if(choices.includes(l))setLanguage(l);setDark(localStorage.getItem("maktaba-theme")==="dark");}catch{}setLoaded(true);},[]);useEffect(()=>{if(!loaded)return;document.documentElement.lang=language;document.documentElement.dir=["ar","ur"].includes(language)?"rtl":"ltr";document.documentElement.dataset.theme=dark?"dark":"light";try{localStorage.setItem("maktaba-language",language);localStorage.setItem("maktaba-theme",dark?"dark":"light");}catch{}},[language,dark,loaded]);const t=(text:string)=>language==="en"?text:(dictionary as Record<string,Partial<Record<Language,string>>>)[text]?.[language]||text;return <Context.Provider value={{language,dark,setLanguage,setDark,t}}>{children}</Context.Provider>;}
+export const useUI=()=>useContext(Context);
+export function T({text}:{text:string}){return useUI().t(text);}
+export function InterfaceControls(){const {language,setLanguage,dark,setDark,t}=useUI();return <div className="interface-controls"><select aria-label={t("Language")} value={language} onChange={e=>setLanguage(e.target.value as Language)}><option value="en">English</option><option value="ar">العربية</option><option value="es">Español</option><option value="fr">Français</option><option value="ur">اردو</option><option value="ml">മലയാളം</option></select><button aria-label={t(dark?"Light mode":"Dark mode")} aria-pressed={dark} onClick={()=>setDark(!dark)}>{dark?"☀":"☾"} {t(dark?"Light mode":"Dark mode")}</button></div>;}

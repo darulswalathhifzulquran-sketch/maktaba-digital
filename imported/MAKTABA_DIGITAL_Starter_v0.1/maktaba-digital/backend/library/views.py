@@ -16,7 +16,7 @@ PUBLIC_BOOKS = Book.objects.filter(
     status=Book.Status.PUBLISHED
 ).distinct()
 class AuthorViewSet(viewsets.ReadOnlyModelViewSet):
-    queryset=Author.objects.filter(books__in=PUBLIC_BOOKS).distinct().order_by('name_ar')
+    queryset=Author.objects.filter(books__in=PUBLIC_BOOKS).exclude(name_ar__in=['غير محدد في بيانات النسخة','كلام الله تعالى']).distinct().order_by('name_ar')
     serializer_class=AuthorSerializer
 class SubjectPagination(PageNumberPagination):
     page_size=200
@@ -32,6 +32,9 @@ class BookViewSet(viewsets.ReadOnlyModelViewSet):
     search_fields=['title_ar','title_en','author__name_ar']
     def get_queryset(self):
         qs=super().get_queryset()
+        author=self.request.query_params.get('author')
+        if author:
+            qs=qs.filter(author_id=author) if author.isdecimal() else qs.none()
         category=self.request.query_params.get('category')
         if category:
             return qs.filter(categories__slug__in=self.category_slugs(category)).distinct()

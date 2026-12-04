@@ -1,0 +1,4 @@
+import {T} from "@/components/Interface";
+import Link from "next/link";
+import {getJson,Paginated,Author} from "@/lib/api";
+export default async function Authors(){let authors:Author[]=[];let failed=false;try{authors=(await getJson<Paginated<Author>>("/authors/")).results;}catch{failed=true;}return <div className="shell page"><p className="room-eyebrow"><T text="THE SCHOLARS BEHIND THE KITHABS"/></p><h1><T text="Authors"/></h1><p className="muted"><T text="Explore author profiles and their available kithabs. Names remain in Arabic."/></p>{failed&&<p role="alert"><T text="The catalogue is temporarily unavailable. Please try again."/></p>}<div className="grid">{authors.map(a=><Link className="card author-card" key={a.id} href={`/authors/${a.id}`}><span className="author-monogram" aria-hidden="true">{a.name_ar.slice(0,1)}</span><h2 className="arabic" lang="ar">{a.name_ar}</h2><span className="tag"><T text="View profile →"/></span></Link>)}</div></div>;}

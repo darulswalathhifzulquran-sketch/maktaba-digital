@@ -1,3 +1,4 @@
+import {T} from "@/components/Interface";
 
 import Link from "next/link";
 import { getJson, Paginated, Book } from "@/lib/api";
@@ -43,29 +44,23 @@ export default async function Library({
         </p>
 
         <h1 className={styles.title}>
-          Explore the Library
-        </h1>
+          <T text="Explore the Library"/></h1>
 
         <div className={styles.arabicTitle} lang="ar" dir="rtl">
           المكتبة الإسلامية
         </div>
 
         <p className={styles.description}>
-          Discover classical Islamic kithabs in a beautifully
-          organized digital library. Read, explore, and
-          continue your journey of knowledge.
-        </p>
+          <T text="Discover classical Islamic kithabs in a beautifully organized digital library. Read, explore, and continue your journey of knowledge."/></p>
       </section>
 
-      <section className={styles.content}><nav className="collection-switch" aria-label="Kithab collections"><Link href="/library">Academic Kithabs</Link><Link href="/library?category=awrad">Mawlid, Ratib & Adhkar</Link><Link href="/library?collection=all">All Kithabs</Link></nav>
+      <section className={styles.content}><nav className="collection-switch" aria-label="Kithab collections"><Link href="/library"><T text="Academic Kithabs"/></Link><Link href="/library?category=awrad"><T text="Mawlid, Ratib & Adhkar"/></Link><Link href="/library?collection=all"><T text="All Kithabs"/></Link></nav>
         <div style={{ marginBottom: 28 }}>
           <h2 style={{ fontSize: 25, fontWeight: 700 }}>
-            Discover Kithabs
-          </h2>
+            <T text="Discover Kithabs"/></h2>
 
           <p style={{ color: "#667784", marginTop: 8 }}>
-            Explore our collection of Islamic literature.
-          </p>
+            <T text="Explore our collection of Islamic literature."/></p>
         </div>
 
         <div className={styles.bookGrid}>
@@ -98,16 +93,14 @@ export default async function Library({
               </p>
 
               <span className={styles.openBook}>
-                Explore Kithab →
-              </span>
+                <T text="Explore Kithab →"/></span>
             </Link>
           ))}
         </div>
 
         {!books.length && (
           <p className={styles.empty}>
-            No published kithabs found in this collection.
-          </p>
+            <T text="No published kithabs found in this collection."/></p>
         )}
 
         <nav
@@ -119,8 +112,7 @@ export default async function Library({
               className={styles.pageButton}
               href={pageHref(currentPage - 1)}
             >
-              ← Previous
-            </Link>
+              <T text="← Previous"/></Link>
           )}
 
           {data?.next && (
@@ -128,8 +120,7 @@ export default async function Library({
               className={styles.pageButton}
               href={pageHref(currentPage + 1)}
             >
-              Next →
-            </Link>
+              <T text="Next →"/></Link>
           )}
         </nav>
       </section>

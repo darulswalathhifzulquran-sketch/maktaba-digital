@@ -1,3 +1,4 @@
+import {T} from "@/components/Interface";
 
 import Link from "next/link";
 import { getJson, Book } from "@/lib/api";
@@ -34,9 +35,9 @@ export default async function BookDetail({
   if (!book) {
     return (
       <main className="shell page">
-        <h1>Kithab unavailable</h1>
-        <p>This kithab is not currently available.</p>
-        <Link href="/library">← Back to Library</Link>
+        <h1><T text="Kithab unavailable"/></h1>
+        <p><T text="This kithab is not currently available."/></p>
+        <Link href="/library"><T text="← Back to Library"/></Link>
       </main>
     );
   }
@@ -59,8 +60,7 @@ export default async function BookDetail({
             textDecoration: "none",
           }}
         >
-          ← Back to Library
-        </Link>
+          <T text="← Back to Library"/></Link>
 
         <article
           style={{
@@ -105,7 +105,7 @@ export default async function BookDetail({
               color: "#547078",
             }}
           >
-            {book.author.name_ar}
+            {!["غير محدد في بيانات النسخة","كلام الله تعالى"].includes(book.author.name_ar)?<Link href={`/authors/${book.author.id}`}>{book.author.name_ar}</Link>:book.author.name_ar}
           </h2>
 
           <p
@@ -135,12 +135,10 @@ export default async function BookDetail({
               marginBottom: "12px",
             }}
           >
-            Read this kithab
-          </h3>
+            <T text="Read this kithab"/></h3>
 
           <p style={{ color: "#64757A" }}>
-            Select a volume to open the original PDF.
-          </p>
+            <T text="Select a volume to open the original PDF."/></p>
 
           {editions.flatMap((edition) =>
             (edition.volumes || []).map((volume) => (
@@ -159,7 +157,7 @@ export default async function BookDetail({
                 }}
               >
                 <div>
-                  <strong>Volume {volume.number}</strong>
+                  <strong><T text="Volume"/>{" "}{volume.number}</strong>
                   <p
                     lang="ar"
                     dir="rtl"
@@ -185,8 +183,7 @@ export default async function BookDetail({
                     fontWeight: 600,
                   }}
                 >
-                  Read PDF →
-                </Link>
+                  <T text="Read PDF →"/></Link>
               </div>
             ))
           )}
@@ -195,8 +192,7 @@ export default async function BookDetail({
             (edition) => (edition.volumes || []).length > 0
           ) && (
             <p style={{ color: "#64757A" }}>
-              No PDF volumes are currently listed.
-            </p>
+              <T text="No PDF volumes are currently listed."/></p>
           )}
         </article>
       </div>

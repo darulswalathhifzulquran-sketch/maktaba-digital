@@ -1,0 +1,744 @@
+{
+  "Home": {
+    "ar": "الرئيسية",
+    "es": "Inicio",
+    "fr": "Accueil",
+    "ur": "ہوم",
+    "ml": "ഹോം"
+  },
+  "Library": {
+    "ar": "المكتبة",
+    "es": "Biblioteca",
+    "fr": "Bibliothèque",
+    "ur": "کتب خانہ",
+    "ml": "ലൈബ്രറി"
+  },
+  "Reading rooms": {
+    "ar": "قاعات القراءة",
+    "es": "Salas de lectura",
+    "fr": "Salles de lecture",
+    "ur": "مطالعہ گاہیں",
+    "ml": "വായനാമുറികൾ"
+  },
+  "Search": {
+    "ar": "بحث",
+    "es": "Buscar",
+    "fr": "Rechercher",
+    "ur": "تلاش",
+    "ml": "തിരയുക"
+  },
+  "Authors": {
+    "ar": "المؤلفون",
+    "es": "Autores",
+    "fr": "Auteurs",
+    "ur": "مصنفین",
+    "ml": "രചയിതാക്കൾ"
+  },
+  "Admin": {
+    "ar": "الإدارة",
+    "es": "Administración",
+    "fr": "Administration",
+    "ur": "انتظامیہ",
+    "ml": "അഡ്മിൻ"
+  },
+  "Language": {
+    "ar": "اللغة",
+    "es": "Idioma",
+    "fr": "Langue",
+    "ur": "زبان",
+    "ml": "ഭാഷ"
+  },
+  "Dark mode": {
+    "ar": "الوضع الداكن",
+    "es": "Modo oscuro",
+    "fr": "Mode sombre",
+    "ur": "تاریک وضع",
+    "ml": "ഡാർക്ക് മോഡ്"
+  },
+  "Light mode": {
+    "ar": "الوضع الفاتح",
+    "es": "Modo claro",
+    "fr": "Mode clair",
+    "ur": "روشن وضع",
+    "ml": "ലൈറ്റ് മോഡ്"
+  },
+  "Kithab unavailable": {
+    "ar": "الكتاب غير متاح",
+    "es": "Kithab no disponible",
+    "fr": "Kithab indisponible",
+    "ur": "کتاب دستیاب نہیں",
+    "ml": "കിതാബ് ലഭ്യമല്ല"
+  },
+  "This kithab is not currently available.": {
+    "ar": "هذا الكتاب غير متاح حالياً.",
+    "es": "Este kithab no está disponible ahora.",
+    "fr": "Ce kithab est actuellement indisponible.",
+    "ur": "یہ کتاب فی الحال دستیاب نہیں۔",
+    "ml": "ഈ കിതാബ് ഇപ്പോൾ ലഭ്യമല്ല."
+  },
+  "← Back to Library": {
+    "ar": "العودة إلى المكتبة ←",
+    "es": "← Volver a la biblioteca",
+    "fr": "← Retour à la bibliothèque",
+    "ur": "کتب خانے میں واپس ←",
+    "ml": "← ലൈബ്രറിയിലേക്ക്"
+  },
+  "Read this kithab": {
+    "ar": "قراءة الكتاب",
+    "es": "Leer este kithab",
+    "fr": "Lire ce kithab",
+    "ur": "یہ کتاب پڑھیں",
+    "ml": "കിതാബ് വായിക്കുക"
+  },
+  "Select a volume to open the original PDF.": {
+    "ar": "اختر جزءاً لفتح نسخة PDF.",
+    "es": "Seleccione un volumen para abrir el PDF.",
+    "fr": "Choisissez un volume pour ouvrir le PDF.",
+    "ur": "PDF کھولنے کے لیے جلد منتخب کریں۔",
+    "ml": "PDF തുറക്കാൻ വാല്യം തിരഞ്ഞെടുക്കുക."
+  },
+  "Volume": {
+    "ar": "الجزء",
+    "es": "Volumen",
+    "fr": "Volume",
+    "ur": "جلد",
+    "ml": "വാല്യം"
+  },
+  "Read PDF →": {
+    "ar": "قراءة PDF ←",
+    "es": "Leer PDF →",
+    "fr": "Lire le PDF →",
+    "ur": "PDF پڑھیں ←",
+    "ml": "PDF വായിക്കുക →"
+  },
+  "No PDF volumes are currently listed.": {
+    "ar": "لا توجد أجزاء PDF حالياً.",
+    "es": "No hay volúmenes PDF disponibles.",
+    "fr": "Aucun volume PDF disponible.",
+    "ur": "ابھی کوئی PDF جلد نہیں۔",
+    "ml": "PDF വാല്യങ്ങൾ ഇപ്പോൾ ലഭ്യമല്ല."
+  },
+  "Explore the Library": {
+    "ar": "استكشف المكتبة",
+    "es": "Explorar la biblioteca",
+    "fr": "Explorer la bibliothèque",
+    "ur": "کتب خانہ دیکھیں",
+    "ml": "ലൈബ്രറി കാണുക"
+  },
+  "Academic Kithabs": {
+    "ar": "الكتب العلمية",
+    "es": "Kithabs académicos",
+    "fr": "Kithabs académiques",
+    "ur": "علمی کتب",
+    "ml": "പഠന കിതാബുകൾ"
+  },
+  "Mawlid, Ratib & Adhkar": {
+    "ar": "الموالد والرواتب والأذكار",
+    "es": "Mawlid, Ratib y Adhkar",
+    "fr": "Mawlid, Ratib et Adhkar",
+    "ur": "مولد، راتب اور اذکار",
+    "ml": "മൗലിദ്, റാത്തീബ്, അദ്കാർ"
+  },
+  "All Kithabs": {
+    "ar": "جميع الكتب",
+    "es": "Todos los kithabs",
+    "fr": "Tous les kithabs",
+    "ur": "تمام کتب",
+    "ml": "എല്ലാ കിതാബുകളും"
+  },
+  "All kithabs →": {
+    "ar": "جميع الكتب ←",
+    "es": "Todos los kithabs →",
+    "fr": "Tous les kithabs →",
+    "ur": "تمام کتب ←",
+    "ml": "എല്ലാ കിതാബുകളും →"
+  },
+  "Discover Kithabs": {
+    "ar": "اكتشف الكتب",
+    "es": "Descubrir kithabs",
+    "fr": "Découvrir les kithabs",
+    "ur": "کتب دریافت کریں",
+    "ml": "കിതാബുകൾ കണ്ടെത്തുക"
+  },
+  "Explore our collection of Islamic literature.": {
+    "ar": "تصفح مجموعتنا من الكتب الإسلامية.",
+    "es": "Explore nuestra colección islámica.",
+    "fr": "Explorez notre collection islamique.",
+    "ur": "اسلامی کتب کا مجموعہ دیکھیں۔",
+    "ml": "ഇസ്‌ലാമിക കിതാബുകളുടെ ശേഖരം കാണുക."
+  },
+  "Explore Kithab →": {
+    "ar": "تصفح الكتاب ←",
+    "es": "Explorar kithab →",
+    "fr": "Explorer le kithab →",
+    "ur": "کتاب دیکھیں ←",
+    "ml": "കിതാബ് കാണുക →"
+  },
+  "No published kithabs found in this collection.": {
+    "ar": "لا توجد كتب منشورة في هذا القسم بعد.",
+    "es": "Aún no hay kithabs en esta sección.",
+    "fr": "Aucun kithab publié dans cette section.",
+    "ur": "اس شعبے میں ابھی کوئی کتاب نہیں۔",
+    "ml": "ഈ വിഭാഗത്തിൽ ഇപ്പോൾ കിതാബുകളില്ല."
+  },
+  "← Previous": {
+    "ar": "السابق ←",
+    "es": "← Anterior",
+    "fr": "← Précédent",
+    "ur": "پچھلا ←",
+    "ml": "← മുമ്പത്തെ"
+  },
+  "Next →": {
+    "ar": "التالي ←",
+    "es": "Siguiente →",
+    "fr": "Suivant →",
+    "ur": "اگلا ←",
+    "ml": "അടുത്തത് →"
+  },
+  "Knowledge without": {
+    "ar": "معرفة بلا",
+    "es": "Conocimiento sin",
+    "fr": "Le savoir sans",
+    "ur": "علم بلا",
+    "ml": "അറിവിന്"
+  },
+  "boundaries.": {
+    "ar": "حدود.",
+    "es": "fronteras.",
+    "fr": "frontières.",
+    "ur": "حدود۔",
+    "ml": "അതിരുകളില്ല."
+  },
+  "Explore subjects": {
+    "ar": "تصفح الفنون",
+    "es": "Explorar materias",
+    "fr": "Explorer les disciplines",
+    "ur": "فنون دیکھیں",
+    "ml": "ഫന്നുകൾ കാണുക"
+  },
+  "The catalogue is temporarily unavailable. Please try again.": {
+    "ar": "الفهرس غير متاح مؤقتاً. حاول مجدداً.",
+    "es": "Catálogo no disponible. Inténtelo de nuevo.",
+    "fr": "Catalogue indisponible. Réessayez.",
+    "ur": "فہرست عارضی طور پر دستیاب نہیں۔ دوبارہ کوشش کریں۔",
+    "ml": "ശേഖരം ഇപ്പോൾ ലഭ്യമല്ല. വീണ്ടും ശ്രമിക്കുക."
+  },
+  "Page": {
+    "ar": "الصفحة",
+    "es": "Página",
+    "fr": "Page",
+    "ur": "صفحہ",
+    "ml": "പേജ്"
+  },
+  "Your reading room": {
+    "ar": "قاعة قراءتك",
+    "es": "Su sala de lectura",
+    "fr": "Votre salle de lecture",
+    "ur": "آپ کی مطالعہ گاہ",
+    "ml": "നിങ്ങളുടെ വായനാമുറി"
+  },
+  "Select a kithab to begin reading.": {
+    "ar": "اختر كتاباً لبدء القراءة.",
+    "es": "Seleccione un kithab para leer.",
+    "fr": "Choisissez un kithab à lire.",
+    "ur": "پڑھنے کے لیے کتاب منتخب کریں۔",
+    "ml": "വായിക്കാൻ ഒരു കിതാബ് തിരഞ്ഞെടുക്കുക."
+  },
+  "Browse library →": {
+    "ar": "تصفح المكتبة ←",
+    "es": "Ver biblioteca →",
+    "fr": "Parcourir la bibliothèque →",
+    "ur": "کتب خانہ دیکھیں ←",
+    "ml": "ലൈബ്രറി കാണുക →"
+  },
+  "A quiet place.": {
+    "ar": "مكان هادئ.",
+    "es": "Un lugar tranquilo.",
+    "fr": "Un lieu calme.",
+    "ur": "ایک پُرسکون جگہ۔",
+    "ml": "ശാന്തമായൊരിടം."
+  },
+  "A world of knowledge.": {
+    "ar": "عالم من المعرفة.",
+    "es": "Un mundo de conocimiento.",
+    "fr": "Un monde de savoir.",
+    "ur": "علم کی ایک دنیا۔",
+    "ml": "അറിവിന്റെ ലോകം."
+  },
+  "Original PDF editions": {
+    "ar": "نسخ PDF الأصلية",
+    "es": "Ediciones PDF originales",
+    "fr": "Éditions PDF originales",
+    "ur": "اصل PDF نسخے",
+    "ml": "ഒറിജിനൽ PDF പതിപ്പുകൾ"
+  },
+  "Bookmarks & notes": {
+    "ar": "العلامات والملاحظات",
+    "es": "Marcadores y notas",
+    "fr": "Signets et notes",
+    "ur": "نشانیاں اور نوٹس",
+    "ml": "ബുക്ക്മാർക്കുകളും കുറിപ്പുകളും"
+  },
+  "Automatic reading progress": {
+    "ar": "حفظ موضع القراءة تلقائياً",
+    "es": "Progreso guardado automáticamente",
+    "fr": "Progression enregistrée",
+    "ur": "مطالعے کی خودکار پیش رفت",
+    "ml": "വായനാ പുരോഗതി സ്വയം സൂക്ഷിക്കും"
+  },
+  "EXPLORE BY SUBJECT": {
+    "ar": "تصفح حسب الفن",
+    "es": "EXPLORAR POR MATERIA",
+    "fr": "EXPLORER PAR DISCIPLINE",
+    "ur": "فن کے لحاظ سے دیکھیں",
+    "ml": "ഫന്നുകൾ അനുസരിച്ച്"
+  },
+  "Find your reading room": {
+    "ar": "اختر قاعة قراءتك",
+    "es": "Encuentre su sala de lectura",
+    "fr": "Trouvez votre salle de lecture",
+    "ur": "مطالعہ گاہ منتخب کریں",
+    "ml": "വായനാമുറി തിരഞ്ഞെടുക്കുക"
+  },
+  "DISCOVER THE COLLECTION": {
+    "ar": "اكتشف المجموعة",
+    "es": "DESCUBRIR LA COLECCIÓN",
+    "fr": "DÉCOUVRIR LA COLLECTION",
+    "ur": "مجموعہ دریافت کریں",
+    "ml": "ശേഖരം കണ്ടെത്തുക"
+  },
+  "Find a kithab or author": {
+    "ar": "ابحث عن كتاب أو مؤلف",
+    "es": "Buscar un kithab o autor",
+    "fr": "Trouver un kithab ou un auteur",
+    "ur": "کتاب یا مصنف تلاش کریں",
+    "ml": "കിതാബോ രചയിതാവോ തിരയുക"
+  },
+  "matching kithabs": {
+    "ar": "كتاب مطابق",
+    "es": "kithabs encontrados",
+    "fr": "kithabs correspondants",
+    "ur": "ملتی جلتی کتب",
+    "ml": "കിതാബുകൾ കണ്ടെത്തി"
+  },
+  "Open kithab →": {
+    "ar": "فتح الكتاب ←",
+    "es": "Abrir kithab →",
+    "fr": "Ouvrir le kithab →",
+    "ur": "کتاب کھولیں ←",
+    "ml": "കിതാബ് തുറക്കുക →"
+  },
+  "More books →": {
+    "ar": "المزيد من الكتب ←",
+    "es": "Más kithabs →",
+    "fr": "Plus de kithabs →",
+    "ur": "مزید کتب ←",
+    "ml": "കൂടുതൽ കിതാബുകൾ →"
+  },
+  "YOUR PERSONAL SPACE": {
+    "ar": "مساحتك الخاصة",
+    "es": "SU ESPACIO PERSONAL",
+    "fr": "VOTRE ESPACE PERSONNEL",
+    "ur": "آپ کی ذاتی جگہ",
+    "ml": "നിങ്ങളുടെ വായനാ ഇടം"
+  },
+  "Continue your reading": {
+    "ar": "تابع القراءة",
+    "es": "Continuar leyendo",
+    "fr": "Continuer la lecture",
+    "ur": "مطالعہ جاری رکھیں",
+    "ml": "വായന തുടരുക"
+  },
+  "Saved on this device": {
+    "ar": "محفوظ على هذا الجهاز",
+    "es": "Guardado en este dispositivo",
+    "fr": "Enregistré sur cet appareil",
+    "ur": "اس آلے پر محفوظ",
+    "ml": "ഈ ഉപകരണത്തിൽ സൂക്ഷിക്കുന്നു"
+  },
+  "Remove ×": {
+    "ar": "إخفاء ×",
+    "es": "Ocultar ×",
+    "fr": "Masquer ×",
+    "ur": "ہٹائیں ×",
+    "ml": "ഒഴിവാക്കുക ×"
+  },
+  "Continue reading →": {
+    "ar": "تابع القراءة ←",
+    "es": "Continuar leyendo →",
+    "fr": "Continuer la lecture →",
+    "ur": "پڑھنا جاری رکھیں ←",
+    "ml": "വായന തുടരുക →"
+  },
+  "of": {
+    "ar": "من",
+    "es": "de",
+    "fr": "sur",
+    "ur": "از",
+    "ml": "/"
+  },
+  "bookmarks": {
+    "ar": "علامات",
+    "es": "marcadores",
+    "fr": "signets",
+    "ur": "نشانیاں",
+    "ml": "ബുക്ക്മാർക്കുകൾ"
+  },
+  "Your next chapter starts here.": {
+    "ar": "تبدأ قراءتك التالية هنا.",
+    "es": "Su próxima lectura empieza aquí.",
+    "fr": "Votre prochaine lecture commence ici.",
+    "ur": "آپ کا اگلا مطالعہ یہاں شروع ہوتا ہے۔",
+    "ml": "അടുത്ത വായന ഇവിടെ തുടങ്ങാം."
+  },
+  "Choose a kithab →": {
+    "ar": "اختر كتاباً ←",
+    "es": "Elegir un kithab →",
+    "fr": "Choisir un kithab →",
+    "ur": "کتاب منتخب کریں ←",
+    "ml": "കിതാബ് തിരഞ്ഞെടുക്കുക →"
+  },
+  "Recently added kithabs": {
+    "ar": "الكتب المضافة حديثاً",
+    "es": "Kithabs recientes",
+    "fr": "Kithabs récemment ajoutés",
+    "ur": "حال ہی میں شامل کتب",
+    "ml": "പുതുതായി ചേർത്ത കിതാബുകൾ"
+  },
+  "Show hidden kithabs": {
+    "ar": "إظهار الكتب المخفية",
+    "es": "Mostrar kithabs ocultos",
+    "fr": "Afficher les kithabs masqués",
+    "ur": "چھپائی گئی کتب دکھائیں",
+    "ml": "ഒഴിവാക്കിയവ കാണിക്കുക"
+  },
+  "View library →": {
+    "ar": "عرض المكتبة ←",
+    "es": "Ver biblioteca →",
+    "fr": "Voir la bibliothèque →",
+    "ur": "کتب خانہ دیکھیں ←",
+    "ml": "ലൈബ്രറി കാണുക →"
+  },
+  "Read kithab →": {
+    "ar": "قراءة الكتاب ←",
+    "es": "Leer kithab →",
+    "fr": "Lire le kithab →",
+    "ur": "کتاب پڑھیں ←",
+    "ml": "കിതാബ് വായിക്കുക →"
+  },
+  "No recent kithabs to show.": {
+    "ar": "لا توجد كتب حديثة للعرض.",
+    "es": "No hay kithabs recientes.",
+    "fr": "Aucun kithab récent à afficher.",
+    "ur": "کوئی حالیہ کتاب نہیں۔",
+    "ml": "പുതിയ കിതാബുകളില്ല."
+  },
+  "Search →": {
+    "ar": "بحث ←",
+    "es": "Buscar →",
+    "fr": "Rechercher →",
+    "ur": "تلاش ←",
+    "ml": "തിരയുക →"
+  },
+  "← Reading rooms": {
+    "ar": "قاعات القراءة ←",
+    "es": "← Salas de lectura",
+    "fr": "← Salles de lecture",
+    "ur": "مطالعہ گاہیں ←",
+    "ml": "← വായനാമുറികൾ"
+  },
+  "My notes & bookmarks": {
+    "ar": "ملاحظاتي وعلاماتي",
+    "es": "Mis notas y marcadores",
+    "fr": "Mes notes et signets",
+    "ur": "میرے نوٹس اور نشانیاں",
+    "ml": "എന്റെ കുറിപ്പുകളും ബുക്ക്മാർക്കുകളും"
+  },
+  "Paper": {
+    "ar": "ورقي",
+    "es": "Papel",
+    "fr": "Papier",
+    "ur": "کاغذی",
+    "ml": "പേപ്പർ"
+  },
+  "Sepia": {
+    "ar": "عاجي",
+    "es": "Sepia",
+    "fr": "Sépia",
+    "ur": "سیپیا",
+    "ml": "സെപിയ"
+  },
+  "Night": {
+    "ar": "ليلي",
+    "es": "Noche",
+    "fr": "Nuit",
+    "ur": "رات",
+    "ml": "നൈറ്റ്"
+  },
+  "Fullscreen": {
+    "ar": "ملء الشاشة",
+    "es": "Pantalla completa",
+    "fr": "Plein écran",
+    "ur": "مکمل اسکرین",
+    "ml": "ഫുൾസ്ക്രീൻ"
+  },
+  "Opening page…": {
+    "ar": "جارٍ فتح الصفحة…",
+    "es": "Abriendo página…",
+    "fr": "Ouverture de la page…",
+    "ur": "صفحہ کھل رہا ہے…",
+    "ml": "പേജ് തുറക്കുന്നു…"
+  },
+  "Your reading desk": {
+    "ar": "مكتب قراءتك",
+    "es": "Su escritorio de lectura",
+    "fr": "Votre bureau de lecture",
+    "ur": "آپ کی مطالعے کی میز",
+    "ml": "നിങ്ങളുടെ വായനാ ഡെസ്ക്"
+  },
+  "Saved on this browser/device.": {
+    "ar": "محفوظ في هذا المتصفح والجهاز.",
+    "es": "Guardado en este navegador y dispositivo.",
+    "fr": "Enregistré sur ce navigateur et cet appareil.",
+    "ur": "اس براؤزر اور آلے پر محفوظ۔",
+    "ml": "ഈ ബ്രൗസറിലും ഉപകരണത്തിലും സൂക്ഷിക്കുന്നു."
+  },
+  "Bookmarks": {
+    "ar": "العلامات",
+    "es": "Marcadores",
+    "fr": "Signets",
+    "ur": "نشانیاں",
+    "ml": "ബുക്ക്മാർക്കുകൾ"
+  },
+  "No bookmarks yet.": {
+    "ar": "لا توجد علامات بعد.",
+    "es": "Aún no hay marcadores.",
+    "fr": "Aucun signet pour le moment.",
+    "ur": "ابھی کوئی نشانی نہیں۔",
+    "ml": "ബുക്ക്മാർക്കുകളില്ല."
+  },
+  "Note for page": {
+    "ar": "ملاحظة الصفحة",
+    "es": "Nota de la página",
+    "fr": "Note pour la page",
+    "ur": "صفحے کا نوٹ",
+    "ml": "പേജിന്റെ കുറിപ്പ്"
+  },
+  "Open original PDF ↗": {
+    "ar": "فتح ملف PDF ↗",
+    "es": "Abrir PDF original ↗",
+    "fr": "Ouvrir le PDF original ↗",
+    "ur": "اصل PDF کھولیں ↗",
+    "ml": "ഒറിജിനൽ PDF തുറക്കുക ↗"
+  },
+  "★ Saved": {
+    "ar": "★ محفوظ",
+    "es": "★ Guardado",
+    "fr": "★ Enregistré",
+    "ur": "★ محفوظ",
+    "ml": "★ സൂക്ഷിച്ചു"
+  },
+  "☆ Bookmark": {
+    "ar": "☆ أضف علامة",
+    "es": "☆ Marcar",
+    "fr": "☆ Ajouter un signet",
+    "ur": "☆ نشانی لگائیں",
+    "ml": "☆ ബുക്ക്മാർക്ക്"
+  },
+  "Search kithabs and authors": {
+    "ar": "ابحث باسم الكتاب أو المؤلف...",
+    "es": "Buscar libros y autores",
+    "fr": "Rechercher des livres et des auteurs",
+    "ur": "کتاب یا مصنف تلاش کریں",
+    "ml": "കിതാബ്, രചയിതാവ് എന്നിവ തിരയുക"
+  },
+  "THE SCHOLARS BEHIND THE KITHABS": {
+    "ar": "علماء ومؤلفون",
+    "es": "LOS AUTORES DE LOS KITHABS",
+    "fr": "LES AUTEURS DES KITHABS",
+    "ur": "کتب کے مصنفین",
+    "ml": "കിതാബുകളുടെ രചയിതാക്കൾ"
+  },
+  "View profile →": {
+    "ar": "عرض التعريف ←",
+    "es": "Ver perfil →",
+    "fr": "Voir le profil →",
+    "ur": "تعارف دیکھیں ←",
+    "ml": "വിവരങ്ങൾ കാണുക →"
+  },
+  "← Authors": {
+    "ar": "المؤلفون ←",
+    "es": "← Autores",
+    "fr": "← Auteurs",
+    "ur": "مصنفین ←",
+    "ml": "← രചയിതാക്കൾ"
+  },
+  "AUTHOR PROFILE": {
+    "ar": "التعريف بالمؤلف",
+    "es": "PERFIL DEL AUTOR",
+    "fr": "PROFIL DE L’AUTEUR",
+    "ur": "مصنف کا تعارف",
+    "ml": "രചയിതാവിന്റെ വിവരങ്ങൾ"
+  },
+  "About the author": {
+    "ar": "عن المؤلف",
+    "es": "Sobre el autor",
+    "fr": "À propos de l’auteur",
+    "ur": "مصنف کے بارے میں",
+    "ml": "രചയിതാവിനെക്കുറിച്ച്"
+  },
+  "available kithabs": {
+    "ar": "من الكتب المتاحة",
+    "es": "kithabs disponibles",
+    "fr": "kithabs disponibles",
+    "ur": "دستیاب کتب",
+    "ml": "ലഭ്യമായ കിതാബുകൾ"
+  },
+  "Kithabs by this author": {
+    "ar": "كتب المؤلف",
+    "es": "Kithabs de este autor",
+    "fr": "Kithabs de cet auteur",
+    "ur": "اس مصنف کی کتب",
+    "ml": "രചയിതാവിന്റെ കിതാബുകൾ"
+  },
+  "Death year (AH)": {
+    "ar": "سنة الوفاة هـ",
+    "es": "Fallecimiento (H)",
+    "fr": "Décès (H)",
+    "ur": "سن وفات ہجری",
+    "ml": "വഫാത്ത് വർഷം (ഹി.)"
+  },
+  "Explore author profiles and their available kithabs. Names remain in Arabic.": {
+    "ar": "تصفح المؤلفين وكتبهم المتاحة، مع بقاء الأسماء بالعربية.",
+    "es": "Explore autores y sus kithabs disponibles. Los nombres se conservan en árabe.",
+    "fr": "Explorez les auteurs et leurs kithabs. Les noms restent en arabe.",
+    "ur": "مصنفین اور ان کی دستیاب کتب دیکھیں۔ نام عربی میں رہیں گے۔",
+    "ml": "രചയിതാക്കളെയും ലഭ്യമായ കിതാബുകളെയും കാണുക. പേരുകൾ അറബിയിൽ തുടരും."
+  },
+  "A verified biography has not been added yet. The collection and subject details below reflect the available catalogue.": {
+    "ar": "لم تضف ترجمة موثقة بعد. تعرض هذه الصفحة الكتب والفنون المتاحة في الفهرس.",
+    "es": "Todavía no se ha añadido una biografía verificada. Aquí se muestran los kithabs y materias del catálogo.",
+    "fr": "Aucune biographie vérifiée n’a encore été ajoutée. Les kithabs et disciplines disponibles figurent ci-dessous.",
+    "ur": "مصدقہ سوانح ابھی شامل نہیں۔ ذیل میں فہرست کی دستیاب کتب اور فنون ہیں۔",
+    "ml": "സ്ഥിരീകരിച്ച ജീവചരിത്രം ഇതുവരെ ചേർത്തിട്ടില്ല. ലഭ്യമായ കിതാബുകളും വിഷയങ്ങളുമാണ് താഴെ കാണിക്കുന്നത്."
+  },
+  "Choose a subject, open an original edition, and make space for focused study.": {
+    "ar": "اختر فناً وافتح نسخة أصلية للقراءة والدراسة.",
+    "es": "Elija una materia y lea una edición original.",
+    "fr": "Choisissez une discipline et lisez une édition originale.",
+    "ur": "فن منتخب کریں اور اصل نسخہ پڑھیں۔",
+    "ml": "ഒരു ഫന്നും ഒറിജിനൽ പതിപ്പും തിരഞ്ഞെടുത്ത് വായന തുടങ്ങുക."
+  },
+  "Read verified Arabic texts, explore classical scholarship, and discover references with a modern scholarly reading experience.": {
+    "ar": "اقرأ الكتب العربية واستكشف التراث العلمي في مكتبة رقمية منظمة.",
+    "es": "Lea kithabs árabes y explore el patrimonio académico.",
+    "fr": "Lisez les kithabs arabes et explorez le patrimoine savant.",
+    "ur": "عربی کتب اور علمی ورثے کا مطالعہ کریں۔",
+    "ml": "അറബി കിതാബുകളും വിജ്ഞാന പാരമ്പര്യവും ആധുനിക വായനാസൗകര്യത്തോടെ പരിചയപ്പെടുക."
+  },
+  "Discover classical Islamic kithabs in a beautifully organized digital library. Read, explore, and continue your journey of knowledge.": {
+    "ar": "اكتشف الكتب الإسلامية في مكتبة رقمية منظمة.",
+    "es": "Descubra kithabs islámicos en una biblioteca organizada.",
+    "fr": "Découvrez les kithabs islamiques dans une bibliothèque organisée.",
+    "ur": "منظم ڈیجیٹل کتب خانے میں اسلامی کتب دیکھیں۔",
+    "ml": "ക്രമീകരിച്ച ഡിജിറ്റൽ ലൈബ്രറിയിൽ ഇസ്‌ലാമിക കിതാബുകൾ കണ്ടെത്തുക."
+  },
+  "Open any PDF to keep your place, bookmark pages and write private notes.": {
+    "ar": "افتح كتاباً لحفظ موضع القراءة وإضافة العلامات والملاحظات.",
+    "es": "Abra un PDF para guardar su progreso, marcadores y notas.",
+    "fr": "Ouvrez un PDF pour enregistrer progression, signets et notes.",
+    "ur": "PDF کھول کر مطالعے کی جگہ، نشانیاں اور نوٹس محفوظ کریں۔",
+    "ml": "PDF തുറന്ന് വായിച്ച സ്ഥലം, ബുക്ക്മാർക്കുകൾ, കുറിപ്പുകൾ എന്നിവ സൂക്ഷിക്കാം."
+  },
+  "Remove hides a kithab from this list on this device. It remains in the library.": {
+    "ar": "الإخفاء يزيل الكتاب من هذه القائمة على جهازك فقط، ويبقى في المكتبة.",
+    "es": "Ocultar quita el kithab de esta lista en su dispositivo; permanece en la biblioteca.",
+    "fr": "Masquer retire le kithab de cette liste sur cet appareil, sans le retirer de la bibliothèque.",
+    "ur": "ہٹانے سے صرف اس آلے کی فہرست سے چھپے گا، کتاب کتب خانے میں رہے گی۔",
+    "ml": "ഒഴിവാക്കുമ്പോൾ ഈ ഉപകരണത്തിലെ പട്ടികയിൽനിന്ന് മാത്രം മറയും; കിതാബ് ലൈബ്രറിയിൽ തുടരും."
+  },
+  "Search the Arabic title, author or English catalogue name. Scanned PDF page text is not indexed.": {
+    "ar": "ابحث بعنوان الكتاب أو اسم المؤلف. النص المصور داخل PDF غير مفهرس.",
+    "es": "Busque por título o autor. El texto de los PDF escaneados no está indexado.",
+    "fr": "Recherchez par titre ou auteur. Le texte des PDF numérisés n’est pas indexé.",
+    "ur": "عنوان یا مصنف سے تلاش کریں۔ اسکین شدہ PDF کا متن تلاش میں شامل نہیں۔",
+    "ml": "കിതാബിന്റെയോ രചയിതാവിന്റെയോ പേര് തിരയാം. സ്കാൻ ചെയ്ത PDF-യിലെ വരികൾ തിരയാനാവില്ല."
+  },
+  "No matching titles. Try a shorter title or the author's name.": {
+    "ar": "لا توجد نتائج. جرّب عنواناً أقصر أو اسم المؤلف.",
+    "es": "Sin resultados. Pruebe un título más corto o el nombre del autor.",
+    "fr": "Aucun résultat. Essayez un titre plus court ou le nom de l’auteur.",
+    "ur": "نتائج نہیں ملے۔ مختصر عنوان یا مصنف کا نام آزمائیں۔",
+    "ml": "കണ്ടെത്താനായില്ല. ചെറിയ പേരോ രചയിതാവിന്റെ പേരോ ഉപയോഗിക്കുക."
+  },
+  "Saved automatically · Arrow keys turn pages.": {
+    "ar": "يحفظ تلقائياً · استخدم الأسهم للتنقل.",
+    "es": "Guardado automático · Use las flechas para navegar.",
+    "fr": "Enregistrement automatique · Utilisez les flèches.",
+    "ur": "خودکار محفوظ · تیروں سے صفحہ بدلیں۔",
+    "ml": "സ്വയം സൂക്ഷിക്കും · Arrow keys ഉപയോഗിച്ച് പേജ് മാറ്റാം."
+  },
+  "The catalogue could not be reached. Please try again.": {
+    "ar": "تعذر الاتصال بالفهرس. حاول مرة أخرى.",
+    "es": "No se pudo acceder al catálogo. Inténtalo de nuevo.",
+    "fr": "Catalogue inaccessible. Réessayez.",
+    "ur": "فہرست دستیاب نہیں۔ دوبارہ کوشش کریں۔",
+    "ml": "കാറ്റലോഗ് ലഭ്യമല്ല. വീണ്ടും ശ്രമിക്കുക."
+  },
+  "Unable to render this page.": {
+    "ar": "تعذر عرض هذه الصفحة.",
+    "es": "No se puede mostrar esta página.",
+    "fr": "Impossible d’afficher cette page.",
+    "ur": "یہ صفحہ دکھایا نہیں جا سکا۔",
+    "ml": "ഈ പേജ് പ്രദർശിപ്പിക്കാനായില്ല."
+  },
+  "The PDF could not be opened. Please try again.": {
+    "ar": "تعذر فتح الملف. حاول مرة أخرى.",
+    "es": "No se pudo abrir el PDF. Inténtalo de nuevo.",
+    "fr": "Impossible d’ouvrir le PDF. Réessayez.",
+    "ur": "PDF نہیں کھل سکا۔ دوبارہ کوشش کریں۔",
+    "ml": "PDF തുറക്കാനായില്ല. വീണ്ടും ശ്രമിക്കുക."
+  },
+  "Write a reference, question or reflection…": {
+    "ar": "اكتب مرجعاً أو سؤالاً أو ملاحظة…",
+    "es": "Escribe una referencia, pregunta o reflexión…",
+    "fr": "Écrivez une référence, question ou réflexion…",
+    "ur": "حوالہ، سوال یا نوٹ لکھیں…",
+    "ml": "റഫറൻസ്, ചോദ്യം, കുറിപ്പ് എന്നിവ എഴുതുക…"
+  },
+  "Matching verified text pages": {
+    "ar": "صفحات النص المطابقة",
+    "es": "Páginas de texto coincidentes",
+    "fr": "Pages de texte correspondantes",
+    "ur": "متعلقہ متنی صفحات",
+    "ml": "യോജിക്കുന്ന ടെക്സ്റ്റ് പേജുകൾ"
+  },
+  "Arabic Reader": {
+    "ar": "قارئ النص العربي",
+    "es": "Lector árabe",
+    "fr": "Lecteur arabe",
+    "ur": "عربی ریڈر",
+    "ml": "അറബി റീഡർ"
+  },
+  "← Back to book": {
+    "ar": "← العودة إلى الكتاب",
+    "es": "← Volver al libro",
+    "fr": "← Retour au livre",
+    "ur": "← کتاب پر واپس",
+    "ml": "← കിതാബിലേക്ക്"
+  },
+  "No text found. Make sure the edition is verified and pages have been imported.": {
+    "ar": "لا يتوفر نص لهذه الطبعة حالياً.",
+    "es": "No hay texto disponible para esta edición.",
+    "fr": "Aucun texte disponible pour cette édition.",
+    "ur": "اس نسخے کا متن ابھی دستیاب نہیں۔",
+    "ml": "ഈ പതിപ്പിന്റെ ടെക്സ്റ്റ് ഇപ്പോൾ ലഭ്യമല്ല."
+  },
+  "Printed page number depends on the selected source edition.": {
+    "ar": "يعتمد ترقيم الصفحات على الطبعة المختارة.",
+    "es": "La numeración depende de la edición seleccionada.",
+    "fr": "La pagination dépend de l’édition choisie.",
+    "ur": "صفحہ نمبر منتخب نسخے کے مطابق ہے۔",
+    "ml": "പേജ് നമ്പർ തിരഞ്ഞെടുത്ത പതിപ്പിനെ ആശ്രയിക്കുന്നു."
+  }
+}

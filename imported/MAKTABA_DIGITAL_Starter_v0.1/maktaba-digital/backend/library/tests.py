@@ -55,3 +55,20 @@ class SubjectCollectionTests(TestCase):
         self.assertEqual([b['slug'] for b in response.data['results']],['test-mawlid'])
         response=client.get('/api/v1/books/',{'collection':'academic'})
         self.assertEqual([b['slug'] for b in response.data['results']],['test-fiqh'])
+
+class AuthorCatalogueTests(TestCase):
+    def test_author_filter_only_returns_published_related_kithabs(self):
+        a=Author.objects.create(name_ar='Author one')
+        b=Author.objects.create(name_ar='Author two')
+        for author,slug,status in [(a,'one','published'),(a,'draft','draft'),(b,'two','published')]:
+            Book.objects.create(title_ar=slug,slug=slug,author=author,status=status)
+        client=APIClient()
+        result=client.get('/api/v1/books/',{'author':a.pk})
+        self.assertEqual([item['slug'] for item in result.data['results']],['one'])
+        self.assertEqual(client.get('/api/v1/books/',{'author':'invalid'}).data['count'],0)
+    def test_unknown_and_quran_are_not_listed_as_authors(self):
+        for i,name in enumerate(['غير محدد في بيانات النسخة','كلام الله تعالى','Known author']):
+            author=Author.objects.create(name_ar=name)
+            Book.objects.create(title_ar=name,slug=f'author-{i}',author=author,status='published')
+        result=APIClient().get('/api/v1/authors/')
+        self.assertEqual([item['name_ar'] for item in result.data['results']],['Known author'])
