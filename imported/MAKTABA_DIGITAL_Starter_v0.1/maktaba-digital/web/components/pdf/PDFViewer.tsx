@@ -1,191 +1,22 @@
-
 "use client";
-
 import { useEffect, useRef, useState } from "react";
+import type { PDFDocumentProxy, PDFDocumentLoadingTask, RenderTask } from "pdfjs-dist";
+import { readingEntries, saveReading } from "@/lib/reading";
+import Link from "next/link";
 
-type PDFViewerProps = {
-  url: string;
-};
-
-export default function PDFViewer({ url }: PDFViewerProps) {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [page, setPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(0);
-  const [scale, setScale] = useState(1.2);
-  const [error, setError] = useState("");
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    let cancelled = false;
-    let documentTask: {
-      destroy: () => Promise<void>;
-    } | null = null;
-
-    async function loadDocument() {
-      setLoading(true);
-      setError("");
-      setPage(1);
-      setTotalPages(0);
-
-      try {
-        const pdfjs = await import("pdfjs-dist");
-
-        pdfjs.GlobalWorkerOptions.workerSrc =
-          "/pdfjs/pdf.worker.min.mjs";
-
-        const task = pdfjs.getDocument({
-          url,
-          withCredentials: false,
-        });
-
-        documentTask = task;
-
-        const pdf = await task.promise;
-
-        if (!cancelled) {
-          setTotalPages(pdf.numPages);
-          setLoading(false);
-        }
-      } catch {
-        if (!cancelled) {
-          setError("Unable to load PDF.");
-          setLoading(false);
-        }
-      }
-    }
-
-    void loadDocument();
-
-    return () => {
-      cancelled = true;
-      if (documentTask) {
-        void documentTask.destroy();
-      }
-    };
-  }, [url]);
-
-  useEffect(() => {
-    if (!totalPages) return;
-
-    let cancelled = false;
-    let renderTask: {
-      cancel: () => void;
-      promise: Promise<void>;
-    } | null = null;
-
-    let loadingTask: {
-      destroy: () => Promise<void>;
-    } | null = null;
-
-    async function renderPage() {
-      try {
-        const pdfjs = await import("pdfjs-dist");
-
-        const task = pdfjs.getDocument({ url });
-        loadingTask = task;
-
-        const pdf = await task.promise;
-        const pdfPage = await pdf.getPage(page);
-
-        if (cancelled || !canvasRef.current) return;
-
-        const viewport = pdfPage.getViewport({ scale });
-        const canvas = canvasRef.current;
-        const context = canvas.getContext("2d");
-
-        if (!context) return;
-
-        canvas.width = Math.ceil(viewport.width);
-        canvas.height = Math.ceil(viewport.height);
-
-        const currentRender = pdfPage.render({
-          canvas,
-          canvasContext: context,
-          viewport,
-        });
-
-        renderTask = currentRender;
-
-        await currentRender.promise;
-      } catch (err) {
-        if (!cancelled && !(err instanceof Error && err.name === "RenderingCancelledException")) {
-          setError("Unable to render this page.");
-        }
-      }
-    }
-
-    void renderPage();
-
-    return () => {
-      cancelled = true;
-      if (renderTask) renderTask.cancel();
-      if (loadingTask) void loadingTask.destroy();
-    };
-  }, [url, page, scale, totalPages]);
-
-  return (
-    <section style={{ width: "100%" }}>
-      <div
-        style={{
-          display: "flex",
-          flexWrap: "wrap",
-          alignItems: "center",
-          justifyContent: "center",
-          gap: 12,
-          marginBottom: 20,
-        }}
-      >
-        <button
-          onClick={() => setPage((p) => Math.max(1, p - 1))}
-          disabled={page <= 1}
-        >
-          ← Previous
-        </button>
-
-        <span>
-          Page {page} / {totalPages || "—"}
-        </span>
-
-        <button
-          onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-          disabled={!totalPages || page >= totalPages}
-        >
-          Next →
-        </button>
-
-        <button
-          onClick={() => setScale((s) => Math.max(0.5, s - 0.2))}
-        >
-          −
-        </button>
-
-        <span>{Math.round(scale * 100)}%</span>
-
-        <button
-          onClick={() => setScale((s) => Math.min(3, s + 0.2))}
-        >
-          +
-        </button>
-      </div>
-
-      {loading && <p style={{ textAlign: "center" }}>Loading PDF…</p>}
-
-      {error && (
-        <p role="alert" style={{ color: "#F2A8A8", textAlign: "center" }}>
-          {error}
-        </p>
-      )}
-
-      <div style={{ overflow: "auto", textAlign: "center" }}>
-        <canvas
-          ref={canvasRef}
-          style={{
-            maxWidth: "none",
-            background: "#FFFFFF",
-            boxShadow: "0 6px 28px rgba(0,0,0,0.2)",
-          }}
-        />
-      </div>
-    </section>
-  );
+type Props={url:string;volume?:string;title?:string};
+export default function PDFViewer({url,volume="preview",title="PDF Reader"}:Props){
+ const canvas=useRef<HTMLCanvasElement>(null), host=useRef<HTMLDivElement>(null), frame=useRef<HTMLElement>(null), doc=useRef<PDFDocumentProxy|null>(null);
+ const [page,setPage]=useState(1),[total,setTotal]=useState(0),[zoom,setZoom]=useState(1),[width,setWidth]=useState(700),[ready,setReady]=useState(false),[error,setError]=useState(""),[busy,setBusy]=useState(true),[marks,setMarks]=useState<number[]>([]),[notes,setNotes]=useState<Record<string,string>>({}),[panel,setPanel]=useState(false),[theme,setTheme]=useState("paper"),[jump,setJump]=useState("1");
+ useEffect(()=>{let dead=false; let task:PDFDocumentLoadingTask|undefined; setReady(false);setBusy(true);setError("");setTotal(0);
+ const saved=readingEntries()[volume];setPage(saved?.page||1);setMarks(saved?.bookmarks||[]);setNotes(saved?.notes||{});
+ (async()=>{try{const pdfjs=await import("pdfjs-dist");pdfjs.GlobalWorkerOptions.workerSrc="/pdfjs/pdf.worker.min.mjs"; task=pdfjs.getDocument({url}); const pdf=await task.promise;if(dead)return; doc.current=pdf;setTotal(pdf.numPages);setPage(p=>Math.max(1,Math.min(pdf.numPages,p)));setReady(true);}catch{if(!dead){setError("The PDF could not be opened. Please try again.");setBusy(false);}}})();
+ return()=>{dead=true;doc.current=null;void task?.destroy();};},[url,volume]);
+ useEffect(()=>{if(!host.current)return;const observer=new ResizeObserver(entries=>setWidth(Math.max(240,entries[0].contentRect.width-32)));observer.observe(host.current);return()=>observer.disconnect();},[]);
+ useEffect(()=>{if(!ready||!doc.current)return;let dead=false;let task:RenderTask|undefined;setBusy(true);setError("");
+ (async()=>{try{const pdfPage=await doc.current!.getPage(page);if(dead||!canvas.current)return;const natural=pdfPage.getViewport({scale:1});const scale=(Math.min(width,1100)/natural.width)*zoom; const ratio=Math.min(window.devicePixelRatio||1,2);const viewport=pdfPage.getViewport({scale});const c=canvas.current;const ctx=c.getContext("2d");if(!ctx)return;c.width=Math.floor(viewport.width*ratio);c.height=Math.floor(viewport.height*ratio);c.style.width=`${viewport.width}px`;c.style.height=`${viewport.height}px`;task=pdfPage.render({canvas:c,canvasContext:ctx,viewport,transform:ratio===1?undefined:[ratio,0,0,ratio,0,0]});await task.promise;if(!dead)setBusy(false);}catch(e){if(!dead&&!(e instanceof Error&&e.name==="RenderingCancelledException")){setError("Unable to render this page.");setBusy(false);}}})();return()=>{dead=true;task?.cancel();};},[ready,page,width,zoom]);
+ useEffect(()=>{setJump(String(page));if(ready)saveReading({volume,title,page,total,updated:Date.now(),bookmarks:marks,notes});},[page,total,ready,volume,title,marks,notes]);
+ useEffect(()=>{const key=(e:KeyboardEvent)=>{if((e.target as HTMLElement).matches("input,textarea,select"))return;if(e.key==="ArrowRight"){e.preventDefault();setPage(p=>Math.min(total,p+1));}if(e.key==="ArrowLeft"){e.preventDefault();setPage(p=>Math.max(1,p-1));}};window.addEventListener("keydown",key);return()=>window.removeEventListener("keydown",key);},[total]);
+ const go=()=>setPage(Math.max(1,Math.min(total,Number(jump)||1)));
+ return <section ref={frame} className={`pdf-room theme-${theme}`}><div className="reader-toolbar"><Link href="/reading-rooms" className="reader-back">← Reading rooms</Link><span className="reader-book" lang="ar" dir="auto">{title}</span><button onClick={()=>setPanel(p=>!p)} aria-expanded={panel}>My notes & bookmarks</button></div><div className="reader-controls" aria-label="PDF controls"><button disabled={page<=1||!ready} onClick={()=>setPage(p=>p-1)}>← Previous</button><form onSubmit={e=>{e.preventDefault();go();}}><label htmlFor="pdf-page">Page</label><input id="pdf-page" type="number" min={1} max={total||1} value={jump} onChange={e=>setJump(e.target.value)} onBlur={go}/><span>/ {total||"—"}</span></form><button disabled={page>=total||!ready} onClick={()=>setPage(p=>p+1)}>Next →</button><span className="control-divider"/><button aria-label="Zoom out" onClick={()=>setZoom(z=>Math.max(.5,z-.25))}>−</button><button onClick={()=>setZoom(1)} title="Fit page width">{Math.round(zoom*100)}% · Fit</button><button aria-label="Zoom in" onClick={()=>setZoom(z=>Math.min(3,z+.25))}>+</button><select aria-label="Reading theme" value={theme} onChange={e=>setTheme(e.target.value)}><option value="paper">Paper</option><option value="sepia">Sepia</option><option value="night">Night</option></select><button onClick={()=>{if(document.fullscreenElement)void document.exitFullscreen();else void frame.current?.requestFullscreen();}}>Fullscreen</button><button disabled={!ready} aria-pressed={marks.includes(page)} onClick={()=>setMarks(m=>m.includes(page)?m.filter(n=>n!==page):[...m,page].sort((a,b)=>a-b))}>{marks.includes(page)?"★ Saved":"☆ Bookmark"}</button></div><div className="reader-progress" aria-label={`Page ${page} of ${total}`}><span style={{width:`${total?page/total*100:0}%`}}/></div><div className={`reader-workspace ${panel?"has-panel":""}`}><div className="pdf-canvas-wrap" ref={host} aria-busy={busy}>{busy&&<div className="pdf-status" role="status">Opening page…</div>}{error&&<p className="pdf-error" role="alert">{error}</p>}<canvas ref={canvas} aria-label={`Original PDF, page ${page} of ${total}`}/></div>{panel&&<aside className="reader-sidebar"><h2>Your reading desk</h2><p className="muted">Saved on this browser/device.</p><h3>Bookmarks</h3><div className="bookmark-list">{marks.map(n=><button key={n} onClick={()=>setPage(n)}>Page {n}</button>)}{!marks.length&&<p>No bookmarks yet.</p>}</div><h3>Note for page {page}</h3><textarea aria-label={`Note for page ${page}`} value={notes[String(page)]||""} onChange={e=>setNotes(n=>({...n,[page]:e.target.value}))} placeholder="Write a reference, question or reflection…" maxLength={5000}/><small>Saved automatically · Arrow keys turn pages.</small><a href={url} target="_blank" rel="noreferrer" className="reader-original">Open original PDF ↗</a></aside>}</div></section>;
 }

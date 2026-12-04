@@ -29,3 +29,6 @@ urlpatterns.append(
     )
 )
 
+
+from library.pdf_import import PDFImportAPIView
+urlpatterns.append(path('api/v1/admin/import-pdf/', PDFImportAPIView.as_view(), name='operator-pdf-import'))

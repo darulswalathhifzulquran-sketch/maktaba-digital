@@ -25,6 +25,10 @@ class BookViewSet(viewsets.ReadOnlyModelViewSet):
     lookup_field='slug'
     filter_backends=[filters.SearchFilter]
     search_fields=['title_ar','title_en','author__name_ar']
+    def get_queryset(self):
+        qs=super().get_queryset()
+        category=self.request.query_params.get('category')
+        return qs.filter(categories__slug=category).distinct() if category else qs
     def get_serializer_class(self):return BookDetailSerializer if self.action=='retrieve' else BookSerializer
     @action(detail=True,methods=['get'],pagination_class=SinglePagePagination)
     def pages(self,request,slug=None):

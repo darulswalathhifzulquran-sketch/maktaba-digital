@@ -13,7 +13,7 @@ export default async function Library({
 
   try {
     data = await getJson<Paginated<Book>>(
-      `/books/?page=${encodeURIComponent(params.page || "1")}`
+      `/books/?page=${encodeURIComponent(params.page || "1")}${params.category ? "&category=" + encodeURIComponent(params.category) : ""}`
     );
   } catch {
     // Keep the library accessible when the API is unavailable.
