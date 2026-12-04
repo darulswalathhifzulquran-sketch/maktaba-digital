@@ -6,7 +6,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export async function GET(
-  _request: NextRequest,
+  request: NextRequest,
   context: { params: Promise<{ volumeId: string }> }
 ) {
   const { volumeId } = await context.params;
@@ -23,6 +23,7 @@ export async function GET(
       {
         cache: "no-store",
         redirect: "manual",
+        headers: request.headers.get("range") ? {Range: request.headers.get("range")!} : {},
       }
     );
 
@@ -33,9 +34,12 @@ export async function GET(
     }
 
     return new NextResponse(response.body, {
-      status: 200,
+      status: response.status,
       headers: {
         "Content-Type": "application/pdf",
+        ...(response.headers.get("content-range") ? {"Content-Range":response.headers.get("content-range")!} : {}),
+        ...(response.headers.get("content-length") ? {"Content-Length":response.headers.get("content-length")!} : {}),
+        "Accept-Ranges":"bytes",
         "Content-Disposition": 'inline; filename="book.pdf"',
         "Cache-Control": "no-store",
         "X-Content-Type-Options": "nosniff",

@@ -1,5 +1,5 @@
 from django.db.models import Q
-from django.http import FileResponse, Http404
+from django.http import FileResponse, Http404, StreamingHttpResponse, HttpResponse
 from django.shortcuts import get_object_or_404
 from rest_framework import viewsets,permissions,filters,generics
 from rest_framework.pagination import PageNumberPagination
@@ -91,6 +91,7 @@ class AdminPDFPreviewAPIView(APIView):
 
 class PublishedPDFAPIView(APIView):
     permission_classes = [permissions.AllowAny]
+    throttle_classes = []
 
     def get(self, request, volume_id):
         volume = get_object_or_404(
@@ -102,21 +103,48 @@ class PublishedPDFAPIView(APIView):
         if not volume.pdf_file:
             raise Http404("PDF not found")
 
-        try:
-            pdf = volume.pdf_file.open("rb")
-        except (FileNotFoundError, OSError):
-            raise Http404("PDF file unavailable")
-
-        response = FileResponse(
-            pdf,
-            content_type="application/pdf",
-            as_attachment=False,
-            filename="book.pdf",
-        )
-        response["Cache-Control"] = "no-store"
-        response["X-Content-Type-Options"] = "nosniff"
-        response["Content-Security-Policy"] = "frame-ancestors 'self'"
-
+        from django.conf import settings
+        from .pdf_ranges import byte_range
+        import os
+        if os.environ.get("DJANGO_STORAGE_BACKEND") == "s3":
+            storage = volume.pdf_file.storage
+            client = storage.connection.meta.client
+            bucket = settings.STORAGES['default']['OPTIONS']['bucket_name']
+            key = volume.pdf_file.name
+            meta = client.head_object(Bucket=bucket, Key=key)
+            size = meta['ContentLength']
+            requested = request.headers.get('Range')
+            try:
+                bounds = byte_range(requested, size)
+            except ValueError:
+                return HttpResponse(status=416, headers={'Content-Range':f'bytes */{size}'})
+            kwargs = {'Bucket':bucket, 'Key':key}
+            if bounds:
+                kwargs['Range'] = f'bytes={bounds[0]}-{bounds[1]}'
+            body = client.get_object(**kwargs)['Body']
+            def stream():
+                try:
+                    while True:
+                        chunk = body.read(65536)
+                        if not chunk: break
+                        yield chunk
+                finally:
+                    body.close()
+            response = StreamingHttpResponse(stream(), status=206 if bounds else 200, content_type='application/pdf')
+            response['Accept-Ranges'] = 'bytes'
+            response['Content-Length'] = bounds[1]-bounds[0]+1 if bounds else size
+            if bounds:
+                response['Content-Range'] = f'bytes {bounds[0]}-{bounds[1]}/{size}'
+        else:
+            try:
+                pdf = volume.pdf_file.open('rb')
+            except (FileNotFoundError, OSError):
+                raise Http404('PDF file unavailable')
+            response = FileResponse(pdf, content_type='application/pdf')
+        response['Content-Disposition'] = 'inline; filename="book.pdf"'
+        response['Cache-Control'] = 'private, no-store'
+        response['X-Content-Type-Options'] = 'nosniff'
+        response['Content-Security-Policy'] = "frame-ancestors 'self'"
         return response
 
   

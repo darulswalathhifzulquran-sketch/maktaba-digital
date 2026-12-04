@@ -3,6 +3,31 @@
 Next.js website with a Django API/Admin, PostgreSQL and persistent PDF storage.
 Docker is optional. Existing Docker Compose development remains supported.
 
+## Live deployment and reading features
+
+- Website: https://maktaba-digital.onrender.com
+- Reading rooms: https://maktaba-digital.onrender.com/reading-rooms
+- Backend Admin: https://maktaba-digital-api.onrender.com/admin/
+
+The existing deployment uses two Render Free web services, with a separate Neon
+PostgreSQL database and private PDF bucket. Both services share the workspace's
+free usage allowances; inactive services can sleep. Render service environment
+variables are the active deployment configuration. No credentials belong in Git.
+
+The PDF reader supports page navigation, page jump, fit-to-width zoom, fullscreen,
+paper/sepia/night appearance, bookmarks and per-page notes. Progress and annotations
+are saved in this browser's local storage; they are not synchronized across devices.
+Reading rooms group published PDFs by subject. Catalogue search finds titles and
+authors. Scanned PDF text is not indexed and imported editions are not automatically
+marked as editorially verified.
+
+The operator import endpoint is disabled unless `MAKTABA_IMPORT_KEY` is configured
+on the backend. It checks a bearer key, PDF signature and size, and deduplicates
+imports by file SHA-256. Clear the key when the one-time import is finished.
+Routine additions can continue through Django Admin. Existing Admin credentials are
+unchanged. PDF byte-range streaming avoids downloading an entire large book before
+opening a requested section.
+
 ## Free hosting setup
 
 No existing Supabase project is used or modified. This configuration creates
@@ -48,8 +73,7 @@ Docker development remain available. OCR is optional: install
 one minute to wake. Its free compute hours, build minutes and transfer quotas are
 limited. Neon also has usage limits; this is a small-library/hobby setup, not an
 unlimited always-on service. No PDF or database is kept on Render's temporary disk.
-Keep your own database/PDF backups. No cloud services have been provisioned just
-by adding these files to GitHub.
+Keep your own database/PDF backups. The deployment configuration alone does not provision cloud resources.
 
 Keep the backend URL. `/api/v1/health/` should return `{"status":"ok","service":"maktaba-api"}`.
 
