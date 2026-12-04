@@ -18,17 +18,34 @@ PUBLIC_BOOKS = Book.objects.filter(
 class AuthorViewSet(viewsets.ReadOnlyModelViewSet):
     queryset=Author.objects.filter(books__in=PUBLIC_BOOKS).distinct().order_by('name_ar')
     serializer_class=AuthorSerializer
+class SubjectPagination(PageNumberPagination):
+    page_size=200
+
 class CategoryViewSet(viewsets.ReadOnlyModelViewSet):
+    pagination_class=SubjectPagination
     queryset=Category.objects.all().order_by('name_ar');serializer_class=CategorySerializer
 class BookViewSet(viewsets.ReadOnlyModelViewSet):
     queryset=PUBLIC_BOOKS.select_related('author').prefetch_related('categories','editions').order_by('title_ar')
     lookup_field='slug'
-    filter_backends=[filters.SearchFilter]
+    filter_backends=[filters.SearchFilter,filters.OrderingFilter]
+    ordering_fields=['created_at','title_ar']
     search_fields=['title_ar','title_en','author__name_ar']
     def get_queryset(self):
         qs=super().get_queryset()
         category=self.request.query_params.get('category')
-        return qs.filter(categories__slug=category).distinct() if category else qs
+        if category:
+            return qs.filter(categories__slug__in=self.category_slugs(category)).distinct()
+        if self.request.query_params.get('collection')=='academic':
+            return qs.exclude(categories__slug__in=self.category_slugs('awrad')).distinct()
+        return qs
+    def category_slugs(self, slug):
+        slugs={slug}
+        pending=list(Category.objects.filter(slug=slug).values_list('id',flat=True))
+        while pending:
+            children=list(Category.objects.filter(parent_id__in=pending).values_list('id','slug'))
+            pending=[pk for pk,name in children if name not in slugs]
+            slugs.update(name for pk,name in children)
+        return slugs
     def get_serializer_class(self):return BookDetailSerializer if self.action=='retrieve' else BookSerializer
     @action(detail=True,methods=['get'],pagination_class=SinglePagePagination)
     def pages(self,request,slug=None):
@@ -111,7 +128,12 @@ class PublishedPDFAPIView(APIView):
             client = storage.connection.meta.client
             bucket = settings.STORAGES['default']['OPTIONS']['bucket_name']
             key = volume.pdf_file.name
-            meta = client.head_object(Bucket=bucket, Key=key)
+            from django.core.cache import cache
+            cache_key='pdf-size:'+str(volume.pk)+':'+key
+            meta=cache.get(cache_key)
+            if meta is None:
+                meta=client.head_object(Bucket=bucket, Key=key)
+                cache.set(cache_key,{'ContentLength':meta['ContentLength']},600)
             size = meta['ContentLength']
             requested = request.headers.get('Range')
             try:

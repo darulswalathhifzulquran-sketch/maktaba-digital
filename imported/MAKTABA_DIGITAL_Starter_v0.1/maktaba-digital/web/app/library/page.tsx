@@ -6,14 +6,14 @@ import styles from "./library.module.css";
 export default async function Library({
   searchParams,
 }: {
-  searchParams: Promise<{ page?: string; category?: string }>;
+  searchParams: Promise<{ page?: string; category?: string; collection?:string }>;
 }) {
   const params = await searchParams;
   let data: Paginated<Book> | null = null;
 
   try {
     data = await getJson<Paginated<Book>>(
-      `/books/?page=${encodeURIComponent(params.page || "1")}${params.category ? "&category=" + encodeURIComponent(params.category) : ""}`
+      `/books/?page=${encodeURIComponent(params.page || "1")}${params.category ? "&category=" + encodeURIComponent(params.category) : "&collection=" + encodeURIComponent(params.collection || "academic")}`
     );
   } catch {
     // Keep the library accessible when the API is unavailable.
@@ -21,20 +21,13 @@ export default async function Library({
 
   let books = data?.results || [];
 
-  if (params.category) {
-    books = books.filter((book) =>
-      book.categories.some(
-        (category) => category.slug === params.category
-      )
-    );
-  }
-
   const currentPage = Math.max(1, Number(params.page) || 1);
 
   const pageHref = (page: number) => {
     const query = new URLSearchParams();
     query.set("page", String(page));
 
+    if (params.collection) query.set("collection",params.collection);
     if (params.category) {
       query.set("category", params.category);
     }
@@ -58,16 +51,16 @@ export default async function Library({
         </div>
 
         <p className={styles.description}>
-          Discover classical Islamic books in a beautifully
+          Discover classical Islamic kithabs in a beautifully
           organized digital library. Read, explore, and
           continue your journey of knowledge.
         </p>
       </section>
 
-      <section className={styles.content}>
+      <section className={styles.content}><nav className="collection-switch" aria-label="Kithab collections"><Link href="/library">Academic Kithabs</Link><Link href="/library?category=awrad">Mawlid, Ratib & Adhkar</Link><Link href="/library?collection=all">All Kithabs</Link></nav>
         <div style={{ marginBottom: 28 }}>
           <h2 style={{ fontSize: 25, fontWeight: 700 }}>
-            Discover Books
+            Discover Kithabs
           </h2>
 
           <p style={{ color: "#667784", marginTop: 8 }}>
@@ -105,7 +98,7 @@ export default async function Library({
               </p>
 
               <span className={styles.openBook}>
-                Explore Book →
+                Explore Kithab →
               </span>
             </Link>
           ))}
@@ -113,7 +106,7 @@ export default async function Library({
 
         {!books.length && (
           <p className={styles.empty}>
-            No published books found in this collection.
+            No published kithabs found in this collection.
           </p>
         )}
 

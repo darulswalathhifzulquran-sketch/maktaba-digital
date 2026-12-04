@@ -8,7 +8,7 @@ export default function PDFReader() {
 
   const pdfUrl =
   `/api/pdf/${encodeURIComponent(volumeId)}`;
-  
+
   return (
     <main style={{ padding: '24px', maxWidth: '1100px', margin: 'auto' }}>
       <h1>MAKTABA DIGITAL — PDF Reader</h1>
@@ -23,7 +23,7 @@ export default function PDFReader() {
       />
 
       <iframe
-        title="Islamic Book PDF Reader"
+        title="Islamic Kithab PDF Reader"
         src={pdfUrl}
         style={{
           width: '100%',
@@ -35,4 +35,4 @@ export default function PDFReader() {
     </main>
   );
 }
-  
+

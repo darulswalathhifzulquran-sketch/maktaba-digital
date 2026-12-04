@@ -37,3 +37,21 @@ class PDFRangeTests(SimpleTestCase):
     def test_invalid_and_unsatisfiable(self):
         for value in ["bytes=100-", "bytes=30-20", "bytes=0-1,4-5", "bytes=-0", "bytes=-"]:
             with self.assertRaises(ValueError): byte_range(value,100)
+
+
+from django.test import TestCase
+from rest_framework.test import APIClient
+from .models import Category, Author, Book
+class SubjectCollectionTests(TestCase):
+    def test_parent_contains_children_and_academic_excludes_devotional(self):
+        parent=Category.objects.create(name_ar="Devotional",slug="awrad")
+        child=Category.objects.create(name_ar="Mawlid",slug="awrad-mawlid",parent=parent)
+        author=Author.objects.create(name_ar="Test")
+        devotional=Book.objects.create(title_ar="Mawlid",slug="test-mawlid",author=author,status="published")
+        devotional.categories.add(child)
+        academic=Book.objects.create(title_ar="Fiqh",slug="test-fiqh",author=author,status="published")
+        client=APIClient()
+        response=client.get('/api/v1/books/',{'category':'awrad'})
+        self.assertEqual([b['slug'] for b in response.data['results']],['test-mawlid'])
+        response=client.get('/api/v1/books/',{'collection':'academic'})
+        self.assertEqual([b['slug'] for b in response.data['results']],['test-fiqh'])

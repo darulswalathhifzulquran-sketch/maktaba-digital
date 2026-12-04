@@ -34,8 +34,8 @@ export default async function BookDetail({
   if (!book) {
     return (
       <main className="shell page">
-        <h1>Book unavailable</h1>
-        <p>This book is not currently available.</p>
+        <h1>Kithab unavailable</h1>
+        <p>This kithab is not currently available.</p>
         <Link href="/library">← Back to Library</Link>
       </main>
     );
@@ -79,7 +79,7 @@ export default async function BookDetail({
               letterSpacing: "2px",
             }}
           >
-            MAKTABA DIGITAL · BOOK COLLECTION
+            MAKTABA DIGITAL · KITHAB COLLECTION
           </p>
 
           <h1
@@ -135,7 +135,7 @@ export default async function BookDetail({
               marginBottom: "12px",
             }}
           >
-            Read this book
+            Read this kithab
           </h3>
 
           <p style={{ color: "#64757A" }}>
