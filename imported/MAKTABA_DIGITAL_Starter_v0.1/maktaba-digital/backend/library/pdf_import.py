@@ -35,6 +35,19 @@ class PDFImportAPIView(APIView):
             digest.update(chunk)
         sha = digest.hexdigest()
         slug = "pdf-" + sha[:24]
+        target_volume = request.data.get("volume_id")
+        if target_volume:
+            from django.core.files.storage import default_storage
+            from django.shortcuts import get_object_or_404
+            volume = get_object_or_404(Volume.objects.select_related("edition__book"),pk=target_volume)
+            key = "library/optimized/" + sha + ".pdf"
+            upload.seek(0)
+            if not default_storage.exists(key):
+                key = default_storage.save(key, upload)
+            # Keep the original object; update only this volume's reading copy.
+            volume.pdf_file = key
+            volume.save(update_fields=["pdf_file"])
+            return Response({"slug":volume.edition.book.slug,"volume":volume.pk,"optimized":True})
         existing = Book.objects.filter(slug=slug).first()
         if existing:
             volume = Volume.objects.filter(edition__book=existing).first()
