@@ -1,4 +1,4 @@
-from django.db.models import Q, Count
+from django.db.models import Q, Count, Exists, OuterRef
 from django.http import FileResponse, Http404, StreamingHttpResponse, HttpResponse
 from django.shortcuts import get_object_or_404
 from rest_framework import viewsets,permissions,filters,generics
@@ -9,9 +9,36 @@ from rest_framework.views import APIView
 from .models import Author,Category,Book,Edition,Page,Bookmark,Note,Volume
 from .serializers import (AuthorSerializer,CategorySerializer,BookSerializer,BookDetailSerializer,EditionSerializer,EditionDetailSerializer,PageSerializer,BookmarkSerializer,NoteSerializer)
 from .normalization import normalize_arabic
-from .catalogue_search import text_query, century_filter
+from .catalogue_search import text_query, century_filter, values_list
 class SinglePagePagination(PageNumberPagination):
     page_size=1
+    def clean_link(self,link):
+        from rest_framework.utils.urls import remove_query_param
+        if link:
+            for key in ['printed','volume','chapter']:link=remove_query_param(link,key)
+        return link
+    def get_next_link(self):return self.clean_link(super().get_next_link())
+    def get_previous_link(self):return self.clean_link(super().get_previous_link())
+    def get_page_number(self,request,paginator):
+        from rest_framework.exceptions import NotFound
+        qs=paginator.object_list
+        selected=None
+        if request.query_params.get('printed'):
+            n=request.query_params['printed']
+            if not n.isdecimal():raise NotFound('Invalid printed page.')
+            target=qs.filter(number=int(n))
+            volume=request.query_params.get('volume')
+            if volume:
+                if not volume.isdecimal():raise NotFound('Invalid volume.')
+                target=target.filter(volume__number=int(volume))
+            selected=target.first()
+        elif request.query_params.get('chapter'):
+            chapter=request.query_params['chapter']
+            if not chapter.isdecimal():raise NotFound('Invalid chapter.')
+            selected=qs.filter(chapter_id=int(chapter)).first()
+        else:return super().get_page_number(request,paginator)
+        if selected is None:raise NotFound('No verified page at this location.')
+        return qs.filter(Q(volume__number__lt=selected.volume.number)|Q(volume__number=selected.volume.number,number__lt=selected.number)).count()+1
 
 PUBLIC_BOOKS = Book.objects.filter(
     status=Book.Status.PUBLISHED
@@ -33,8 +60,21 @@ class SubjectPagination(PageNumberPagination):
 class CategoryViewSet(viewsets.ReadOnlyModelViewSet):
     pagination_class=SubjectPagination
     queryset=Category.objects.all().order_by('name_ar');serializer_class=CategorySerializer
+    def get_serializer_context(self):
+        context=super().get_serializer_context()
+        children={};books={}
+        for pk,parent in Category.objects.values_list('id','parent_id'):
+            children.setdefault(parent,[]).append(pk);books[pk]=set()
+        for category,book in Book.categories.through.objects.filter(book__status='published').values_list('category_id','book_id'):books[category].add(book)
+        def gather(pk,seen):
+            if pk in seen:return set()
+            result=set(books[pk])
+            for child in children.get(pk,[]):result |= gather(child,seen|{pk})
+            return result
+        context['subject_counts']={pk:len(gather(pk,set())) for pk in books}
+        return context
 class BookViewSet(viewsets.ReadOnlyModelViewSet):
-    queryset=PUBLIC_BOOKS.select_related('author').prefetch_related('categories','editions').order_by('title_ar')
+    queryset=PUBLIC_BOOKS.annotate(text_available=Exists(Page.objects.filter(volume__edition__book_id=OuterRef('pk'),volume__edition__verified=True,is_text_verified=True))).select_related('author').prefetch_related('categories','editions').order_by('title_ar')
     lookup_field='slug'
     filter_backends=[filters.SearchFilter,filters.OrderingFilter]
     ordering_fields=['created_at','title_ar']
@@ -43,9 +83,12 @@ class BookViewSet(viewsets.ReadOnlyModelViewSet):
         qs=super().get_queryset()
         author=self.request.query_params.get('author')
         if author:
-            qs=qs.filter(author_id=author) if author.isdecimal() else qs.none()
+            qs=qs.filter(author_id__in=values_list(author,True))
         p=self.request.query_params
-        if p.get('q'): qs=qs.filter(text_query(p['q'],['search_title','author__search_name'],p.get('mode','all')))
+        if p.get('q'):
+            fields={'title':['search_title'],'author':['author__search_name']}.get(p.get('field'),['search_title','author__search_name'])
+            qs=qs.filter(text_query(p['q'],fields,p.get('mode','all')))
+        if p.get('book'):qs=qs.filter(slug__in=values_list(p['book']))
         qs=century_filter(qs,p.get('century'),'author__')
         if p.get('pdf')=='1': qs=qs.filter(editions__volumes__pdf_file__gt='').distinct()
         qs=qs.order_by({'recent':'-created_at','title':'title_ar','author':'author__name_ar','oldest':'created_at'}.get(p.get('sort'),'title_ar'),'id')
@@ -56,8 +99,8 @@ class BookViewSet(viewsets.ReadOnlyModelViewSet):
             return qs.exclude(categories__slug__in=self.category_slugs('awrad')).distinct()
         return qs
     def category_slugs(self, slug):
-        slugs={slug}
-        pending=list(Category.objects.filter(slug=slug).values_list('id',flat=True))
+        slugs=set(values_list(slug))
+        pending=list(Category.objects.filter(slug__in=slugs).values_list('id',flat=True))
         while pending:
             children=list(Category.objects.filter(parent_id__in=pending).values_list('id','slug'))
             pending=[pk for pk,name in children if name not in slugs]
@@ -67,10 +110,17 @@ class BookViewSet(viewsets.ReadOnlyModelViewSet):
     @action(detail=True,methods=['get'],pagination_class=SinglePagePagination)
     def pages(self,request,slug=None):
         book=self.get_object()
-        qs=Page.objects.filter(volume__edition__book=book,volume__edition__verified=True).select_related('volume','chapter').order_by('volume__number','number')
-        if request.query_params.get('edition'):
-            qs=qs.filter(volume__edition_id=request.query_params['edition'])
-        return self.get_paginated_response(PageSerializer(self.paginate_queryset(qs),many=True).data)
+        qs=Page.objects.filter(volume__edition__book=book,volume__edition__verified=True,is_text_verified=True).select_related('volume','chapter').order_by('volume__number','number')
+        selected_edition=request.query_params.get('edition')
+        if selected_edition:
+            qs=qs.filter(volume__edition_id=selected_edition) if selected_edition.isdecimal() else qs.none()
+        else:
+            first=book.editions.filter(verified=True,volumes__pages__is_text_verified=True).order_by('id').first()
+            qs=qs.filter(volume__edition=first) if first else qs.none()
+        data=self.get_paginated_response(PageSerializer(self.paginate_queryset(qs),many=True).data)
+        data.data['editions']=EditionSerializer(book.editions.filter(verified=True,volumes__pages__is_text_verified=True).distinct(),many=True).data
+        data.data['position']=self.paginator.page.number
+        return data
 class EditionViewSet(viewsets.ReadOnlyModelViewSet):
     queryset=Edition.objects.filter(verified=True,book__status=Book.Status.PUBLISHED).prefetch_related('volumes__chapters')
     serializer_class=EditionDetailSerializer
@@ -92,8 +142,8 @@ class SearchAPIView(generics.ListAPIView):
         qs=Page.objects.filter(volume__edition__verified=True,is_text_verified=True,volume__edition__book__status=Book.Status.PUBLISHED).select_related('volume__edition__book')
         if len(q)<2: return qs.none()
         qs=qs.filter(text_query(q,['search_text'],p.get('mode','all')))
-        if p.get('book'): qs=qs.filter(volume__edition__book__slug=p['book'])
-        if p.get('author'): qs=qs.filter(volume__edition__book__author_id=p['author']) if p['author'].isdecimal() else qs.none()
+        if p.get('book'): qs=qs.filter(volume__edition__book__slug__in=values_list(p['book']))
+        if p.get('author'): qs=qs.filter(volume__edition__book__author_id__in=values_list(p['author'],True))
         if p.get('category'): qs=qs.filter(volume__edition__book__categories__slug__in=BookViewSet().category_slugs(p['category'])).distinct()
         qs=century_filter(qs,p.get('century'),'volume__edition__book__author__')
         return qs.order_by('volume__edition__book_id','volume__number','number')
@@ -190,3 +240,19 @@ class PublishedPDFAPIView(APIView):
         return response
 
   
+
+from .serializers import CatalogueEnquirySerializer
+from rest_framework.throttling import SimpleRateThrottle
+class EnquiryThrottle(SimpleRateThrottle):
+    scope='catalogue_enquiries'
+    rate='5/hour'
+    def get_cache_key(self,request,view):return self.cache_format%{'scope':self.scope,'ident':self.get_ident(request)}
+class CatalogueEnquiryAPIView(generics.CreateAPIView):
+    serializer_class=CatalogueEnquirySerializer
+    permission_classes=[permissions.AllowAny]
+    authentication_classes=[]
+    throttle_classes=[EnquiryThrottle]
+    def create(self,request,*args,**kwargs):
+        serializer=self.get_serializer(data=request.data);serializer.is_valid(raise_exception=True)
+        instance=serializer.save()
+        return Response({'id':instance.id,'status':'received'},status=201)

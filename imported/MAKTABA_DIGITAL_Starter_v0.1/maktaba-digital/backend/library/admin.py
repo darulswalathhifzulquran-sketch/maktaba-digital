@@ -146,3 +146,11 @@ class ExtractionJobAdmin(admin.ModelAdmin):
 
 
 
+
+from .models import CatalogueEnquiry
+@admin.register(CatalogueEnquiry)
+class CatalogueEnquiryAdmin(admin.ModelAdmin):
+    list_display=['id','subject','status','created_at']
+    list_filter=['status']
+    search_fields=['subject','message','reference']
+    readonly_fields=['created_at','updated_at']

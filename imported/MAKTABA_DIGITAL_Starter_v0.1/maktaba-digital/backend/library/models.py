@@ -147,3 +147,15 @@ class ExtractionJob(models.Model):
     def __str__(self):
         return f"Volume {self.volume_id} - {self.status}"
 
+
+class CatalogueEnquiry(Timestamped):
+    class Status(models.TextChoices):
+        NEW='new','New'
+        REVIEW='review','In review'
+        RESOLVED='resolved','Resolved'
+    subject=models.CharField(max_length=180)
+    message=models.TextField(max_length=4000)
+    reference=models.CharField(max_length=500,blank=True)
+    email=models.EmailField(blank=True)
+    status=models.CharField(max_length=20,choices=Status.choices,default=Status.NEW)
+    def __str__(self):return self.subject

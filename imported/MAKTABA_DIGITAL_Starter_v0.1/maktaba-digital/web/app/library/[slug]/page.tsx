@@ -122,7 +122,7 @@ export default async function BookDetail({
             {book.description}
           </p>
 
-          <FavoriteButton slug={book.slug} title={book.title_ar} author={book.author.name_ar}/><div>{book.categories.map(c=><Link className="tag arabic" key={c.id} href={`/library?category=${c.slug}`}>{c.name_ar}</Link>)}</div>{editions.map(e=><details className="edition-card" key={e.id}><summary lang="ar">{e.name} · <T text="Edition details"/></summary><dl>{[["Publisher",e.publisher],["Editor",e.editor],["Publication year",e.year]].map(([label,value])=>value&&<div key={label}><dt><T text={label!}/></dt><dd dir="auto">{value}</dd></div>)}{e.source_url&&<div><dt><T text="Source"/></dt><dd><a href={e.source_url} target="_blank" rel="noreferrer"><T text="View source ↗"/></a></dd></div>}{e.rights_note&&<div><dt><T text="Edition provenance"/></dt><dd dir="auto">{e.rights_note}</dd></div>}</dl><p className="muted"><T text="PDF page numbers can differ from the printed page numbering."/></p></details>)}
+          <div className="collection-switch"><Link href={`/search?target=text&book=${book.slug}`}><T text="Search this kithab"/></Link>{book.text_available&&<Link href={`/read/${book.slug}`}><T text="Read verified text"/></Link>}<Link href={`/enquiries?reference=${encodeURIComponent("/library/"+book.slug)}`}><T text="Report a correction"/></Link></div><FavoriteButton slug={book.slug} title={book.title_ar} author={book.author.name_ar}/><div>{book.categories.map(c=><Link className="tag arabic" key={c.id} href={`/library?category=${c.slug}`}>{c.name_ar}</Link>)}</div>{editions.map(e=><details className="edition-card" key={e.id}><summary lang="ar">{e.name} · <T text="Edition details"/></summary><dl>{[["Publisher",e.publisher],["Editor",e.editor],["Publication year",e.year]].map(([label,value])=>value&&<div key={label}><dt><T text={label!}/></dt><dd dir="auto">{value}</dd></div>)}{e.source_url&&<div><dt><T text="Source"/></dt><dd><a href={e.source_url} target="_blank" rel="noreferrer"><T text="View source ↗"/></a></dd></div>}{e.rights_note&&<div><dt><T text="Edition provenance"/></dt><dd dir="auto">{e.rights_note}</dd></div>}</dl><p className="muted"><T text="PDF page numbers can differ from the printed page numbering."/></p></details>)}
           <hr
             style={{
               border: 0,
@@ -186,7 +186,7 @@ export default async function BookDetail({
                     fontWeight: 600,
                   }}
                 >
-                  <T text="Read PDF →"/></Link>
+                  <T text="Read PDF →"/></Link><a className="tag" href={`/api/reader-pdf/${volume.id}`} download={`${book.slug}.pdf`}><T text="Download PDF"/></a>
               </div>
             ))
           )}

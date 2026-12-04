@@ -1144,5 +1144,287 @@
     "es": "Filtrar materias",
     "fr": "Filtrer les disciplines",
     "ur": "علوم چھانٹیں"
+  },
+  "Titles only": {
+    "ar": "عناوين الكتب فقط",
+    "es": "Solo títulos",
+    "fr": "Titres uniquement",
+    "ur": "صرف کتابوں کے عنوان"
+  },
+  "Author names only": {
+    "ar": "أسماء المؤلفين فقط",
+    "es": "Solo nombres de autores",
+    "fr": "Noms des auteurs uniquement",
+    "ur": "صرف مصنفین کے نام"
+  },
+  "Kithabs": {
+    "ar": "الكتب",
+    "es": "Kithabs",
+    "fr": "Kithabs",
+    "ur": "کتابیں"
+  },
+  "Use quotes for phrases, + for required words, - to exclude, and parentheses for alternatives.": {
+    "ar": "استخدم الاقتباس للعبارات، و+ للكلمات المطلوبة، و- للاستبعاد، والأقواس للبدائل.",
+    "es": "Usa comillas para frases, + para palabras necesarias, - para excluir y paréntesis para alternativas.",
+    "fr": "Guillemets pour les expressions, + pour les mots requis, - pour exclure et parenthèses pour les alternatives.",
+    "ur": "عبارت کے لیے اقتباس، لازم الفاظ کے لیے +، خارج کرنے کے لیے - اور متبادل کے لیے قوسین لگائیں۔"
+  },
+  "Select several scope items with Ctrl / Command. Leave selections empty to search all.": {
+    "ar": "اختر عدة عناصر باستعمال Ctrl / Command. اترك التحديد فارغاً للبحث في الجميع.",
+    "es": "Selecciona varios elementos con Ctrl / Command. Sin selección se busca en todos.",
+    "fr": "Sélectionnez plusieurs éléments avec Ctrl / Command. Sans sélection, la recherche porte sur tout.",
+    "ur": "Ctrl / Command سے کئی چیزیں منتخب کریں۔ تمام میں تلاش کے لیے انتخاب خالی رکھیں۔"
+  },
+  "Smaller text": {
+    "ar": "تصغير النص",
+    "es": "Texto más pequeño",
+    "fr": "Réduire le texte",
+    "ur": "چھوٹا متن"
+  },
+  "Larger text": {
+    "ar": "تكبير النص",
+    "es": "Texto más grande",
+    "fr": "Agrandir le texte",
+    "ur": "بڑا متن"
+  },
+  "Line spacing": {
+    "ar": "تباعد الأسطر",
+    "es": "Interlineado",
+    "fr": "Interligne",
+    "ur": "سطروں کا فاصلہ"
+  },
+  "Diacritics": {
+    "ar": "التشكيل",
+    "es": "Diacríticos",
+    "fr": "Signes diacritiques",
+    "ur": "اعراب"
+  },
+  "Copy page text": {
+    "ar": "نسخ نص الصفحة",
+    "es": "Copiar texto de la página",
+    "fr": "Copier le texte de la page",
+    "ur": "صفحے کا متن نقل کریں"
+  },
+  "Copy selected passage with reference": {
+    "ar": "نسخ المحدد مع الإحالة",
+    "es": "Copiar selección con referencia",
+    "fr": "Copier la sélection avec référence",
+    "ur": "منتخب عبارت مع حوالہ نقل کریں"
+  },
+  "Copy text with reference": {
+    "ar": "نسخ النص مع الإحالة",
+    "es": "Copiar texto con referencia",
+    "fr": "Copier le texte avec référence",
+    "ur": "متن مع حوالہ نقل کریں"
+  },
+  "Select a passage first.": {
+    "ar": "حدد مقطعاً أولاً.",
+    "es": "Selecciona un pasaje primero.",
+    "fr": "Sélectionnez d’abord un passage.",
+    "ur": "پہلے عبارت منتخب کریں۔"
+  },
+  "Printed page": {
+    "ar": "الصفحة المطبوعة",
+    "es": "Página impresa",
+    "fr": "Page imprimée",
+    "ur": "مطبوعہ صفحہ"
+  },
+  "Edition": {
+    "ar": "الطبعة",
+    "es": "Edición",
+    "fr": "Édition",
+    "ur": "نسخہ"
+  },
+  "Go": {
+    "ar": "اذهب",
+    "es": "Ir",
+    "fr": "Aller",
+    "ur": "جائیں"
+  },
+  "No verified text is available at this location. The original PDF may still be available.": {
+    "ar": "لا يتوفر نص محقق في هذا الموضع. قد يكون ملف PDF متاحاً.",
+    "es": "No hay texto verificado en esta ubicación. El PDF puede estar disponible.",
+    "fr": "Aucun texte vérifié à cet emplacement. Le PDF peut être disponible.",
+    "ur": "اس مقام پر تصدیق شدہ متن نہیں۔ اصل PDF دستیاب ہو سکتی ہے۔"
+  },
+  "Search this kithab": {
+    "ar": "البحث في هذا الكتاب",
+    "es": "Buscar en este kithab",
+    "fr": "Rechercher dans ce kithab",
+    "ur": "اس کتاب میں تلاش"
+  },
+  "Read verified text": {
+    "ar": "قراءة النص المحقق",
+    "es": "Leer texto verificado",
+    "fr": "Lire le texte vérifié",
+    "ur": "تصدیق شدہ متن پڑھیں"
+  },
+  "Open corresponding PDF page": {
+    "ar": "فتح صفحة PDF المقابلة",
+    "es": "Abrir página PDF correspondiente",
+    "fr": "Ouvrir la page PDF correspondante",
+    "ur": "متعلقہ PDF صفحہ کھولیں"
+  },
+  "Download PDF": {
+    "ar": "تنزيل PDF",
+    "es": "Descargar PDF",
+    "fr": "Télécharger le PDF",
+    "ur": "PDF ڈاؤن لوڈ کریں"
+  },
+  "Report a correction": {
+    "ar": "إبلاغ عن تصحيح",
+    "es": "Informar una corrección",
+    "fr": "Signaler une correction",
+    "ur": "تصحیح کی اطلاع دیں"
+  },
+  "Enquiries & corrections": {
+    "ar": "الاستفسارات والتصحيحات",
+    "es": "Consultas y correcciones",
+    "fr": "Questions et corrections",
+    "ur": "استفسارات اور تصحیحات"
+  },
+  "Enquiry subject": {
+    "ar": "عنوان الاستفسار",
+    "es": "Asunto de la consulta",
+    "fr": "Objet de la demande",
+    "ur": "استفسار کا عنوان"
+  },
+  "Page or kithab reference": {
+    "ar": "رابط الصفحة أو إحالة الكتاب",
+    "es": "Referencia de página o kithab",
+    "fr": "Référence de page ou de kithab",
+    "ur": "صفحے یا کتاب کا حوالہ"
+  },
+  "Email (optional)": {
+    "ar": "البريد الإلكتروني (اختياري)",
+    "es": "Correo (opcional)",
+    "fr": "Courriel (facultatif)",
+    "ur": "ای میل (اختیاری)"
+  },
+  "Message": {
+    "ar": "الرسالة",
+    "es": "Mensaje",
+    "fr": "Message",
+    "ur": "پیغام"
+  },
+  "Your message is visible only to the library administrators. An email address is optional.": {
+    "ar": "تظهر رسالتك لإدارة المكتبة فقط. البريد الإلكتروني اختياري.",
+    "es": "Tu mensaje solo es visible para los administradores. El correo es opcional.",
+    "fr": "Votre message est réservé aux administrateurs. Le courriel est facultatif.",
+    "ur": "آپ کا پیغام صرف منتظمین کو دکھائی دے گا۔ ای میل اختیاری ہے۔"
+  },
+  "Submit enquiry": {
+    "ar": "إرسال الاستفسار",
+    "es": "Enviar consulta",
+    "fr": "Envoyer la demande",
+    "ur": "استفسار بھیجیں"
+  },
+  "Sending…": {
+    "ar": "جار الإرسال…",
+    "es": "Enviando…",
+    "fr": "Envoi…",
+    "ur": "بھیجا جا رہا ہے…"
+  },
+  "Enquiry received. Reference number:": {
+    "ar": "تم استلام الاستفسار. رقمه:",
+    "es": "Consulta recibida. Número:",
+    "fr": "Demande reçue. Numéro :",
+    "ur": "استفسار موصول ہوا۔ حوالہ نمبر:"
+  },
+  "Too many submissions. Please try again later.": {
+    "ar": "تجاوزت عدد الرسائل المسموح. حاول لاحقاً.",
+    "es": "Demasiados envíos. Inténtalo más tarde.",
+    "fr": "Trop d’envois. Réessayez plus tard.",
+    "ur": "بہت زیادہ درخواستیں ہیں۔ بعد میں کوشش کریں۔"
+  },
+  "Please check the form and try again.": {
+    "ar": "راجع البيانات وحاول مرة أخرى.",
+    "es": "Revisa el formulario e inténtalo de nuevo.",
+    "fr": "Vérifiez le formulaire et réessayez.",
+    "ur": "فارم کی جانچ کرکے دوبارہ کوشش کریں۔"
+  },
+  "Could not submit. Please try again.": {
+    "ar": "تعذر الإرسال. حاول مرة أخرى.",
+    "es": "No se pudo enviar. Inténtalo de nuevo.",
+    "fr": "Envoi impossible. Réessayez.",
+    "ur": "بھیجا نہیں جا سکا۔ دوبارہ کوشش کریں۔"
+  },
+  "Report a catalogue error, a missing PDF page or a reading problem. Include the kithab and page reference.": {
+    "ar": "أبلغ عن خطأ في الفهرس أو صفحة ناقصة أو مشكلة قراءة، مع إحالة الكتاب والصفحة.",
+    "es": "Informa errores de catálogo, páginas ausentes o problemas de lectura con su referencia.",
+    "fr": "Signalez une erreur de catalogue, une page manquante ou un problème de lecture avec sa référence.",
+    "ur": "فہرست کی غلطی، نامکمل PDF یا مطالعے کے مسئلے کی اطلاع کتاب اور صفحے کے حوالے کے ساتھ دیں۔"
+  },
+  "Library guide": {
+    "ar": "دليل المكتبة",
+    "es": "Guía de la biblioteca",
+    "fr": "Guide de la bibliothèque",
+    "ur": "کتب خانے کی رہنمائی"
+  },
+  "Find kithabs": {
+    "ar": "العثور على الكتب",
+    "es": "Encontrar kithabs",
+    "fr": "Trouver des kithabs",
+    "ur": "کتابیں تلاش کریں"
+  },
+  "Browse subjects and subsubjects, explore author profiles, or use advanced search. A biography or a bibliography entry does not mean its PDF is available here.": {
+    "ar": "تصفح الفنون وفروعها والمؤلفين أو استخدم البحث المتقدم. وجود ترجمة أو عنوان في قائمة المؤلفات لا يعني توفر ملفه هنا.",
+    "es": "Explora materias, autores o la búsqueda avanzada. Una entrada bibliográfica no implica que su PDF esté disponible.",
+    "fr": "Explorez les disciplines, auteurs ou la recherche avancée. Une référence bibliographique ne garantit pas un PDF disponible.",
+    "ur": "علوم، ان کی شاخیں، مصنفین یا تفصیلی تلاش استعمال کریں۔ فہرست میں عنوان ہونے کا مطلب PDF کی دستیابی نہیں۔"
+  },
+  "Search syntax": {
+    "ar": "طريقة البحث",
+    "es": "Sintaxis de búsqueda",
+    "fr": "Syntaxe de recherche",
+    "ur": "تلاش کا طریقہ"
+  },
+  "Scope filters combine across authors, subjects, kithabs and centuries. Several selections within one filter are alternatives.": {
+    "ar": "تُجمع شروط المؤلفين والفنون والكتب والقرون معاً. وتكون الاختيارات داخل الشرط الواحد بدائل.",
+    "es": "Los filtros de autores, materias, kithabs y siglos se combinan. Dentro de un filtro, las selecciones son alternativas.",
+    "fr": "Les filtres d’auteurs, disciplines, kithabs et siècles se combinent. Dans un filtre, les sélections sont des alternatives.",
+    "ur": "مصنف، علم، کتاب اور صدی کے فلٹر اکٹھے لگتے ہیں۔ ایک فلٹر کے اندر انتخاب متبادل ہوتے ہیں۔"
+  },
+  "PDF and verified text": {
+    "ar": "PDF والنص المحقق",
+    "es": "PDF y texto verificado",
+    "fr": "PDF et texte vérifié",
+    "ur": "PDF اور تصدیق شدہ متن"
+  },
+  "PDF reading preserves the source pages. Verified text is a separate, reviewed transcription. Scanned page images need OCR and review before full-text search or copying.": {
+    "ar": "يحافظ PDF على صفحات النسخة الأصلية. والنص المحقق تفريغ مستقل مراجع. تحتاج الصور إلى OCR ومراجعة قبل البحث والنسخ النصي.",
+    "es": "El PDF conserva las páginas originales. El texto verificado es una transcripción revisada. Las imágenes requieren OCR y revisión.",
+    "fr": "Le PDF conserve les pages originales. Le texte vérifié est une transcription révisée. Les images nécessitent un OCR et une révision.",
+    "ur": "PDF اصل صفحات محفوظ رکھتی ہے۔ تصدیق شدہ متن الگ جانچا ہوا متن ہے۔ اسکین تصاویر کو تلاش اور نقل کے لیے OCR اور جانچ درکار ہے۔"
+  },
+  "PDF contents come from embedded document bookmarks. A file without an embedded index may not provide chapter navigation.": {
+    "ar": "يؤخذ فهرس PDF من علاماته المدمجة. وقد لا تتوفر روابط الفصول في ملف بلا فهرس.",
+    "es": "El índice PDF proviene de sus marcadores. Sin índice integrado puede no haber navegación por capítulos.",
+    "fr": "Le sommaire PDF vient des signets intégrés. Sans eux, la navigation par chapitre peut être indisponible.",
+    "ur": "PDF کی فہرست اس کے اندر موجود بُک مارکس سے آتی ہے۔ ان کے بغیر ابواب کی رہنمائی ممکن نہیں ہوتی۔"
+  },
+  "My library and backups": {
+    "ar": "مكتبتي والنسخ الاحتياطية",
+    "es": "Mi biblioteca y copias",
+    "fr": "Ma bibliothèque et sauvegardes",
+    "ur": "میری لائبریری اور بیک اپ"
+  },
+  "Sources and corrections": {
+    "ar": "المصادر والتصحيحات",
+    "es": "Fuentes y correcciones",
+    "fr": "Sources et corrections",
+    "ur": "ماخذ اور تصحیحات"
+  },
+  "Author profiles include their reference links where available. Uncertain dates remain unconfirmed. Catalogue metadata and source editions should be checked before academic citation.": {
+    "ar": "تتضمن تراجم المؤلفين روابط مصادرها عند توفرها. لا تُحسم التواريخ المختلف فيها بلا توثيق. راجع بيانات النسخة قبل الإحالة العلمية.",
+    "es": "Los perfiles incluyen fuentes disponibles. Las fechas inciertas quedan sin confirmar. Verifica la edición antes de citar.",
+    "fr": "Les profils indiquent les sources disponibles. Les dates incertaines restent non confirmées. Vérifiez l’édition avant de citer.",
+    "ur": "مصنفین کے تعارف میں دستیاب ماخذ کے روابط ہیں۔ غیر یقینی تاریخیں حتمی نہیں کی گئیں۔ علمی حوالے سے پہلے نسخے کی جانچ کریں۔"
+  },
+  "Invalid search expression. Check parentheses and scope selections.": {
+    "ar": "صيغة البحث غير صالحة. راجع الأقواس ونطاق البحث.",
+    "es": "Búsqueda no válida. Revisa paréntesis y filtros.",
+    "fr": "Expression invalide. Vérifiez les parenthèses et les filtres.",
+    "ur": "تلاش کا انداز درست نہیں۔ قوسین اور فلٹر دیکھیں۔"
   }
 }
