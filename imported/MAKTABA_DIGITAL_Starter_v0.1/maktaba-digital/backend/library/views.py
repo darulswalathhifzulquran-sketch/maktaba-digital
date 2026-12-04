@@ -47,7 +47,7 @@ class BookViewSet(viewsets.ReadOnlyModelViewSet):
         p=self.request.query_params
         if p.get('q'): qs=qs.filter(text_query(p['q'],['search_title','author__search_name'],p.get('mode','all')))
         qs=century_filter(qs,p.get('century'),'author__')
-        if p.get('pdf')=='1': qs=qs.filter(editions__verified=True,editions__volumes__pdf_file__gt='').distinct()
+        if p.get('pdf')=='1': qs=qs.filter(editions__volumes__pdf_file__gt='').distinct()
         qs=qs.order_by({'recent':'-created_at','title':'title_ar','author':'author__name_ar','oldest':'created_at'}.get(p.get('sort'),'title_ar'),'id')
         category=p.get('category')
         if category:
