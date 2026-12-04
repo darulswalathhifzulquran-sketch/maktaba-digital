@@ -1,0 +1,2 @@
+import type {MetadataRoute} from 'next';
+export default function manifest():MetadataRoute.Manifest{return {id:'/',name:'Maktaba Digital — المكتبة الإسلامية الرقمية',short_name:'Maktaba',description:'Islamic digital kithab library',start_url:'/',scope:'/',display:'standalone',background_color:'#f7f4eb',theme_color:'#0f594c',icons:[{src:'/branding/icon-192.png',sizes:'192x192',type:'image/png',purpose:'any'},{src:'/branding/icon-512.png',sizes:'512x512',type:'image/png',purpose:'any'}]};}
