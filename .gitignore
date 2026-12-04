@@ -23,3 +23,7 @@
 **/ocr_tests/
 **/staticfiles/
 *.tsbuildinfo
+# Generated PDF.js support assets (copied from the pinned package during build)
+imported/MAKTABA_DIGITAL_Starter_v0.1/maktaba-digital/web/public/pdfjs/wasm/
+imported/MAKTABA_DIGITAL_Starter_v0.1/maktaba-digital/web/public/pdfjs/standard_fonts/
+imported/MAKTABA_DIGITAL_Starter_v0.1/maktaba-digital/web/public/pdfjs/cmaps/
