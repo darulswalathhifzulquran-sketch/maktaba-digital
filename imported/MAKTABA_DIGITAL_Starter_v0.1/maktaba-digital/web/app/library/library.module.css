@@ -165,3 +165,13 @@
 }
 :global(html[data-theme="dark"]) .library{--ivory:#121c1a;--text:#e3ebe7;--muted:#a9bbb3;--border:#3a4d44}
 :global(html[data-theme="dark"]) .bookCard{background:#1c2b26}
+/* Phase 2: catalogue follows the Phase 1 tokens. */
+.library{--navy:var(--teal);--navy-soft:var(--teal);--gold:var(--copper);--ivory:var(--paper);--text:var(--ink);--muted:var(--walnut);--border:#D9D1C5;font-family:var(--sans)}
+.hero{background:var(--limestone);color:var(--ink);padding:48px 24px;text-align:start;border-bottom:1px solid var(--border)}
+.hero>*{max-width:1200px;margin-inline:auto}.title{font-weight:500;font-size:clamp(30px,4vw,48px);letter-spacing:-.035em}.arabicTitle{color:var(--teal);font-size:30px}.description{color:var(--muted);font-size:14px;margin-inline:auto}.bookGrid{gap:28px}.bookCard{background:var(--surface);border-radius:3px;padding:20px;transition:border-color .2s}.bookCard:hover{transform:none;box-shadow:none;border-color:var(--copper)}.bookCover{background:var(--teal);color:#F4F0E8;border-radius:2px;border-inline-start:5px solid #263C36;min-height:235px}.bookTitle{font-size:27px;line-height:1.8}.author{font-size:20px}.openBook{color:var(--copper);font-weight:600}.pageButton{border-radius:2px;background:var(--teal);color:#FCFAF6}.content{padding-top:32px}.empty{background:var(--surface);border:1px solid var(--border);margin-top:20px}
+:global(html[data-theme="dark"]) .library{--navy:#C7D7CB;--ivory:var(--paper);--text:var(--ink);--muted:#B8AAA0;--border:#46504B}
+:global(html[data-theme="dark"]) .bookCard{background:var(--surface)}
+:global(html[data-theme="dark"]) .bookCover{background:#344B46}
+:global(html[data-theme="dark"]) .pageButton{background:#C7D7CB;color:#202725}
+@media(max-width:640px){.hero{padding:30px 18px}.bookGrid{gap:14px}.bookCard{padding:12px}.bookCover{min-height:180px}.bookTitle{font-size:23px}.author{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.bookCard{transition:none}}
