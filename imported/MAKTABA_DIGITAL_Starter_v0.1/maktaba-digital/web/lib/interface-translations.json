@@ -1492,5 +1492,29 @@
     "es": "Desliza para explorar",
     "fr": "Faites défiler les livres",
     "ur": "کتابیں دیکھنے کے لیے اسکرول کریں"
+  },
+  "Search. Read. Rediscover.": {
+    "ar": "ابحث. اقرأ. اكتشف.",
+    "es": "Busca. Lee. Redescubre.",
+    "fr": "Cherchez. Lisez. Redécouvrez.",
+    "ur": "تلاش کیجیے۔ پڑھیے۔ دریافت کیجیے۔"
+  },
+  "A digital home for Qur’anic studies, Hadith, Fiqh, language and the Islamic scholarly tradition.": {
+    "ar": "مكتبة رقمية لعلوم القرآن والحديث والفقه واللغة والتراث الإسلامي.",
+    "es": "Un hogar digital para el Corán, Hadiz, Fiqh, lengua y el saber islámico.",
+    "fr": "Un espace pour le Coran, le hadith, le fiqh, la langue et le savoir islamique.",
+    "ur": "قرآن، حدیث، فقہ، زبان اور اسلامی علمی ورثے کا ڈیجیٹل مرکز۔"
+  },
+  "Subcategories": {
+    "ar": "فنون فرعية",
+    "es": "Subcategorías",
+    "fr": "Sous-catégories",
+    "ur": "ذیلی شعبے"
+  },
+  "subjects": {
+    "ar": "فنون",
+    "es": "materias",
+    "fr": "disciplines",
+    "ur": "علوم"
   }
 }
