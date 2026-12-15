@@ -17,7 +17,7 @@ export default function RootLayout({children}:{children:React.ReactNode}){
   return <html lang="en" suppressHydrationWarning><body><InterfaceProvider>
     <header className="top">
       <Link href="/" className="brand" aria-label="Maktaba Digital home"><Image className="brand-image" src="/branding/maktaba-logo.png" alt="Maktaba Digital — المكتبة الإسلامية الرقمية" width={1254} height={1254} sizes="(max-width: 700px) 76px, 92px" priority/><span className="brand-copy"><b>MAKTABA</b><small>DIGITAL LIBRARY</small></span></Link>
-      <nav aria-label="Primary navigation"><Link href="/"><T text="Home"/></Link><Link href="/library"><T text="Library"/></Link><Link href="/reading-rooms"><T text="Reading rooms"/></Link><Link href="/my-library"><T text="My library"/></Link><Link href="/authors"><T text="Authors"/></Link><Link href="/search"><T text="Search"/></Link><a href={`${new URL(API).origin}/admin/`} target="_blank" rel="noreferrer"><T text="Admin"/></a></nav>
+      <nav aria-label="Primary navigation"><Link href="/home"><T text="Home"/></Link><Link href="/library"><T text="Library"/></Link><Link href="/reading-rooms"><T text="Reading rooms"/></Link><Link href="/my-library"><T text="My library"/></Link><Link href="/authors"><T text="Authors"/></Link><Link href="/search"><T text="Search"/></Link><a href={`${new URL(API).origin}/admin/`} target="_blank" rel="noreferrer"><T text="Admin"/></a></nav>
       <InterfaceControls/>
     </header>
     <main>{children}</main>
