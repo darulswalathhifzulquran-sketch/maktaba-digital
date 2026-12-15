@@ -1426,5 +1426,71 @@
     "es": "Búsqueda no válida. Revisa paréntesis y filtros.",
     "fr": "Expression invalide. Vérifiez les parenthèses et les filtres.",
     "ur": "تلاش کا انداز درست نہیں۔ قوسین اور فلٹر دیکھیں۔"
+  },
+  "Classical knowledge.": {
+    "ar": "معرفة أصيلة.",
+    "es": "Conocimiento clásico.",
+    "fr": "Le savoir classique.",
+    "ur": "کلاسیکی علم۔"
+  },
+  "An open door.": {
+    "ar": "وباب مفتوح.",
+    "es": "Una puerta abierta.",
+    "fr": "Une porte ouverte.",
+    "ur": "ایک کھلا دروازہ۔"
+  },
+  "Explore Islamic scholarship, discover the scholars, and read original kithabs in a space made for learning.": {
+    "ar": "اكتشف التراث الإسلامي وأعلامه، واقرأ الكتب الأصلية في رحاب المعرفة.",
+    "es": "Explora el saber islámico, sus autores y sus textos originales.",
+    "fr": "Découvrez le savoir islamique, ses auteurs et ses textes originaux.",
+    "ur": "اسلامی علوم، علما اور اصل کتابوں کا مطالعہ کیجیے۔"
+  },
+  "Explore Library": {
+    "ar": "استكشف المكتبة",
+    "es": "Explorar biblioteca",
+    "fr": "Explorer la bibliothèque",
+    "ur": "کتب خانہ دیکھیے"
+  },
+  "From our shelves": {
+    "ar": "من رفوف المكتبة",
+    "es": "De nuestras estanterías",
+    "fr": "Sur nos étagères",
+    "ur": "ہمارے کتاب خانے سے"
+  },
+  "Kithab collection": {
+    "ar": "مجموعة الكتب",
+    "es": "Colección de libros",
+    "fr": "Collection de livres",
+    "ur": "کتابوں کا مجموعہ"
+  },
+  "Previous kithabs": {
+    "ar": "الكتب السابقة",
+    "es": "Libros anteriores",
+    "fr": "Livres précédents",
+    "ur": "پچھلی کتابیں"
+  },
+  "Next kithabs": {
+    "ar": "الكتب التالية",
+    "es": "Libros siguientes",
+    "fr": "Livres suivants",
+    "ur": "اگلی کتابیں"
+  },
+  "Pause shelf": {
+    "ar": "إيقاف الحركة",
+    "es": "Pausar",
+    "fr": "Pause",
+    "ur": "حرکت روکیں"
+  },
+  "Play shelf": {
+    "ar": "تشغيل الحركة",
+    "es": "Reanudar",
+    "fr": "Reprendre",
+    "ur": "حرکت چلائیں"
+  },
+  "Scroll to browse kithabs": {
+    "ar": "مرر لتصفح الكتب",
+    "es": "Desliza para explorar",
+    "fr": "Faites défiler les livres",
+    "ur": "کتابیں دیکھنے کے لیے اسکرول کریں"
   }
 }
