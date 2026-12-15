@@ -1,0 +1,4 @@
+import {NextResponse} from 'next/server';
+import {API} from '@/lib/api';
+export const dynamic='force-dynamic';
+export async function GET(){const paths=['/books/?collection=all','/authors/','/categories/'];const results=await Promise.allSettled(paths.map(async path=>{const response=await fetch(API+path,{next:{revalidate:60},signal:AbortSignal.timeout(12000)});if(!response.ok)throw Error();return response.json();}));const value=(i:number)=>{const r=results[i];return r.status==='fulfilled'?r.value:null;};const books=value(0),authors=value(1),categories=value(2);return NextResponse.json({kithabs:Number.isInteger(books?.count)?books.count:null,authors:Number.isInteger(authors?.count)?authors.count:null,subjects:Array.isArray(categories?.results)?categories.results.filter((c:{parent:number|null})=>!c.parent).length:null},{headers:{'Cache-Control':'no-store'}});}

@@ -1516,5 +1516,47 @@
     "es": "materias",
     "fr": "disciplines",
     "ur": "علوم"
+  },
+  "Smart Library Search": {
+    "ar": "البحث الذكي في المكتبة",
+    "es": "Búsqueda inteligente",
+    "fr": "Recherche intelligente",
+    "ur": "کتب خانے میں ذہین تلاش"
+  },
+  "Ask the library": {
+    "ar": "ابحث في المكتبة",
+    "es": "Buscar en biblioteca",
+    "fr": "Chercher dans la bibliothèque",
+    "ur": "کتب خانے میں تلاش کریں"
+  },
+  "Try: books about fiqh, or an author name…": {
+    "ar": "مثال: كتب عن الفقه، أو اسم مؤلف…",
+    "es": "Prueba: libros de fiqh o un autor…",
+    "fr": "Exemple : livres de fiqh ou un auteur…",
+    "ur": "مثال: فقہ کی کتابیں یا مصنف کا نام…"
+  },
+  "Find references": {
+    "ar": "ابحث عن مراجع",
+    "es": "Buscar referencias",
+    "fr": "Trouver des références",
+    "ur": "مراجع تلاش کریں"
+  },
+  "Searching…": {
+    "ar": "جارٍ البحث…",
+    "es": "Buscando…",
+    "fr": "Recherche…",
+    "ur": "تلاش جاری ہے…"
+  },
+  "Matches catalogue records; does not generate scholarly answers.": {
+    "ar": "بحث في بيانات الفهرس؛ لا يولّد إجابات علمية.",
+    "es": "Busca en el catálogo; no genera respuestas académicas.",
+    "fr": "Recherche dans le catalogue, sans réponses savantes générées.",
+    "ur": "فہرست میں تلاش؛ علمی جوابات تیار نہیں کرتا۔"
+  },
+  "Catalogue matches": {
+    "ar": "نتائج من الفهرس",
+    "es": "Resultados del catálogo",
+    "fr": "Résultats du catalogue",
+    "ur": "فہرست سے نتائج"
   }
 }
