@@ -17,27 +17,12 @@ export default async function Home(){
   }catch{ unavailable=true; }
 
   return <>
-    <section className="hero">
-      <div className="shell hero-grid">
-        <div className="hero-copy">
-          <div className="kicker"><span className="kicker-rule"/>المكتبة الإسلامية الرقمية</div>
-          <h1><T text="A considered place for" /><br/><em><T text="serious reading." /></em></h1>
-          <p><T text="Explore classical scholarship, verified Arabic texts, and enduring references through a calm, contemporary library experience." /></p>
-          <SearchBox/>
-          <div className="hero-notes"><span>Curated Islamic scholarship</span><span>Arabic-first reading</span></div>
-        </div>
-        <div className="hero-archive" aria-hidden="true">
-          <div className="archive-frame"><div className="archive-label">THE DIGITAL MAKTABA</div><div className="archive-arabic">مكتبة</div><div className="archive-line"/><div className="archive-meta">TEXTS · REFERENCES · MEMORY</div></div>
-        </div>
-      </div>
+    <section className="vintage-masthead shell">
+      <p className="edition-label">MAKTABA DIGITAL <span>المكتبة الإسلامية الرقمية</span></p>
+      <div className="masthead-body"><div><p className="vintage-kicker">THE LIBRARY &amp; READING ROOM</p><h1 lang="ar" dir="rtl">تراثٌ يُقرأ.<br/><span>ومعرفةٌ تتجدّد.</span></h1><p className="masthead-english">A living collection of Islamic scholarship.</p><p className="masthead-description"><T text="Explore classical scholarship, verified Arabic texts, and enduring references through a calm, contemporary library experience."/></p></div><aside className="catalogue-desk"><span className="vintage-kicker">CATALOGUE / فهرس المكتبة</span><h2 lang="ar" dir="rtl">ابدأ رحلتك مع كتاب</h2><SearchBox/><nav aria-label="Library discovery"><Link href="/library"><T text="Library"/><span>01</span></Link><Link href="/authors"><T text="Authors"/><span>02</span></Link><Link href="/reading-rooms"><T text="Reading rooms"/><span>03</span></Link><Link href="/search"><T text="Advanced search"/><span>04</span></Link></nav></aside></div>
+      <div className="catalogue-colophon"><span>READ · REFLECT · RETURN</span><span lang="ar">كتبٌ، وفنونٌ، وأعلامٌ</span><Link href="/help"><T text="Library guide"/></Link></div>
     </section>
-
-    <section className="shell trust-strip" aria-label="Library highlights">
-      <div><strong>01</strong><span>Verified references</span></div>
-      <div><strong>02</strong><span>Arabic-first catalogue</span></div>
-      <div><strong>03</strong><span>Thoughtful reading rooms</span></div>
-    </section>
-
+    <RecentKithabs kithabs={books}/>
     <ReadingDesk/>
 
     <section className="shell section section-subjects">
@@ -46,6 +31,5 @@ export default async function Home(){
     </section>
 
     {unavailable&&<p className="shell notice"><T text="The catalogue is temporarily unavailable. Please try again." /></p>}
-    <RecentKithabs kithabs={books}/>
   </>
 }
