@@ -47,7 +47,7 @@ export default async function BookDetail({
   const editions = (book.editions || []) as PDFEdition[];
 
   return (
-    <main className="book-detail"
+    <main className="book-detail book-detail-page"
       style={{
         background: "#F7F5F0",
         minHeight: "100vh",
@@ -64,7 +64,7 @@ export default async function BookDetail({
         >
           <T text="← Back to Library"/></Link>
 
-        <article
+        <article className="book-detail-card"
           style={{
             background: "#FFFFFF",
             border: "1px solid #E7E3DA",
