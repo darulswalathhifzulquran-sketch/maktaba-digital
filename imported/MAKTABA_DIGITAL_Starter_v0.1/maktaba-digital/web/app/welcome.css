@@ -13,3 +13,8 @@
 @keyframes welcome-leaves-right{from{transform:translate(0,0) rotate(.12deg)}to{transform:translate(-2px,1px) rotate(-.14deg)}}
 @media(max-width:700px){.welcome-scene,.welcome-scene:before,.welcome-scene:after{background-position:center center}.welcome-panel{background:#142019e6}.welcome-entrance:before{background:linear-gradient(#07120c40,#07120c90)}}
 @media(prefers-reduced-motion:reduce){.welcome-scene:before,.welcome-scene:after{animation:none!important;will-change:auto}}
+/* Supplied campus video, with the original photograph as the loading fallback. */
+.welcome-video-scene:before,.welcome-video-scene:after{content:none;animation:none!important}
+.welcome-video-scene video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:0;transition:opacity .6s ease;pointer-events:none}
+.welcome-video-scene video.is-playing{opacity:1}
+@media(prefers-reduced-motion:reduce){.welcome-video-scene video{display:none;transition:none}}
