@@ -1,3 +1,5 @@
+import KithabCover from '@/components/KithabCover';
+import {coverFor} from '@/lib/book-covers';
 import {T} from "@/components/Interface";
 
 import Link from "next/link";
@@ -83,6 +85,8 @@ export default async function BookDetail({
           >
             MAKTABA DIGITAL · KITHAB COLLECTION
           </p>
+
+          {coverFor(book)&&<div className="book-detail-cover"><KithabCover book={book}/></div>}
 
           <h1
             lang="ar"
