@@ -1,3 +1,57 @@
 .subject-home .subject-group{background:#18221C;border-color:#374238}.subject-home .subject-heading{background:#202D24!important;border-color:#374238;color:#F2EDDE}.subject-home .subject-heading>span:last-child{color:#CABF9D!important}.subject-home .subject-children a{border-color:#374238;color:#E2DDCF}.subject-home .subject-children a:hover{background:#29392D!important}.subject-home .subject-filter{color:#D9D3C4}.subject-home .subject-filter input{background:#18221C;color:#F2EDDE;border-color:#52614F}.subject-home .bookcard,.subject-home .desk-card{color:#F2EDDE;background:#18221C!important}.subject-home .bookcard h3,.subject-home .section h2{color:#F2EDDE!important}.subject-home .muted,.subject-home .bookcard p{color:#C0C3B7}.subject-home .subject-tree{grid-template-columns:repeat(3,minmax(0,1fr))}.subject-home .bookcard .tag{color:#E4C584;background:transparent}.subject-home .notice{background:#202D24;color:#F2EDDE}@media(max-width:900px){.subject-home .subject-tree{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.subject-home .subject-tree{grid-template-columns:1fr}}
 
 .smart-search-title{font-size:11px;letter-spacing:.07em;color:#E4C584;margin:0 0 10px}.smart-search-note{font-size:10px;color:#C0C3B7;line-height:1.7;margin:9px 0 0}.smart-search-results{margin-top:14px;padding:14px 18px;border:1px solid #5A634B;border-radius:5px;background:#111C17F2;max-height:350px;overflow:auto}.smart-search-results>p{font-size:11px;color:#C0C3B7;margin:0 0 12px}.smart-search-results>a{display:block;padding:10px 0;border-top:1px solid #374238;color:#F2EDDE}.smart-search-results strong{display:block;font:22px/1.7 Amiri,serif}.smart-search-results span{display:block;font-size:12px;color:#C0C3B7}.smart-search-results .smart-subject{font:21px Amiri,serif;color:#E4C584}.smart-search-results .smart-all-results{font-size:11px;color:#E4C584}.smart-search-results a:hover{color:#E4C584}.smart-library-search button:disabled{opacity:.7;cursor:wait}.smart-library-search input::placeholder{color:#9AA79C}.subject-home strong[aria-label]{font-variant-numeric:tabular-nums}@media(max-width:600px){.smart-search-results{padding:12px}.smart-search-results strong{font-size:21px}.smart-search-note{font-size:9px}}
+
+/* Home: sculpted archival surfaces, stronger type, and a centred gold masthead. */
+@font-face{font-family:MaktabaHomeDisplay;src:url('/fonts/cormorant-garamond-600.woff') format('woff');font-weight:600;font-style:normal;font-display:swap}
+.subject-home{font-weight:700}
+.subject-home p,.subject-home input,.subject-home button,.subject-home label,.subject-home a,.subject-home .muted{font-weight:700}
+.subject-home .home-brand-plaque{position:relative;width:fit-content;max-width:100%;margin:0 auto 46px!important;padding:17px 38px 19px;text-align:center;background:#101a16e8;border:1px solid #c9a45b;border-bottom:4px solid #776037;border-radius:8px;box-shadow:0 5px 0 #151914,0 16px 30px #0006,inset 0 1px 0 #fff3;transform:perspective(900px) rotateX(5deg);font:700 12px/1.6 Inter,system-ui,sans-serif;letter-spacing:.24em;color:#e7c77d}
+.subject-home .home-brand-plaque span{display:block;font:700 clamp(28px,3.4vw,42px)/1.65 Amiri,serif;letter-spacing:0;color:#efd38e;background:linear-gradient(110deg,#b98a37 0%,#ecd19a 26%,#fff3c9 43%,#c69b46 57%,#f1d28a 77%,#b98a37 100%);background-size:240% auto;background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-shadow:0 2px 0 #513c171a;filter:drop-shadow(0 2px 0 #73551e);animation:maktaba-gold-lettering 8s ease-in-out infinite}
+@keyframes maktaba-gold-lettering{0%,100%{background-position:0% center}50%{background-position:100% center}}
+.subject-home .home-hero-copy h1{font-family:MaktabaHomeDisplay,Amiri,Georgia,serif;font-weight:700;font-size:clamp(36px,4.3vw,57px);line-height:1.18}
+html[dir=rtl] .subject-home .home-hero-copy h1{font-family:Amiri,serif;font-weight:700;line-height:1.6}
+.subject-home .home-catalogue-stats{gap:clamp(24px,5vw,65px);padding-top:22px;margin-top:25px}
+.subject-home .home-catalogue-stats a{gap:8px}
+.subject-home .home-catalogue-stats strong,.subject-home .home-catalogue-stats strong span{font:800 clamp(40px,4.5vw,58px)/1.05 Inter,system-ui,sans-serif;letter-spacing:-.055em;color:#eccd87;font-variant-numeric:tabular-nums;text-shadow:0 2px 0 #72562c,0 5px 12px #0005}
+.subject-home .home-catalogue-stats a>span{font-size:12px;letter-spacing:.025em;font-weight:700;color:#e3e3d6}
+.subject-home .section h2,.subject-home #subjects h2{font-family:MaktabaHomeDisplay,Amiri,Georgia,serif;font-size:clamp(30px,3.3vw,41px);font-weight:700;letter-spacing:-.015em}
+html[dir=rtl] .subject-home .section h2,html[dir=rtl] .subject-home #subjects h2{font-family:Amiri,serif}
+.subject-home .subject-group{border:1px solid #596149;border-bottom:4px solid #10170f;border-radius:6px;box-shadow:0 4px 0 #070d09,0 12px 20px #0003,inset 0 1px 0 #e5d5ab12;transition:transform .22s ease,box-shadow .22s ease}
+.subject-home .subject-heading .arabic,.subject-home .subject-children a{font-weight:700}
+.subject-home .subject-heading{box-shadow:inset 0 1px 0 #ffffff0d}
+.subject-home .smart-search-results{box-shadow:0 5px 0 #070d09,0 16px 30px #0004}
+.subject-home .smart-search-results strong{font-weight:700}
+.subject-home .reading-desk{margin-block:18px 6px;padding:30px clamp(18px,3vw,34px);border:1px solid #64674a;border-inline-start:5px solid #d1b370;border-radius:8px;background:#18231d;box-shadow:0 5px 0 #080e0a,0 20px 35px #0003,inset 0 1px 0 #f4e4b51a}
+.subject-home .reading-desk .heading{align-items:center;border-bottom:1px solid #46513f;padding-bottom:20px;margin-bottom:22px;flex-wrap:wrap}
+.subject-home .reading-desk .heading h2{margin:0;color:#f2eddf}
+.subject-home .reading-desk .room-eyebrow{font-size:10px;letter-spacing:.15em;color:#d9bb79;margin:0 0 7px}
+.subject-home .reading-desk .heading>.muted{font-size:11px;color:#c6cbbd}
+.subject-home .reading-desk .desk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.subject-home .reading-desk .desk-card{position:relative;min-width:0;padding:18px;border:1px solid #56604c;border-bottom:3px solid #070d09;border-radius:5px;background:#101c16!important;box-shadow:inset 0 1px 0 #fff1}
+.subject-home .reading-desk .desk-card>a{display:grid;grid-template-columns:54px minmax(0,1fr);align-items:center;gap:18px;padding-top:12px}
+.subject-home .reading-desk .desk-card>a:before{content:'۞';display:grid;place-items:center;align-self:stretch;min-height:108px;border:1px solid #b49a60;border-inline-start:6px solid #6e5732;border-radius:2px 5px 5px 2px;background:#344b46;color:#e9cc87;font:32px Amiri,serif;box-shadow:3px 3px 0 #b7a47c33}
+.subject-home .reading-desk .desk-card h3{font:700 25px/1.65 Amiri,serif;color:#f0e4ca;margin:8px 0;overflow-wrap:anywhere}
+.subject-home .reading-desk .desk-card .tag{font-size:10px;letter-spacing:.04em;padding:0;background:transparent;color:#e0bf76}
+.subject-home .reading-desk .desk-card p{font-size:11px;margin:8px 0 13px}
+.subject-home .reading-desk .desk-progress{height:5px;background:#364335;border-radius:3px;overflow:hidden}
+.subject-home .reading-desk .desk-progress span{height:100%;display:block;background:#d6b571}
+.subject-home .reading-desk .desk-empty{padding:12px 0 4px;border:0;background:transparent!important;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 28px;align-items:center}
+.subject-home .reading-desk .desk-empty h3{font:700 28px/1.3 MaktabaHomeDisplay,Amiri,serif;color:#eddbb7;margin:0}
+.subject-home .reading-desk .desk-empty p{grid-column:1;font-size:12px;line-height:1.8;margin:0;max-width:580px}
+.subject-home .reading-desk .desk-empty .btn{grid-column:2;grid-row:1/3;white-space:normal;text-align:center;max-width:240px;background:#d2b377;color:#152018;box-shadow:0 3px 0 #8c7040;border:1px solid #e4c990;border-radius:4px;font-size:12px}
+.subject-home .recent-kithabs .heading{margin-bottom:12px;flex-wrap:wrap;align-items:center}
+.subject-home .recent-kithabs .heading>div{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:12px}
+.subject-home .recent-kithabs>.muted{font-size:11px;margin-bottom:20px}
+.subject-home .recent-kithabs .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.subject-home .recent-kithabs .bookcard{position:relative;min-width:0;padding:36px 16px 16px;border:1px solid #4d5843;border-bottom:4px solid #080e0a;border-radius:5px;background:#18221c!important;box-shadow:0 4px 0 #080e0a,0 10px 18px #0003,inset 0 1px 0 #e3d3a41a}
+.subject-home .recent-kithabs .bookcard>.dismiss-kithab{position:absolute;top:8px;inset-inline-end:10px;font-size:10px;min-height:24px}
+.subject-home .recent-kithabs .bookcard>a{display:grid;grid-template-columns:46px minmax(0,1fr);gap:5px 15px;align-items:start}
+.subject-home .recent-kithabs .book-cover{grid-row:1/4;width:46px;height:70px;margin-top:4px;border:1px solid #b49a60;border-inline-start:5px solid #6e5732;background:#344b46;box-shadow:3px 3px 0 #b7a47c33;font-size:24px}
+.subject-home .recent-kithabs .bookcard h3{margin:0;font:700 22px/1.65 Amiri,serif;overflow-wrap:anywhere}
+.subject-home .recent-kithabs .bookcard p{margin:0;font:700 16px/1.65 Amiri,serif}
+.subject-home .recent-kithabs .bookcard .tag{font-size:10px;padding:2px 0 0;align-self:end}
+@media(hover:hover){.subject-home .subject-group:hover{transform:translateY(-3px);box-shadow:0 7px 0 #070d09,0 17px 24px #0004}.subject-home .recent-kithabs .bookcard:hover,.subject-home .reading-desk .desk-card:hover{transform:translateY(-3px);border-color:#b59a60;box-shadow:0 6px 0 #080e0a,0 16px 24px #0004}}
+@media(max-width:900px){.subject-home .recent-kithabs .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.subject-home .home-brand-plaque{margin:2px auto 34px!important;padding:12px 18px 14px;font-size:10px;letter-spacing:.16em}.subject-home .home-brand-plaque span{font-size:clamp(25px,6.8vw,34px)}.subject-home .home-hero-copy h1{font-size:38px}.subject-home .home-catalogue-stats{gap:15px}.subject-home .home-catalogue-stats strong,.subject-home .home-catalogue-stats strong span{font-size:42px}.subject-home .home-catalogue-stats a>span{font-size:10px}.subject-home .reading-desk .desk-grid,.subject-home .recent-kithabs .grid{grid-template-columns:1fr}.subject-home .reading-desk .desk-empty{grid-template-columns:1fr;gap:12px}.subject-home .reading-desk .desk-empty .btn{grid-column:1;grid-row:auto;justify-self:start}.subject-home .reading-desk .heading>.muted{font-size:10px}.subject-home .reading-desk .desk-card>a{gap:14px}.subject-home .reading-desk .desk-card h3{font-size:24px}.subject-home .recent-kithabs .bookcard{padding-top:33px}.subject-home .recent-kithabs .bookcard h3{font-size:23px}}
+@media(prefers-reduced-motion:reduce){.subject-home .home-brand-plaque span{animation:none}.subject-home .subject-group,.subject-home .recent-kithabs .bookcard,.subject-home .reading-desk .desk-card{transition:none;transform:none!important}}
