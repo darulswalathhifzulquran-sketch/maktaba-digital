@@ -55,7 +55,6 @@ html[dir=rtl] .subject-home .section h2,html[dir=rtl] .subject-home #subjects h2
 @media(max-width:900px){.subject-home .recent-kithabs .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.subject-home .home-brand-plaque{margin:2px auto 34px!important;padding:12px 18px 14px;font-size:10px;letter-spacing:.16em}.subject-home .home-brand-plaque span{font-size:clamp(25px,6.8vw,34px)}.subject-home .home-hero-copy h1{font-size:38px}.subject-home .home-catalogue-stats{gap:15px}.subject-home .home-catalogue-stats strong,.subject-home .home-catalogue-stats strong span{font-size:42px}.subject-home .home-catalogue-stats a>span{font-size:10px}.subject-home .reading-desk .desk-grid,.subject-home .recent-kithabs .grid{grid-template-columns:1fr}.subject-home .reading-desk .desk-empty{grid-template-columns:1fr;gap:12px}.subject-home .reading-desk .desk-empty .btn{grid-column:1;grid-row:auto;justify-self:start}.subject-home .reading-desk .heading>.muted{font-size:10px}.subject-home .reading-desk .desk-card>a{gap:14px}.subject-home .reading-desk .desk-card h3{font-size:24px}.subject-home .recent-kithabs .bookcard{padding-top:33px}.subject-home .recent-kithabs .bookcard h3{font-size:23px}}
 @media(prefers-reduced-motion:reduce){.subject-home .home-brand-plaque span{animation:none}.subject-home .subject-group,.subject-home .recent-kithabs .bookcard,.subject-home .reading-desk .desk-card{transition:none;transform:none!important}}
-
 /* Hero type scale: editorial display with readable search and supporting text. */
 .subject-home .home-hero-copy{max-width:680px}
 .subject-home .home-hero-copy h1{font-size:clamp(46px,5.3vw,72px);line-height:1.06;letter-spacing:-.025em;max-width:660px;margin:0 0 24px;text-wrap:balance}
@@ -91,3 +90,30 @@ html[dir=rtl] .subject-home .smart-library-search label,html[dir=rtl] .subject-h
 html[dir=rtl] .subject-home .smart-library-search input:not([type="radio"]){font-size:18px}
 html[dir=rtl] .subject-home .smart-search-note,html[dir=rtl] .subject-home .home-catalogue-stats a>span{font-size:15px}
 }
+/* Reference-led discovery hero: compact academic typography and gold controls. */
+.subject-home .home-hero-copy{max-width:650px;padding-top:28px}
+.subject-home .home-hero-copy h1{font:800 clamp(31px,3.4vw,46px)/1.18 Inter,Amiri,system-ui,sans-serif;letter-spacing:-.035em;max-width:650px;text-wrap:balance;margin-bottom:16px}
+.subject-home .home-hero-copy>p:not(:first-child){font-size:16px;line-height:1.8;max-width:600px;color:#d3d9d0;margin-bottom:23px}
+.subject-home .home-hero-copy>p:first-child{font-size:10px;letter-spacing:.18em}
+.subject-home .smart-search-title{font-size:12px;letter-spacing:.05em}
+.subject-home .smart-library-search label{border-radius:7px;font-size:13px;padding:9px 17px}
+.subject-home .smart-library-search button[type=submit]{border-radius:7px;background:#e1bb58;color:#141b13;font-size:13px;min-height:44px;padding:11px 19px}
+.subject-home .smart-library-search form>div:last-child{border-radius:9px;box-shadow:0 4px 0 #080d09}
+.subject-home .smart-library-search input:not([type=radio]){font-size:14px;padding:11px 12px}
+.subject-home .home-catalogue-stats{gap:0;margin-top:21px;padding-top:20px}
+.subject-home .home-catalogue-stats>a{padding-inline:32px;min-width:130px;border-inline-start:1px solid #9eaa8c3d}
+.subject-home .home-catalogue-stats>a:first-child{padding-inline-start:0;border:0}
+.subject-home .home-catalogue-stats strong,.subject-home .home-catalogue-stats strong span{font-size:38px;color:#e5be60;text-shadow:none;letter-spacing:-.035em}
+.subject-home .home-catalogue-stats a>span{font-size:12px}
+.subject-home .home-brand-plaque{margin-bottom:38px!important;padding:13px 27px 16px;border-radius:12px}
+.subject-home .home-brand-plaque span{font-size:clamp(28px,3vw,38px)}
+.subject-home #subjects{padding-top:42px}
+.subject-home #subjects h2{font:800 23px/1.5 Inter,Amiri,system-ui,sans-serif;letter-spacing:-.02em}
+.subject-home .fann-card{font-weight:700}
+html[dir=rtl] .subject-home .home-hero-copy h1{font:700 clamp(36px,4vw,52px)/1.5 Amiri,serif;letter-spacing:0}
+html[dir=rtl] .subject-home .home-hero-copy>p:not(:first-child){font-family:Amiri,serif;font-size:21px}
+html[dir=rtl] .subject-home .smart-search-title{font:700 18px/1.7 Amiri,serif}
+html[dir=rtl] .subject-home .smart-library-search button[type=submit]{font:700 18px/1.5 Amiri,Inter,serif}
+html[dir=rtl] .subject-home .home-catalogue-stats a>span{font-size:17px}
+html[dir=rtl] .subject-home #subjects h2{font:700 30px/1.5 Amiri,serif}
+@media(max-width:600px){.subject-home .home-hero-copy{padding-top:8px}.subject-home .home-hero-copy h1{font-size:33px;line-height:1.2}.subject-home .home-hero-copy>p:not(:first-child){font-size:15px}.subject-home .home-catalogue-stats>a{padding-inline:17px;min-width:0;flex:1}.subject-home .home-catalogue-stats strong,.subject-home .home-catalogue-stats strong span{font-size:34px}.subject-home .home-catalogue-stats a>span{font-size:11px}.subject-home .smart-library-search button[type=submit]{font-size:12px;padding:11px 13px}.subject-home .home-brand-plaque{margin-bottom:27px!important;padding:11px 18px 13px}.subject-home .home-brand-plaque span{font-size:28px}html[dir=rtl] .subject-home .home-hero-copy h1{font-size:39px}html[dir=rtl] .subject-home .home-hero-copy>p:not(:first-child){font-size:20px}html[dir=rtl] .subject-home .home-catalogue-stats a>span{font-size:15px}}

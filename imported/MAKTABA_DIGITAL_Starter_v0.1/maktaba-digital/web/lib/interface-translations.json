@@ -1558,5 +1558,29 @@
     "es": "Resultados del catálogo",
     "fr": "Résultats du catalogue",
     "ur": "فہرست سے نتائج"
+  },
+  "subcategories inside": {
+    "ar": "أقسام فرعية",
+    "es": "subcategorías",
+    "fr": "sous-catégories",
+    "ur": "ذیلی شعبے"
+  },
+  "Main subjects": {
+    "ar": "الفنون الرئيسية",
+    "es": "Materias principales",
+    "fr": "Disciplines principales",
+    "ur": "بنیادی علوم"
+  },
+  "Choose a subcategory to see its kithabs.": {
+    "ar": "اختر قسماً فرعياً لعرض كتبه.",
+    "es": "Elige una subcategoría para ver sus libros.",
+    "fr": "Choisissez une sous-catégorie pour voir ses ouvrages.",
+    "ur": "کتابیں دیکھنے کے لیے ایک ذیلی شعبہ منتخب کریں۔"
+  },
+  "View all kithabs in this subject": {
+    "ar": "جميع كتب هذا الفن",
+    "es": "Ver todos los libros de esta materia",
+    "fr": "Tous les ouvrages de cette discipline",
+    "ur": "اس علم کی تمام کتابیں دیکھیں"
   }
 }
