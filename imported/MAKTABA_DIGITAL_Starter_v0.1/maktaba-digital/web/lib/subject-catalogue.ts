@@ -7,4 +7,5 @@ async function all<T>(path:string):Promise<T[]>{
  }throw Error('Catalogue pagination limit exceeded');
 }
 export const getSubjects=()=>all<Category>('/categories/');
-export async function getSubjectBookCounts(categories:Category[]){return countSubjectBooks(categories,await all<Book>('/books/?collection=all'));}
+export const getCatalogueBooks=()=>all<Book>('/books/?collection=all');
+export async function getSubjectBookCounts(categories:Category[]){return countSubjectBooks(categories,await getCatalogueBooks());}
