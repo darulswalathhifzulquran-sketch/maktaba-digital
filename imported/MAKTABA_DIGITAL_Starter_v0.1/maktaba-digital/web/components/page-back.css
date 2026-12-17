@@ -1,0 +1,8 @@
+.page-back-nav{padding-top:22px;width:min(1200px,90vw)}
+.back-link{display:inline-flex;align-items:center;gap:9px;padding:10px 16px;border:1px solid var(--border,#c8bda8);border-radius:8px;background:var(--surface,#faf6eb);color:var(--ink,#26382e);font:700 13px/1.5 Inter,Amiri,system-ui,sans-serif;box-shadow:inset 0 1px 0 #ffffff24,0 3px 0 #0002;transition:transform .18s,border-color .18s}
+.back-link>span[aria-hidden]{font-family:Arial,sans-serif;font-size:17px}
+.subject-directory .back-link,.catalogue-page .back-link{background:#23372b;color:#f0d49c;border-color:#697553}
+.catalogue-page .back-link{margin-bottom:24px}
+.back-link:focus-visible{outline:2px solid #c9a75d;outline-offset:4px}
+@media(hover:hover){.back-link:hover{transform:translateY(-2px);border-color:#bf9b54}}
+@media(prefers-reduced-motion:reduce){.back-link{transition:none;transform:none!important}}

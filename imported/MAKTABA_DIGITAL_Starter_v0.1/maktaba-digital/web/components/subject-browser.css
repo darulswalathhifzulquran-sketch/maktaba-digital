@@ -18,3 +18,7 @@ html[dir=rtl] .fann-meta{font-family:Amiri,serif;font-size:17px}
 .fann-arrow{font-size:0;width:11px;height:11px;top:27px}
 .fann-arrow:before{content:'';display:block;width:8px;height:8px;border-top:1.5px solid currentColor;border-inline-end:1.5px solid currentColor}
 .fann-arrow:after{content:'';position:absolute;inset-inline-end:0;top:4px;width:11px;border-top:1.5px solid currentColor;transform:rotate(-45deg);transform-origin:center}
+.subject-more{display:flex;justify-content:center;margin-top:25px}
+.subject-more button{display:inline-flex;gap:20px;align-items:center;padding:12px 23px;border:1px solid #b79a5a;background:#223329;color:#ecd59d;font-weight:700;font-size:13px;min-height:46px}
+.subject-more button span{font:20px Arial,sans-serif}
+.subject-more button:focus-visible{outline:2px solid #e4c37b;outline-offset:4px}

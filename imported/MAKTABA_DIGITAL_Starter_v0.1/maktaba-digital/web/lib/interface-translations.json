@@ -1582,5 +1582,29 @@
     "es": "Ver todos los libros de esta materia",
     "fr": "Tous les ouvrages de cette discipline",
     "ur": "اس علم کی تمام کتابیں دیکھیں"
+  },
+  "Back": {
+    "ar": "رجوع",
+    "es": "Volver",
+    "fr": "Retour",
+    "ur": "واپس"
+  },
+  "Show all subjects": {
+    "ar": "عرض جميع الفنون",
+    "es": "Ver todas las materias",
+    "fr": "Voir toutes les disciplines",
+    "ur": "تمام علوم دکھائیں"
+  },
+  "Show fewer subjects": {
+    "ar": "عرض الفنون المختارة",
+    "es": "Ver menos materias",
+    "fr": "Voir moins de disciplines",
+    "ur": "منتخب علوم دکھائیں"
+  },
+  "Continue reading shelf": {
+    "ar": "رف متابعة القراءة",
+    "es": "Estante de lectura",
+    "fr": "Rayon des lectures en cours",
+    "ur": "مطالعہ جاری رکھیں"
   }
 }

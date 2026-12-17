@@ -1,3 +1,4 @@
+import PageBack from '@/components/PageBack';
 import {T,InterfaceProvider,InterfaceControls} from "@/components/Interface";
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -21,7 +22,7 @@ export default function RootLayout({children}:{children:React.ReactNode}){
       <nav aria-label="Primary navigation"><Link href="/home"><T text="Home"/></Link><Link href="/library"><T text="Library"/></Link><Link href="/reading-rooms"><T text="Reading rooms"/></Link><Link href="/my-library"><T text="My library"/></Link><Link href="/authors"><T text="Authors"/></Link><Link href="/search"><T text="Search"/></Link><a href={`${new URL(API).origin}/admin/`} target="_blank" rel="noreferrer"><T text="Admin"/></a></nav>
       <InterfaceControls/>
     </header>
-    <main>{children}</main>
+    <main><PageBack/>{children}</main>
     <footer><div className="shell footer-inner"><div><span className="footer-mark">مكتبة</span><p>MAKTABA DIGITAL</p><small>Arabic-first library for enduring scholarship.</small></div><div className="footer-links"><Link href="/help"><T text="Library guide"/></Link><Link href="/enquiries"><T text="Enquiries & corrections"/></Link></div><div className="footer-note">Respect original editions<br/>and publishing rights.</div></div></footer>
   </InterfaceProvider></body></html>
 }

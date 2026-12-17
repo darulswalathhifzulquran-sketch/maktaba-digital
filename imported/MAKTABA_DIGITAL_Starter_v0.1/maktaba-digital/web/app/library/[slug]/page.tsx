@@ -59,6 +59,7 @@ export default async function BookDetail({
       <div style={{ maxWidth: "1000px", margin: "auto" }}>
         <Link
           href="/library"
+          className="back-link"
           style={{
             color: "#174F50",
             textDecoration: "none",

@@ -1,0 +1,7 @@
+"use client";
+import {useEffect,useRef,useState,type ReactNode} from 'react';
+export default function MotionShelf({children,label,className='',itemCount}:{children:ReactNode;label:string;className?:string;itemCount:number}){
+ const ref=useRef<HTMLDivElement>(null);const [paused,setPaused]=useState(false),[focused,setFocused]=useState(false),[touching,setTouching]=useState(false);
+ useEffect(()=>{const el=ref.current;if(!el||paused||focused||touching||itemCount<2)return;const media=window.matchMedia('(prefers-reduced-motion: reduce)');if(media.matches)return;let frame=0,last=0,sign=1,position=el.scrollLeft;const tick=(now:number)=>{if(document.hidden||media.matches){last=0;frame=requestAnimationFrame(tick);return;}if(last){const max=el.scrollWidth-el.clientWidth;if(max>0){if(position>=max-1)sign=-1;if(position<=0)sign=1;position=Math.max(0,Math.min(max,position+sign*Math.min(now-last,50)*.025));el.scrollLeft=position;}}last=now;frame=requestAnimationFrame(tick);};frame=requestAnimationFrame(tick);return()=>cancelAnimationFrame(frame);},[paused,focused,touching,itemCount]);
+ return <div ref={ref} className={`motion-shelf ${className}`} tabIndex={0} role="region" aria-label={label} onMouseEnter={()=>setPaused(true)} onMouseLeave={()=>setPaused(false)} onFocus={()=>setFocused(true)} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget as Node|null))setFocused(false);}} onTouchStart={()=>setTouching(true)} onTouchEnd={()=>setTouching(false)} onTouchCancel={()=>setTouching(false)}>{children}</div>;
+}
