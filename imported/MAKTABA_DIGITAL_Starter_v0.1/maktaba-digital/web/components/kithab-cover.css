@@ -8,6 +8,6 @@
 .welcome-cover-frame .has-kithab-cover{border-radius:0!important}
 @media(max-width:700px){.welcome-cover-frame{height:208px}.book-detail-cover{width:160px;height:240px}}
 
-.welcome-books{scrollbar-width:none;padding-bottom:16px}
-.welcome-books::-webkit-scrollbar{display:none}
+.welcome-shelf .welcome-books{scrollbar-width:none;padding-bottom:16px}
+.welcome-shelf .welcome-books::-webkit-scrollbar{display:none;width:0;height:0}
 .welcome-books .welcome-book:has(.has-kithab-cover){border:0;background:transparent;box-shadow:4px 7px 15px #0005}
