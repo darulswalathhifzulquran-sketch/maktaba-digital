@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
 import './globals.css';
+import './premium-surfaces.css';
 import { API } from '@/lib/api';
 
 export const metadata: Metadata = {
