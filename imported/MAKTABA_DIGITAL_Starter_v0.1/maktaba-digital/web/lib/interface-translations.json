@@ -1606,5 +1606,71 @@
     "es": "Estante de lectura",
     "fr": "Rayon des lectures en cours",
     "ur": "مطالعہ جاری رکھیں"
+  },
+  "Menu": {
+    "ar": "القائمة",
+    "es": "Menú",
+    "fr": "Menu",
+    "ur": "فہرست"
+  },
+  "Explore": {
+    "ar": "تصفح المكتبة",
+    "es": "Explorar",
+    "fr": "Explorer",
+    "ur": "دریافت کریں"
+  },
+  "Your reading": {
+    "ar": "قراءتك",
+    "es": "Tu lectura",
+    "fr": "Votre lecture",
+    "ur": "آپ کا مطالعہ"
+  },
+  "Information": {
+    "ar": "معلومات",
+    "es": "Información",
+    "fr": "Informations",
+    "ur": "معلومات"
+  },
+  "About the library": {
+    "ar": "عن المكتبة",
+    "es": "Acerca de la biblioteca",
+    "fr": "À propos de la bibliothèque",
+    "ur": "مکتبہ کے بارے میں"
+  },
+  "Privacy & local storage": {
+    "ar": "الخصوصية والتخزين المحلي",
+    "es": "Privacidad y almacenamiento local",
+    "fr": "Confidentialité et stockage local",
+    "ur": "رازداری اور مقامی ذخیرہ"
+  },
+  "Edition information": {
+    "ar": "معلومات الطبعات",
+    "es": "Información de ediciones",
+    "fr": "Informations sur les éditions",
+    "ur": "اشاعت کی معلومات"
+  },
+  "Reader guide": {
+    "ar": "دليل القراءة",
+    "es": "Guía de lectura",
+    "fr": "Guide de lecture",
+    "ur": "مطالعے کی رہنمائی"
+  },
+  "A digital home for Islamic scholarship, original editions and focused reading.": {
+    "ar": "فضاء رقمي للعلوم الإسلامية والطبعات الأصلية والقراءة المتأنية.",
+    "es": "Un espacio digital para el estudio islámico, las ediciones originales y la lectura.",
+    "fr": "Un espace numérique pour les études islamiques, les éditions originales et la lecture.",
+    "ur": "علوم اسلامیہ، اصل نسخوں اور یکسوئی سے مطالعے کے لیے ایک ڈیجیٹل مکتبہ۔"
+  },
+  "Respect original editions and publishing rights.": {
+    "ar": "احترام الطبعات الأصلية وحقوق النشر.",
+    "es": "Respete las ediciones originales y los derechos de publicación.",
+    "fr": "Respectez les éditions originales et les droits de publication.",
+    "ur": "اصل نسخوں اور حقوق اشاعت کا احترام کریں۔"
+  },
+  "Enquiry messages are submitted to the library administrators. An email address is optional.": {
+    "ar": "تُرسل الاستفسارات إلى إدارة المكتبة. البريد الإلكتروني اختياري.",
+    "es": "Las consultas se envían a la administración. El correo es opcional.",
+    "fr": "Les demandes sont envoyées aux administrateurs. Le courriel est facultatif.",
+    "ur": "استفسارات مکتبہ کے منتظمین کو بھیجے جاتے ہیں۔ ای میل اختیاری ہے۔"
   }
 }

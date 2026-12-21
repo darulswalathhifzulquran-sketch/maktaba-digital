@@ -1,0 +1,8 @@
+import Link from 'next/link';
+import {T} from './Interface';
+const columns=[
+ {title:'Explore',items:[['/home#subjects','Subjects'],['/library?collection=all','Library'],['/authors','Authors'],['/search','Advanced search']]},
+ {title:'Your reading',items:[['/reading-rooms','Reading rooms'],['/my-library','My library'],['/help#reading','Reader guide'],['/help#backups','My library and backups']]},
+ {title:'Information',items:[['/help#about','About the library'],['/help#sources','Sources and corrections'],['/enquiries','Enquiries & corrections'],['/help#privacy','Privacy & local storage']]}
+];
+export default function SiteFooter(){return <footer className="site-footer"><div className="shell footer-inner"><div className="footer-about"><Link className="footer-brand" href="/"><img src="/branding/maktaba-logo.png" alt="" width="56" height="56" loading="lazy"/><span><strong>MAKTABA DIGITAL</strong><span lang="ar">المكتبة الإسلامية الرقمية</span></span></Link><p><T text="A digital home for Islamic scholarship, original editions and focused reading."/></p></div>{columns.map(c=><section className="footer-column" key={c.title}><h2><T text={c.title}/></h2><ul>{c.items.map(([href,label])=><li key={href}><Link href={href}><T text={label}/></Link></li>)}</ul></section>)}</div><div className="shell footer-bottom"><p>© 2026 MAKTABA DIGITAL · <T text="Respect original editions and publishing rights."/></p><nav aria-label="Library information"><Link href="/help#sources"><T text="Edition information"/></Link><Link href="/help#privacy"><T text="Privacy & local storage"/></Link></nav></div></footer>;}
