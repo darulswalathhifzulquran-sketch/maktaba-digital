@@ -1858,5 +1858,23 @@
     "es": "Reducir",
     "fr": "Réduire",
     "ur": "چھوٹا کریں"
+  },
+  "Fullscreen is unavailable in this browser.": {
+    "ar": "وضع ملء الشاشة غير متاح في هذا المتصفح.",
+    "es": "La pantalla completa no está disponible en este navegador.",
+    "fr": "Le plein écran est indisponible dans ce navigateur.",
+    "ur": "اس براؤزر میں فل اسکرین دستیاب نہیں ہے۔"
+  },
+  "Exit fullscreen": {
+    "ar": "إنهاء ملء الشاشة",
+    "es": "Salir de pantalla completa",
+    "fr": "Quitter le plein écran",
+    "ur": "فل اسکرین بند کریں"
+  },
+  "Dismiss": {
+    "ar": "إغلاق",
+    "es": "Cerrar",
+    "fr": "Fermer",
+    "ur": "بند کریں"
   }
 }

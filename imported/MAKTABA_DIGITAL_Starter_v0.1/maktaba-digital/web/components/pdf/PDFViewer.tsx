@@ -12,6 +12,9 @@ export default function PDFViewer({url,volume="preview",title="PDF Reader",initi
  const {t,dark,setDark}=useUI();
  const host=useRef<HTMLDivElement>(null), frame=useRef<HTMLElement>(null), doc=useRef<PDFDocumentProxy|null>(null);
  const [page,setPage]=useState(1),[total,setTotal]=useState(0),[zoom,setZoom]=useState(1),[width,setWidth]=useState(700),[ready,setReady]=useState(false),[error,setError]=useState(""),[busy,setBusy]=useState(true),[marks,setMarks]=useState<number[]>([]),[notes,setNotes]=useState<Record<string,string>>({}),[panel,setPanel]=useState(false),[theme,setTheme]=useState("paper"),[jump,setJump]=useState("1"),[aspect,setAspect]=useState(0.707);
+ const [fullscreen,setFullscreen]=useState(false),[notice,setNotice]=useState("");
+ useEffect(()=>{const update=()=>setFullscreen(!!document.fullscreenElement);document.addEventListener("fullscreenchange",update);return()=>document.removeEventListener("fullscreenchange",update);},[]);
+ async function toggleFullscreen(){setNotice("");try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.fullscreenEnabled&&frame.current?.requestFullscreen)await frame.current.requestFullscreen();else setNotice(t("Fullscreen is unavailable in this browser."));}catch{setNotice(t("Fullscreen is unavailable in this browser."));}}
  const currentPage=useRef(page);currentPage.current=page;
  useEffect(()=>{let dead=false; let task:PDFDocumentLoadingTask|undefined; setReady(false);setBusy(true);setError("");setTotal(0);
  const saved=readingEntries()[volume];setPage(initialPage||saved?.page||1);setMarks(saved?.bookmarks||[]);setNotes(saved?.notes||{});
@@ -35,10 +38,11 @@ export default function PDFViewer({url,volume="preview",title="PDF Reader",initi
     <button className="notes-toggle" onClick={()=>setPanel(p=>!p)} aria-expanded={panel} aria-controls="reader-desk" title={t("My notes & bookmarks")}><NotebookPen size={17}/><span><T text="Notes"/></span></button>
     <button disabled={!ready} aria-label={t(marks.includes(page)?"Remove bookmark":"Bookmark this page")} aria-pressed={marks.includes(page)} onClick={bookmark} title={t(marks.includes(page)?"★ Saved":"☆ Bookmark")}><Bookmark size={17} fill={marks.includes(page)?"currentColor":"none"}/></button>
     <button aria-label={t(dark?"Light mode":"Dark mode")} aria-pressed={dark} onClick={()=>setDark(!dark)} title={t(dark?"Light mode":"Dark mode")}>{dark?<Sun size={17}/>:<Moon size={17}/>}</button>
-    <button className="fullscreen-toggle" aria-label={t("Fullscreen")} title={t("Fullscreen")} onClick={()=>{if(document.fullscreenElement)void document.exitFullscreen().catch(()=>{});else void frame.current?.requestFullscreen?.().catch(()=>{});}}><Maximize size={17}/></button>
+    <button className="fullscreen-toggle" aria-label={t(fullscreen?"Exit fullscreen":"Fullscreen")} aria-pressed={fullscreen} title={t(fullscreen?"Exit fullscreen":"Fullscreen")} onClick={()=>void toggleFullscreen()}><Maximize size={17}/></button>
    </div>
   </header>
   <div className="reader-progress" role="progressbar" aria-label={t("Reading progress")} aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent}><span style={{width:`${total?page/total*100:0}%`}}/></div>
+  {notice&&<div className="reader-notice" role="status">{notice}<button aria-label={t("Dismiss")} onClick={()=>setNotice("")}><X size={14}/></button></div>}
   <div className={`reader-workspace ${panel?"has-panel":""}`}>
    <div className="pdf-canvas-wrap vertical-pages" ref={host} aria-busy={busy} aria-label={t("PDF pages")} tabIndex={0}>
     {busy&&<div className="pdf-status" role="status"><BookOpen size={19}/><T text="Opening page…"/></div>}
