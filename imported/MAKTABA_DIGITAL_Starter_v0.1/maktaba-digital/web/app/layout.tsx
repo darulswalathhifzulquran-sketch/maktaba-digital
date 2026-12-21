@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({children}:{children:React.ReactNode}){
-  return <html lang="en" suppressHydrationWarning><body><InterfaceProvider>
+  return <html lang="en" suppressHydrationWarning><head><script dangerouslySetInnerHTML={{__html:`try{var t=localStorage.getItem("maktaba-theme");document.documentElement.dataset.theme=t==="dark"?"dark":"light";var l=localStorage.getItem("maktaba-language");if(["en","ar","es","fr","ur"].includes(l)){document.documentElement.lang=l;document.documentElement.dir=["ar","ur"].includes(l)?"rtl":"ltr";}}catch{}`}}/></head><body><InterfaceProvider>
     <a className="skip-link" href="#main-content">Skip to content</a><header className="top">
       <Link href="/" className="brand" aria-label="Maktaba Digital home"><Image className="brand-image" src="/branding/maktaba-logo.png" alt="Maktaba Digital — المكتبة الإسلامية الرقمية" width={1254} height={1254} sizes="(max-width: 700px) 76px, 92px" priority/><span className="brand-copy"><b>MAKTABA</b><small>DIGITAL LIBRARY</small></span></Link>
 <SiteNavigation adminUrl={`${new URL(API).origin}/admin/`}/>

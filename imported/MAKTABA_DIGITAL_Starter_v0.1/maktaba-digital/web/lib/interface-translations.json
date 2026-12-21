@@ -1672,5 +1672,11 @@
     "es": "Las consultas se envían a la administración. El correo es opcional.",
     "fr": "Les demandes sont envoyées aux administrateurs. Le courriel est facultatif.",
     "ur": "استفسارات مکتبہ کے منتظمین کو بھیجے جاتے ہیں۔ ای میل اختیاری ہے۔"
+  },
+  "Refine search": {
+    "ar": "تخصيص البحث",
+    "es": "Refinar búsqueda",
+    "fr": "Affiner la recherche",
+    "ur": "تلاش کو محدود کریں"
   }
 }
