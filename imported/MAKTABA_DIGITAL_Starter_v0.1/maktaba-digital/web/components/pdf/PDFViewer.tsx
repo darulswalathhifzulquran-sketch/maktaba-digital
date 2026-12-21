@@ -61,11 +61,11 @@ export default function PDFViewer({url,volume="preview",title="PDF Reader",initi
     <a href={url} target="_blank" rel="noreferrer" className="reader-original"><FileText size={14}/><T text="Open original PDF ↗"/></a>
    </aside>}
   </div>
-  <footer className="immersive-bottom reader-controls" aria-label={t("PDF controls")}>
+  <div role="toolbar" className="immersive-bottom reader-controls" aria-label={t("PDF controls")}>
    <div className="reader-pagination"><button disabled={page<=1||!ready} aria-label={t("Previous page")} onClick={()=>navigate(page-1)}><ArrowLeft size={17}/></button><form onSubmit={e=>{e.preventDefault();go();}}><label className="reader-sr-only" htmlFor="pdf-page"><T text="Page"/></label><input id="pdf-page" type="number" min={1} max={total||1} value={jump} disabled={!ready} onChange={e=>setJump(e.target.value)} onBlur={go}/><span>/ {total||"—"}</span></form><button disabled={page>=total||!ready} aria-label={t("Next page")} onClick={()=>navigate(page+1)}><ArrowRight size={17}/></button></div>
    <span className="reader-scroll-hint"><T text="Scroll to read"/></span>
    <div className="reader-view-controls"><select aria-label={t("Reading theme")} value={theme} onChange={e=>setTheme(e.target.value)}><option value="paper">{t("Paper")}</option><option value="sepia">{t("Sepia")}</option><option value="night">{t("Night")}</option></select><button aria-label={t("Zoom out")} disabled={zoom<=.5} onClick={()=>setZoom(z=>Math.max(.5,z-.25))}><Minus size={16}/></button><button className="reader-fit" onClick={()=>setZoom(1)} title={t("Fit page width")}>{Math.round(zoom*100)}%</button><button aria-label={t("Zoom in")} disabled={zoom>=3} onClick={()=>setZoom(z=>Math.min(3,z+.25))}><Plus size={16}/></button></div>
-  </footer>
+  </div>
  </section>;
 }
 
