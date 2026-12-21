@@ -1678,5 +1678,185 @@
     "es": "Refinar búsqueda",
     "fr": "Affiner la recherche",
     "ur": "تلاش کو محدود کریں"
+  },
+  "Read online now": {
+    "ar": "اقرأ الآن",
+    "es": "Leer ahora",
+    "fr": "Lire maintenant",
+    "ur": "ابھی پڑھیں"
+  },
+  "About this kithab": {
+    "ar": "عن هذا الكتاب",
+    "es": "Acerca de este libro",
+    "fr": "À propos de ce livre",
+    "ur": "اس کتاب کے بارے میں"
+  },
+  "Introduction source": {
+    "ar": "مصدر التعريف",
+    "es": "Fuente de la introducción",
+    "fr": "Source de la présentation",
+    "ur": "تعارف کا ماخذ"
+  },
+  "Format": {
+    "ar": "الصيغة",
+    "es": "Formato",
+    "fr": "Format",
+    "ur": "فارمیٹ"
+  },
+  "Volumes": {
+    "ar": "الأجزاء",
+    "es": "Volúmenes",
+    "fr": "Volumes",
+    "ur": "جلدیں"
+  },
+  "Editions": {
+    "ar": "الطبعات",
+    "es": "Ediciones",
+    "fr": "Éditions",
+    "ur": "ایڈیشن"
+  },
+  "Text edition": {
+    "ar": "النسخة النصية",
+    "es": "Edición de texto",
+    "fr": "Édition textuelle",
+    "ur": "متنی نسخہ"
+  },
+  "Available": {
+    "ar": "متاح",
+    "es": "Disponible",
+    "fr": "Disponible",
+    "ur": "دستیاب"
+  },
+  "Not yet available": {
+    "ar": "غير متاح بعد",
+    "es": "Aún no disponible",
+    "fr": "Pas encore disponible",
+    "ur": "ابھی دستیاب نہیں"
+  },
+  "Choose a reading format": {
+    "ar": "اختر صيغة القراءة",
+    "es": "Elige un formato de lectura",
+    "fr": "Choisir un format de lecture",
+    "ur": "پڑھنے کی شکل منتخب کریں"
+  },
+  "Original scanned pages": {
+    "ar": "الصفحات الأصلية المصوّرة",
+    "es": "Páginas originales escaneadas",
+    "fr": "Pages originales numérisées",
+    "ur": "اصل اسکین شدہ صفحات"
+  },
+  "Text edition not yet available": {
+    "ar": "النسخة النصية غير متاحة بعد",
+    "es": "Edición de texto aún no disponible",
+    "fr": "Édition textuelle pas encore disponible",
+    "ur": "متنی نسخہ ابھی دستیاب نہیں"
+  },
+  "PDF reading room": {
+    "ar": "غرفة قراءة PDF",
+    "es": "Sala de lectura PDF",
+    "fr": "Salle de lecture PDF",
+    "ur": "PDF مطالعہ گاہ"
+  },
+  "Exit": {
+    "ar": "خروج",
+    "es": "Salir",
+    "fr": "Quitter",
+    "ur": "واپس"
+  },
+  "complete": {
+    "ar": "مكتمل",
+    "es": "completado",
+    "fr": "terminé",
+    "ur": "مکمل"
+  },
+  "Notes": {
+    "ar": "ملاحظات",
+    "es": "Notas",
+    "fr": "Notes",
+    "ur": "نوٹس"
+  },
+  "Remove bookmark": {
+    "ar": "إزالة الإشارة المرجعية",
+    "es": "Quitar marcador",
+    "fr": "Supprimer le signet",
+    "ur": "بک مارک ہٹائیں"
+  },
+  "Bookmark this page": {
+    "ar": "حفظ إشارة لهذه الصفحة",
+    "es": "Marcar esta página",
+    "fr": "Ajouter un signet",
+    "ur": "اس صفحے کو بک مارک کریں"
+  },
+  "Reading progress": {
+    "ar": "تقدم القراءة",
+    "es": "Progreso de lectura",
+    "fr": "Progression de lecture",
+    "ur": "مطالعے کی پیش رفت"
+  },
+  "PDF pages": {
+    "ar": "صفحات PDF",
+    "es": "Páginas PDF",
+    "fr": "Pages PDF",
+    "ur": "PDF صفحات"
+  },
+  "Try again": {
+    "ar": "حاول مرة أخرى",
+    "es": "Reintentar",
+    "fr": "Réessayer",
+    "ur": "دوبارہ کوشش کریں"
+  },
+  "Close notes": {
+    "ar": "إغلاق الملاحظات",
+    "es": "Cerrar notas",
+    "fr": "Fermer les notes",
+    "ur": "نوٹس بند کریں"
+  },
+  "Contents & text search": {
+    "ar": "الفهرس والبحث النصي",
+    "es": "Índice y búsqueda de texto",
+    "fr": "Sommaire et recherche textuelle",
+    "ur": "فہرست اور متن کی تلاش"
+  },
+  "PDF controls": {
+    "ar": "أدوات قراءة PDF",
+    "es": "Controles PDF",
+    "fr": "Commandes PDF",
+    "ur": "PDF کنٹرولز"
+  },
+  "Previous page": {
+    "ar": "الصفحة السابقة",
+    "es": "Página anterior",
+    "fr": "Page précédente",
+    "ur": "پچھلا صفحہ"
+  },
+  "Next page": {
+    "ar": "الصفحة التالية",
+    "es": "Página siguiente",
+    "fr": "Page suivante",
+    "ur": "اگلا صفحہ"
+  },
+  "Scroll to read": {
+    "ar": "مرّر لمتابعة القراءة",
+    "es": "Desplázate para leer",
+    "fr": "Faire défiler pour lire",
+    "ur": "پڑھنے کے لیے اسکرول کریں"
+  },
+  "Fit page width": {
+    "ar": "ملاءمة عرض الصفحة",
+    "es": "Ajustar al ancho",
+    "fr": "Ajuster à la largeur",
+    "ur": "صفحے کی چوڑائی کے مطابق"
+  },
+  "Zoom in": {
+    "ar": "تكبير",
+    "es": "Ampliar",
+    "fr": "Agrandir",
+    "ur": "بڑا کریں"
+  },
+  "Zoom out": {
+    "ar": "تصغير",
+    "es": "Reducir",
+    "fr": "Réduire",
+    "ur": "چھوٹا کریں"
   }
 }

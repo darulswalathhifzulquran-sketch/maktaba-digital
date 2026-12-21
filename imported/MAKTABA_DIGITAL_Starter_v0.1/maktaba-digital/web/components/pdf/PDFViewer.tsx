@@ -4,11 +4,12 @@ import { memo, useCallback, useEffect, useLayoutEffect, useRef, useState } from 
 import type { PDFDocumentProxy, PDFDocumentLoadingTask, RenderTask } from "pdfjs-dist";
 import { readingEntries, saveReading } from "@/lib/reading";
 import Link from "next/link";
+import {ArrowLeft,ArrowRight,Bookmark,BookOpen,FileText,Maximize,Minus,Plus,NotebookPen,Sun,Moon,X} from "lucide-react";
 import ReaderTools,{CopyReference} from "./ReaderTools";
 
-type Props={url:string;volume?:string;title?:string;initialPage?:number};
-export default function PDFViewer({url,volume="preview",title="PDF Reader",initialPage}:Props){
- const {t}=useUI();
+type Props={url:string;volume?:string;title?:string;initialPage?:number;backHref?:string};
+export default function PDFViewer({url,volume="preview",title="PDF Reader",initialPage,backHref="/reading-rooms"}:Props){
+ const {t,dark,setDark}=useUI();
  const host=useRef<HTMLDivElement>(null), frame=useRef<HTMLElement>(null), doc=useRef<PDFDocumentProxy|null>(null);
  const [page,setPage]=useState(1),[total,setTotal]=useState(0),[zoom,setZoom]=useState(1),[width,setWidth]=useState(700),[ready,setReady]=useState(false),[error,setError]=useState(""),[busy,setBusy]=useState(true),[marks,setMarks]=useState<number[]>([]),[notes,setNotes]=useState<Record<string,string>>({}),[panel,setPanel]=useState(false),[theme,setTheme]=useState("paper"),[jump,setJump]=useState("1"),[aspect,setAspect]=useState(0.707);
  const currentPage=useRef(page);currentPage.current=page;
@@ -18,13 +19,50 @@ export default function PDFViewer({url,volume="preview",title="PDF Reader",initi
  return()=>{dead=true;doc.current=null;void task?.destroy();};},[url,volume,initialPage]);
  useEffect(()=>{if(!host.current)return;const observer=new ResizeObserver(entries=>setWidth(Math.max(240,entries[0].contentRect.width-32)));observer.observe(host.current);return()=>observer.disconnect();},[]);
  const visible=useCallback((n:number)=>setPage(n),[]);
- const navigate=useCallback((n:number)=>{const target=Math.max(1,Math.min(total,n));const element=host.current?.querySelector<HTMLElement>(`[data-page="${target}"]`);if(element&&host.current)host.current.scrollTo({top:element.offsetTop-12,behavior:"instant"});setPage(target);},[total]);
+ const navigate=useCallback((n:number)=>{const target=Math.max(1,Math.min(total,Number.isFinite(n)?Math.trunc(n):1));const element=host.current?.querySelector<HTMLElement>(`[data-page="${target}"]`);if(element&&host.current)host.current.scrollTo({top:element.offsetTop-12,behavior:"instant"});setPage(target);},[total]);
  useLayoutEffect(()=>{if(ready)navigate(currentPage.current);},[width,zoom,panel,ready,navigate]);
  useEffect(()=>{if(!ready)return;setBusy(false);const saved=initialPage||readingEntries()[volume]?.page||1;const id=requestAnimationFrame(()=>navigate(saved));return()=>cancelAnimationFrame(id);},[ready,volume,navigate,initialPage]);
  useEffect(()=>{setJump(String(page));if(ready)saveReading({volume,title,page,total,updated:Date.now(),bookmarks:marks,notes});},[page,total,ready,volume,title,marks,notes]);
  useEffect(()=>{const key=(e:KeyboardEvent)=>{if((e.target as HTMLElement).matches("input,textarea,select"))return;if(e.key==="ArrowRight"){e.preventDefault();navigate(page+1);}if(e.key==="ArrowLeft"){e.preventDefault();navigate(page-1);}};window.addEventListener("keydown",key);return()=>window.removeEventListener("keydown",key);},[total,page,navigate]);
  const go=()=>navigate(Number(jump)||1);
- return <section ref={frame} className={`pdf-room theme-${theme}`}><div className="reader-toolbar"><Link href="/reading-rooms" className="reader-back"><T text="← Reading rooms"/></Link><span className="reader-book" lang="ar" dir="auto">{title}</span><button onClick={()=>setPanel(p=>!p)} aria-expanded={panel}><T text="My notes & bookmarks"/></button></div><div className="reader-controls" aria-label="PDF controls"><button disabled={page<=1||!ready} onClick={()=>navigate(page-1)}><T text="← Previous"/></button><form onSubmit={e=>{e.preventDefault();go();}}><label htmlFor="pdf-page"><T text="Page"/></label><input id="pdf-page" type="number" min={1} max={total||1} value={jump} onChange={e=>setJump(e.target.value)} onBlur={go}/><span>/ {total||"—"}</span></form><button disabled={page>=total||!ready} onClick={()=>navigate(page+1)}><T text="Next →"/></button><span className="control-divider"/><button aria-label="Zoom out" onClick={()=>setZoom(z=>Math.max(.5,z-.25))}>−</button><button onClick={()=>setZoom(1)} title="Fit page width">{Math.round(zoom*100)}% · Fit</button><button aria-label="Zoom in" onClick={()=>setZoom(z=>Math.min(3,z+.25))}>+</button><select aria-label="Reading theme" value={theme} onChange={e=>setTheme(e.target.value)}><option value="paper"><T text="Paper"/></option><option value="sepia"><T text="Sepia"/></option><option value="night"><T text="Night"/></option></select><button onClick={()=>{if(document.fullscreenElement)void document.exitFullscreen();else void frame.current?.requestFullscreen();}}><T text="Fullscreen"/></button><button disabled={!ready} aria-pressed={marks.includes(page)} onClick={()=>setMarks(m=>m.includes(page)?m.filter(n=>n!==page):[...m,page].sort((a,b)=>a-b))}>{t(marks.includes(page)?"★ Saved":"☆ Bookmark")}</button></div><div className="reader-progress" aria-label={`Page ${page} of ${total}`}><span style={{width:`${total?page/total*100:0}%`}}/></div><div className={`reader-workspace ${panel?"has-panel":""}`}><div className="pdf-canvas-wrap vertical-pages" ref={host} aria-busy={busy}>{busy&&<div className="pdf-status" role="status"><T text="Opening page…"/></div>}{error&&<p className="pdf-error" role="alert">{t(error)}</p>}{ready&&doc.current&&Array.from({length:total},(_,i)=><VerticalPage key={`${url}-${i}`} pdf={doc.current!} number={i+1} width={width} zoom={zoom} root={host} onVisible={visible} initialAspect={aspect}/>)}</div>{panel&&<aside className="reader-sidebar"><h2><T text="Your reading desk"/></h2><p className="muted"><T text="Saved on this browser/device."/></p><CopyReference title={title} page={page} volume={volume}/>{ready&&doc.current&&<ReaderTools pdf={doc.current} page={page} navigate={navigate}/>}<h3><T text="Bookmarks"/></h3><div className="bookmark-list">{marks.map(n=><button key={n} onClick={()=>navigate(n)}><T text="Page"/>{" "}{n}</button>)}{!marks.length&&<p><T text="No bookmarks yet."/></p>}</div><h3><T text="Note for page"/>{" "}{page}</h3><textarea aria-label={`Note for page ${page}`} value={notes[String(page)]||""} onChange={e=>setNotes(n=>({...n,[page]:e.target.value}))} placeholder={t("Write a reference, question or reflection…")} maxLength={5000}/><small><T text="Saved automatically · Arrow keys turn pages."/></small><a href={url} target="_blank" rel="noreferrer" className="reader-original"><T text="Open original PDF ↗"/></a><a className="reader-original" href={url} download><T text="Download PDF"/></a></aside>}</div></section>;
+ const bookmark=()=>setMarks(m=>m.includes(page)?m.filter(n=>n!==page):[...m,page].sort((a,b)=>a-b));
+ const percent=total?Math.round(page/total*100):0;
+ return <section ref={frame} className={`pdf-room immersive-reader theme-${theme}`} aria-label={t("PDF reading room")}>
+  <header className="immersive-topbar">
+   <Link href={backHref} className="reader-exit"><ArrowLeft size={16}/><T text="Exit"/></Link>
+   <div className="immersive-title"><strong lang="ar" dir="auto">{title}</strong><span><T text="PDF reading room"/> · {percent}% <T text="complete"/></span></div>
+   <div className="immersive-tools">
+    <button className="notes-toggle" onClick={()=>setPanel(p=>!p)} aria-expanded={panel} aria-controls="reader-desk" title={t("My notes & bookmarks")}><NotebookPen size={17}/><span><T text="Notes"/></span></button>
+    <button disabled={!ready} aria-label={t(marks.includes(page)?"Remove bookmark":"Bookmark this page")} aria-pressed={marks.includes(page)} onClick={bookmark} title={t(marks.includes(page)?"★ Saved":"☆ Bookmark")}><Bookmark size={17} fill={marks.includes(page)?"currentColor":"none"}/></button>
+    <button aria-label={t(dark?"Light mode":"Dark mode")} aria-pressed={dark} onClick={()=>setDark(!dark)} title={t(dark?"Light mode":"Dark mode")}>{dark?<Sun size={17}/>:<Moon size={17}/>}</button>
+    <button className="fullscreen-toggle" aria-label={t("Fullscreen")} title={t("Fullscreen")} onClick={()=>{if(document.fullscreenElement)void document.exitFullscreen().catch(()=>{});else void frame.current?.requestFullscreen?.().catch(()=>{});}}><Maximize size={17}/></button>
+   </div>
+  </header>
+  <div className="reader-progress" role="progressbar" aria-label={t("Reading progress")} aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent}><span style={{width:`${total?page/total*100:0}%`}}/></div>
+  <div className={`reader-workspace ${panel?"has-panel":""}`}>
+   <div className="pdf-canvas-wrap vertical-pages" ref={host} aria-busy={busy} aria-label={t("PDF pages")} tabIndex={0}>
+    {busy&&<div className="pdf-status" role="status"><BookOpen size={19}/><T text="Opening page…"/></div>}
+    {error&&<div className="reader-load-error"><p className="pdf-error" role="alert">{t(error)}</p><button onClick={()=>window.location.reload()}><T text="Try again"/></button><a href={url} target="_blank" rel="noreferrer"><T text="Open original PDF ↗"/></a></div>}
+    {ready&&doc.current&&Array.from({length:total},(_,i)=><VerticalPage key={`${url}-${i}`} pdf={doc.current!} number={i+1} width={width} zoom={zoom} root={host} onVisible={visible} initialAspect={aspect}/>)}
+   </div>
+   {panel&&<aside className="reader-sidebar" id="reader-desk" aria-label={t("My notes & bookmarks")}>
+    <div className="desk-heading"><h2><T text="Your reading desk"/></h2><button onClick={()=>setPanel(false)} aria-label={t("Close notes")}><X size={18}/></button></div>
+    <p className="muted"><T text="Saved on this browser/device."/></p>
+    <label className="page-note-label" htmlFor="page-note"><NotebookPen size={16}/><T text="Note for page"/> {page}</label>
+    <textarea id="page-note" dir="auto" aria-label={`Note for page ${page}`} value={notes[String(page)]||""} onChange={e=>setNotes(n=>({...n,[page]:e.target.value}))} placeholder={t("Write a reference, question or reflection…")} maxLength={5000}/>
+    <small><T text="Saved automatically · Arrow keys turn pages."/></small>
+    <CopyReference title={title} page={page} volume={volume}/>
+    <h3><T text="Bookmarks"/></h3><div className="bookmark-list">{marks.map(n=><button key={n} onClick={()=>navigate(n)}><T text="Page"/> {n}</button>)}{!marks.length&&<p><T text="No bookmarks yet."/></p>}</div>
+    <details className="reader-extra-tools"><summary><T text="Contents & text search"/></summary>{ready&&doc.current&&<ReaderTools pdf={doc.current} page={page} navigate={navigate}/>}</details>
+    <a href={url} target="_blank" rel="noreferrer" className="reader-original"><FileText size={14}/><T text="Open original PDF ↗"/></a>
+   </aside>}
+  </div>
+  <footer className="immersive-bottom reader-controls" aria-label={t("PDF controls")}>
+   <div className="reader-pagination"><button disabled={page<=1||!ready} aria-label={t("Previous page")} onClick={()=>navigate(page-1)}><ArrowLeft size={17}/></button><form onSubmit={e=>{e.preventDefault();go();}}><label className="reader-sr-only" htmlFor="pdf-page"><T text="Page"/></label><input id="pdf-page" type="number" min={1} max={total||1} value={jump} disabled={!ready} onChange={e=>setJump(e.target.value)} onBlur={go}/><span>/ {total||"—"}</span></form><button disabled={page>=total||!ready} aria-label={t("Next page")} onClick={()=>navigate(page+1)}><ArrowRight size={17}/></button></div>
+   <span className="reader-scroll-hint"><T text="Scroll to read"/></span>
+   <div className="reader-view-controls"><select aria-label={t("Reading theme")} value={theme} onChange={e=>setTheme(e.target.value)}><option value="paper">{t("Paper")}</option><option value="sepia">{t("Sepia")}</option><option value="night">{t("Night")}</option></select><button aria-label={t("Zoom out")} disabled={zoom<=.5} onClick={()=>setZoom(z=>Math.max(.5,z-.25))}><Minus size={16}/></button><button className="reader-fit" onClick={()=>setZoom(1)} title={t("Fit page width")}>{Math.round(zoom*100)}%</button><button aria-label={t("Zoom in")} disabled={zoom>=3} onClick={()=>setZoom(z=>Math.min(3,z+.25))}><Plus size={16}/></button></div>
+  </footer>
+ </section>;
 }
 
 const VerticalPage=memo(function VerticalPage({pdf,number,width,zoom,root,onVisible,initialAspect}:{pdf:PDFDocumentProxy;number:number;width:number;zoom:number;root:React.RefObject<HTMLDivElement|null>;onVisible:(n:number)=>void;initialAspect:number}){
@@ -33,3 +71,4 @@ const VerticalPage=memo(function VerticalPage({pdf,number,width,zoom,root,onVisi
  useEffect(()=>{if(!near)return;let dead=false,task:RenderTask|undefined;setError(false);setRendered(false);(async()=>{try{const page=await pdf.getPage(number);if(dead||!canvas.current)return;const natural=page.getViewport({scale:1});setAspect(natural.width/natural.height);const viewport=page.getViewport({scale:Math.min(width,1100)*zoom/natural.width});const c=canvas.current,ctx=c.getContext("2d");if(!ctx)return;const ratio=Math.min(window.devicePixelRatio||1,2);c.width=Math.floor(viewport.width*ratio);c.height=Math.floor(viewport.height*ratio);task=page.render({canvas:c,canvasContext:ctx,viewport,transform:ratio===1?undefined:[ratio,0,0,ratio,0,0]});await task.promise;if(!dead)setRendered(true);}catch(e){if(!dead&&!(e instanceof Error&&e.name==="RenderingCancelledException"))setError(true);}})();return()=>{dead=true;task?.cancel();if(canvas.current){canvas.current.width=0;canvas.current.height=0;}};},[near,pdf,number,width,zoom]);
  return <div ref={box} data-page={number} className="vertical-page" style={{width:Math.min(width,1100)*zoom,aspectRatio:aspect}}><span className="page-number">{number}</span>{!rendered&&!error&&<span className="page-loading"><T text="Opening page…"/></span>}{error&&<p role="alert"><T text="Unable to render this page."/></p>}<canvas ref={canvas} style={{visibility:rendered?"visible":"hidden"}} aria-label={`Original PDF, page ${number}`} /></div>;
 });
+
