@@ -9,6 +9,7 @@ import './globals.css';
 import './premium-surfaces.css';
 import './editorial.css';
 import './reading-experience.css';
+import './midnight-heritage.css';
 import { API } from '@/lib/api';
 
 export const metadata: Metadata = {
