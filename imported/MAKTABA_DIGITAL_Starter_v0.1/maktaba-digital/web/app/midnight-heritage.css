@@ -197,3 +197,6 @@ html body :is(.rooms-hero,.notice,.author-hero) .room-eyebrow{color:var(--mh-tex
 html body .welcome-actions a>span{font-family:Inter,system-ui,sans-serif}
 
 html body .back-link{background:transparent!important;box-shadow:none!important;border-color:var(--mh-border)}
+@media(prefers-reduced-motion:no-preference){
+ html body,html body :is(.top,.site-footer,.card,.catalogue-kithab-card,.profile-about,.profile-facts,.reader-sidebar,.immersive-topbar,.immersive-bottom){transition:background-color .16s ease,color .16s ease,border-color .16s ease,transform .16s ease}
+}
