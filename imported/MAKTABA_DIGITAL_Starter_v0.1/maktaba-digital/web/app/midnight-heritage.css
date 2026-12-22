@@ -195,3 +195,5 @@ html body .subject-home>.recent-kithabs :is(.heading h2,.bookcard h3){color:var(
 
 html body :is(.rooms-hero,.notice,.author-hero) .room-eyebrow{color:var(--mh-text)!important}
 html body .welcome-actions a>span{font-family:Inter,system-ui,sans-serif}
+
+html body .back-link{background:transparent!important;box-shadow:none!important;border-color:var(--mh-border)}
