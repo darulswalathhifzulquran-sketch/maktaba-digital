@@ -753,7 +753,7 @@
     "ar": "البحث في",
     "es": "Buscar en",
     "fr": "Rechercher dans",
-    "ur": "تلاش کا دائرہ"
+    "ur": "تلاش کا زمرہ"
   },
   "Kithab catalogue": {
     "ar": "فهرس الكتب",
@@ -1876,5 +1876,59 @@
     "es": "Cerrar",
     "fr": "Fermer",
     "ur": "بند کریں"
+  },
+  "Where Knowledge": {
+    "ar": "حيث المعرفة",
+    "es": "Donde el conocimiento",
+    "fr": "Là où le savoir",
+    "ur": "جہاں علم"
+  },
+  "Transcends Time.": {
+    "ar": "تتجاوز الزمان.",
+    "es": "trasciende el tiempo.",
+    "fr": "traverse le temps.",
+    "ur": "زمانے سے ماورا ہے۔"
+  },
+  "Discover the enduring legacy of Islamic scholarship through classical texts, distinguished scholars, and the timeless pursuit of knowledge.": {
+    "ar": "اكتشف تراث العلوم الإسلامية من خلال الكتب الأصيلة والعلماء الأعلام وطلب المعرفة عبر العصور.",
+    "es": "Descubre el legado del saber islámico a través de textos clásicos, grandes eruditos y la búsqueda del conocimiento a lo largo del tiempo.",
+    "fr": "Découvrez l’héritage du savoir islamique à travers les textes classiques, les grands savants et la quête intemporelle de connaissance.",
+    "ur": "کلاسیکی متون، ممتاز علما اور علم کی جستجو کے ذریعے اسلامی علوم کے پائیدار ورثے کو دریافت کریں۔"
+  },
+  "Explore by subject": {
+    "ar": "تصفح حسب الفن",
+    "es": "Explorar por materia",
+    "fr": "Explorer par discipline",
+    "ur": "موضوع کے لحاظ سے دیکھیں"
+  },
+  "Continue reading": {
+    "ar": "تابع القراءة",
+    "es": "Continuar leyendo",
+    "fr": "Reprendre la lecture",
+    "ur": "مطالعہ جاری رکھیں"
+  },
+  "Search kithabs, authors, or subjects...": {
+    "ar": "ابحث عن كتب أو مؤلفين أو فنون...",
+    "es": "Buscar libros, autores o materias...",
+    "fr": "Rechercher des livres, auteurs ou disciplines...",
+    "ur": "کتابیں، مصنفین یا موضوعات تلاش کریں..."
+  },
+  "Search authors...": {
+    "ar": "ابحث عن مؤلفين...",
+    "es": "Buscar autores...",
+    "fr": "Rechercher des auteurs...",
+    "ur": "مصنفین تلاش کریں..."
+  },
+  "Remove from Continue Reading": {
+    "ar": "إخفاء من متابعة القراءة",
+    "es": "Quitar de la lectura en curso",
+    "fr": "Retirer des lectures en cours",
+    "ur": "جاری مطالعے کی فہرست سے ہٹائیں"
+  },
+  "Subjects": {
+    "ar": "الفنون",
+    "es": "Materias",
+    "fr": "Disciplines",
+    "ur": "علوم"
   }
 }
