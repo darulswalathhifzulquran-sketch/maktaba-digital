@@ -200,3 +200,10 @@ html body .back-link{background:transparent!important;box-shadow:none!important;
 @media(prefers-reduced-motion:no-preference){
  html body,html body :is(.top,.site-footer,.card,.catalogue-kithab-card,.profile-about,.profile-facts,.reader-sidebar,.immersive-topbar,.immersive-bottom){transition:background-color .16s ease,color .16s ease,border-color .16s ease,transform .16s ease}
 }
+/* Keep the text-reader and PDF failure states on the same theme tokens. */
+html body :is(.reader-controls:not(.immersive-bottom),.reader-toolbar){background:var(--mh-nav)!important;color:var(--mh-text)!important;border-color:var(--mh-border)}
+html body .reader-controls:not(.immersive-bottom) :is(button,select,input){background:var(--mh-surface);color:var(--mh-text);border-color:var(--mh-control-border)}
+html body .reader-controls:not(.immersive-bottom) button[aria-pressed=true]{background:var(--mh-button);color:var(--mh-button-text);border-color:var(--mh-button)}
+html body .pdf-error{background:var(--mh-secondary);color:var(--mh-alert);border:1px solid var(--mh-border)}
+html body .reader-load-error>button{background:var(--mh-button);color:var(--mh-button-text);border-color:var(--mh-button)}
+html body .reader-load-error>a{background:var(--mh-surface);color:var(--mh-link);border-color:var(--mh-control-border)}
