@@ -1930,5 +1930,71 @@
     "es": "Materias",
     "fr": "Disciplines",
     "ur": "علوم"
+  },
+  "Preserving Heritage.": {
+    "ar": "نحفظ التراث.",
+    "es": "Preservamos el patrimonio.",
+    "fr": "Préserver le patrimoine.",
+    "ur": "ورثے کا تحفظ۔"
+  },
+  "Inspiring Generations.": {
+    "ar": "نلهم الأجيال.",
+    "es": "Inspiramos generaciones.",
+    "fr": "Inspirer les générations.",
+    "ur": "نسلوں کے لیے ترغیب۔"
+  },
+  "A digital gateway to the enduring legacy of Islamic scholarship. Discover classical texts, explore the works of distinguished scholars, and continue the timeless pursuit of knowledge.": {
+    "ar": "بوابة رقمية إلى تراث العلوم الإسلامية. اكتشف الكتب الأصيلة، وتصفح آثار العلماء الأعلام، وواصل رحلة طلب العلم عبر العصور.",
+    "es": "Una puerta digital al legado del saber islámico. Descubre textos clásicos, explora las obras de grandes eruditos y continúa la búsqueda del conocimiento.",
+    "fr": "Une porte numérique sur l’héritage du savoir islamique. Découvrez les textes classiques, explorez les œuvres de grands savants et poursuivez la quête de connaissance.",
+    "ur": "اسلامی علوم کے پائیدار ورثے کی ایک ڈیجیٹل دہلیز۔ کلاسیکی متون دریافت کریں، ممتاز علما کی تصانیف دیکھیں اور علم کی جستجو جاری رکھیں۔"
+  },
+  "Enter the Library": {
+    "ar": "ادخل المكتبة",
+    "es": "Entrar en la biblioteca",
+    "fr": "Entrer dans la bibliothèque",
+    "ur": "کتب خانے میں داخل ہوں"
+  },
+  "Library Guide": {
+    "ar": "دليل المكتبة",
+    "es": "Guía de la biblioteca",
+    "fr": "Guide de la bibliothèque",
+    "ur": "کتب خانے کی رہنمائی"
+  },
+  "From Our Shelves": {
+    "ar": "من رفوف مكتبتنا",
+    "es": "De nuestros estantes",
+    "fr": "Sur nos rayonnages",
+    "ur": "ہمارے کتب خانے سے"
+  },
+  "View Collection": {
+    "ar": "تصفح المجموعة",
+    "es": "Ver la colección",
+    "fr": "Voir la collection",
+    "ur": "مجموعہ دیکھیں"
+  },
+  "Bookshelf controls": {
+    "ar": "أدوات تصفح الرف",
+    "es": "Controles de la estantería",
+    "fr": "Commandes du rayonnage",
+    "ur": "کتب کی قطار کے کنٹرول"
+  },
+  "Pause shelf motion": {
+    "ar": "أوقف حركة الرف",
+    "es": "Pausar el movimiento",
+    "fr": "Mettre le mouvement en pause",
+    "ur": "کتب کی حرکت روکیں"
+  },
+  "Resume shelf motion": {
+    "ar": "استأنف حركة الرف",
+    "es": "Reanudar el movimiento",
+    "fr": "Reprendre le mouvement",
+    "ur": "کتب کی حرکت جاری کریں"
+  },
+  "Shelf motion reduced": {
+    "ar": "حركة الرف متوقفة لتقليل الحركة",
+    "es": "Movimiento reducido",
+    "fr": "Mouvement réduit",
+    "ur": "حرکت کم کرنے کی ترجیح فعال ہے"
   }
 }
