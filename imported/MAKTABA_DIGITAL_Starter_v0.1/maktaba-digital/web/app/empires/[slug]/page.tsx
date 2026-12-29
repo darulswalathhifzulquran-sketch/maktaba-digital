@@ -1,0 +1,7 @@
+import {notFound} from 'next/navigation';
+import Link from 'next/link';
+import {T} from '@/components/Interface';
+import ScholarDirectory from '@/components/ScholarDirectory';
+import CatalogueUnavailable from '@/components/CatalogueUnavailable';
+import {getDirectory,directoryBooks,empires,inPeriod,empireSource} from '@/lib/catalogue-directory';
+export default async function Page({params}:{params:Promise<{slug:string}>}){const {slug}=await params;let data;try{data=await getDirectory();}catch{return <CatalogueUnavailable/>;}const {authors,books}=data;const era=empires.find(e=>e.slug===slug);if(!era)notFound();const title=era.name,arabicTitle=era.ar,selected=authors.filter(a=>inPeriod(a,era.start,era.end));return <div className="shell page"><Link className="back-link" href="/empires">← <T text="Empires"/></Link><ScholarDirectory authors={selected} books={directoryBooks(selected,books)} title={title} arabicTitle={arabicTitle} description="Historical periods and contemporary scholars. Overlapping lifetimes do not imply political affiliation or patronage." period={`${era.start}–${era.end}`}/><p className="browse-source"><T text="Period dates source"/>: <a href={empireSource} target="_blank" rel="noreferrer">The Metropolitan Museum of Art ↗</a> · <a href="https://www.archnet.org/collections/2377" target="_blank" rel="noreferrer">Archnet · Timurids ↗</a> · <a href="https://legacy.davidmus.dk/en/collections/islamic/dynasties/mughal-india/coins/c563" target="_blank" rel="noreferrer">The David Collection · Mughals ↗</a></p></div>;}

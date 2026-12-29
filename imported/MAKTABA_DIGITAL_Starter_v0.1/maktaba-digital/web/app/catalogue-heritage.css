@@ -1,0 +1,78 @@
+/* Shared catalogue typography and browsing. Welcome media and animation are untouched. */
+html[lang=en] body :is(.page,.catalogue-page,.section,.top,.site-footer,.subject-directory,.reading-rooms){font-weight:600}
+html[lang=en] body :is(.page,.catalogue-page,.section,.top,.site-footer) :is(h1,h2,h3,strong,button,.btn,label,nav a){font-weight:700}
+html body .top nav{gap:clamp(9px,1.05vw,18px)}
+html body .top nav a{font-size:12px;letter-spacing:.025em}
+.catalogue-browse-nav{display:flex;flex-wrap:wrap;gap:6px 24px;border-block:1px solid var(--mh-border);padding:12px 0;margin:12px 0 24px}
+.catalogue-browse-nav a{font-size:14px;padding:8px 0;border-bottom:2px solid transparent;color:var(--mh-muted)}
+.catalogue-browse-nav a[aria-current=page]{border-color:var(--mh-copper);color:var(--mh-text)}
+.catalogue-browse-nav a:hover{color:var(--mh-link)}
+.catalogue-book{display:flex;flex-direction:column;min-width:0;border:1px solid var(--mh-border);border-radius:6px;background:var(--mh-card);overflow:hidden;transition:border-color .18s,transform .18s}
+.catalogue-book:hover{border-color:var(--mh-copper);transform:translateY(-2px)}
+.catalogue-book:focus-visible{outline:2px solid var(--mh-focus);outline-offset:4px}
+.catalogue-book-cover{height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px;background:var(--mh-deep);color:var(--mh-ivory);text-align:center;gap:18px;font:700 25px/1.7 Amiri,serif}
+.catalogue-book-cover small{font-size:16px;font-weight:400}
+html body .catalogue-book-cover.has-kithab-cover{padding:16px;height:260px;background:var(--mh-secondary)!important}
+html body .catalogue-book-cover.has-kithab-cover img{object-fit:contain;width:100%;height:100%;max-height:100%;border-radius:2px}
+.catalogue-book-caption{padding:12px 14px 15px;min-width:0}
+html body .catalogue-book-caption h3{font:700 23px/1.65 Amiri,serif;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.catalogue-book-caption p{font:400 18px/1.65 Amiri,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:2px 0 8px;color:var(--mh-muted)}
+.catalogue-book-caption>span{font-size:13px;color:var(--mh-link);font-weight:700}
+html body :is(.recent-kithabs,.my-library-page) :is(h3,.bookcard p){white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+html body .recent-kithabs .bookcard>a{min-width:0;display:block}
+html body :is(.search-books-grid,.author-books-grid){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.browse-heading{display:flex;justify-content:space-between;align-items:end;gap:24px;border-bottom:1px solid var(--mh-border);padding-bottom:20px}
+.browse-heading h1{margin:0 0 8px;font-size:clamp(28px,3vw,40px)}
+.browse-heading p{max-width:700px;line-height:1.8;margin:0;color:var(--mh-muted);font-size:15px}
+.browse-count{font-size:32px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--mh-link);white-space:nowrap}
+.browse-tools{display:flex;flex-wrap:wrap;align-items:end;gap:14px;padding:4px 0 22px}
+.browse-tools label{display:grid;gap:7px;font-size:13px;flex:1;min-width:180px}
+.browse-tools input,.browse-tools select{font:600 14px/1.5 Inter,Amiri,system-ui;min-height:45px;padding:10px 12px;border:1px solid var(--mh-control-border);border-radius:5px;width:100%;min-width:0}
+.browse-tools .browse-checkbox{display:flex;align-items:center;gap:9px;flex:0 1 auto;min-height:45px}
+.browse-checkbox input{min-height:20px;width:20px}
+.browse-tools button{min-height:45px;padding:9px 22px;font:700 14px Inter,system-ui}
+.browse-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:28px}
+.browse-tile{display:flex;flex-direction:column;gap:12px;min-width:0;padding:22px 24px;border:1px solid var(--mh-border);border-radius:6px;background:var(--mh-card);transition:border-color .18s,transform .18s}
+.browse-tile:hover{border-color:var(--mh-copper);transform:translateY(-2px)}
+.browse-tile h2{font-size:19px;line-height:1.6;margin:0}
+.browse-tile h2[lang=ar]{font:700 25px/1.65 Amiri,serif}
+.browse-tile p{font-size:14px;margin:0;color:var(--mh-muted);line-height:1.7}
+.browse-tile .browse-meta{display:flex;flex-wrap:wrap;gap:10px 20px;font-size:13px;color:var(--mh-muted);margin-top:auto}
+.browse-tile .browse-number{color:var(--mh-link);font-size:22px;font-weight:700}
+.browse-tile .browse-period{font-size:13px;color:var(--mh-link)}
+.browse-empty{padding:28px;border:1px solid var(--mh-border);line-height:1.8;background:var(--mh-surface)}
+.browse-summary{font-size:14px;color:var(--mh-muted);margin-bottom:18px}
+.browse-timeline{display:grid;gap:0;margin-bottom:28px}
+.browse-timeline .browse-tile{border-radius:0;border-inline-start:3px solid var(--mh-copper);display:grid;grid-template-columns:100px 1fr auto;align-items:center;gap:20px}
+.browse-source{font-size:13px;line-height:1.8;color:var(--mh-muted);border-top:1px solid var(--mh-border);padding-top:18px}
+.book-about-copy{font-size:16px;line-height:1.95;margin:12px 0}
+.book-about-copy[lang=ar],.book-about-copy[lang=ur]{font-family:Amiri,serif;font-size:23px;line-height:1.95}
+.volume-picker{padding:18px;border:1px solid var(--mh-border);background:var(--mh-surface);border-radius:6px;margin:18px 0}
+.volume-picker label{display:block;font-size:14px;font-weight:700;margin-bottom:10px}
+.volume-picker>div{display:flex;gap:10px;align-items:stretch}
+.volume-picker select{min-width:0;flex:1;padding:12px;border:1px solid var(--mh-control-border);border-radius:4px;font:600 16px/1.6 Inter,Amiri,serif}
+.volume-picker .btn{white-space:nowrap;font-size:14px;display:flex;align-items:center;justify-content:center}
+.volume-picker small{display:block;line-height:1.7;color:var(--mh-muted);margin-top:10px;font-size:13px}
+html body .catalogue-page :is(form,nav){font-size:14px}
+@media(max-width:1100px){.browse-grid{grid-template-columns:repeat(2,minmax(0,1fr))}html body :is(.search-books-grid,.author-books-grid){grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.browse-heading{align-items:start}.browse-count{font-size:25px}.browse-grid{grid-template-columns:1fr}.browse-tile{padding:18px}.browse-heading p{font-size:14px}.browse-tools label{flex-basis:100%}.catalogue-browse-nav{gap:4px 20px}.catalogue-browse-nav a{font-size:13px}html body :is(.search-books-grid,.author-books-grid){grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}html body .catalogue-book-cover,html body .catalogue-book-cover.has-kithab-cover{height:210px;padding:12px}.catalogue-book-caption{padding:9px 10px 12px}html body .catalogue-book-caption h3{font-size:21px}.catalogue-book-caption p{font-size:16px}.catalogue-book-caption>span{font-size:12px}.browse-timeline .browse-tile{grid-template-columns:60px 1fr;gap:12px}.browse-timeline .browse-meta{grid-column:2}.volume-picker>div{flex-wrap:wrap}.volume-picker select{flex-basis:100%}.volume-picker .btn{min-height:44px;width:100%}}
+@media(prefers-reduced-motion:reduce){.browse-tile,.catalogue-book{transition:none;transform:none!important}}
+
+.browse-tools select[multiple]{height:88px}
+.browse-tools select[multiple] option{padding:3px}
+.volume-picker select{width:100%;max-width:100%;margin-bottom:12px}
+html body .volume-picker .profile-read{margin-top:0}
+
+html[lang=en] body{font-weight:600}
+html[lang=en] body .site-footer :is(p,li,a){font-size:13px;line-height:1.8}
+html[lang=en] body .interface-controls :is(button,select){font-size:12px;font-weight:600}
+html body .collection-switch button{padding:10px 16px;min-height:44px;font-weight:700;border:1px solid var(--mh-control-border);border-radius:5px;background:var(--mh-surface);color:var(--mh-text)}
+
+html[lang=en] body .book-profile :is(.intro-source,.profile-utilities,.profile-actions .shelf-button,.format-shortcut){font-size:13px;font-weight:600}
+html[lang=en] body .profile-facts dt{font-size:12px}
+html[lang=en] body .profile-facts dd{font-size:14px;font-weight:700}
+html[lang=en] body .format-option small{font-size:13px;line-height:1.6}
+
+html body .my-library-page .card>a :is(h3,p.arabic){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .my-library-page .card>a>p.arabic{font-size:18px;line-height:1.7}
+html body .desk-card h3{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}

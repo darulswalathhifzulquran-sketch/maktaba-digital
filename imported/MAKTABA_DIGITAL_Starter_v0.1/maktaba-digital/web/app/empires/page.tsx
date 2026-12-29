@@ -1,0 +1,6 @@
+import {connection} from 'next/server';
+import AtlasDirectory from '@/components/AtlasDirectory';
+import CatalogueUnavailable from '@/components/CatalogueUnavailable';
+import {T} from '@/components/Interface';
+import {getDirectory,directoryBooks,empires,inPeriod,empireSource} from '@/lib/catalogue-directory';
+export default async function Page(){await connection();try{const {authors,books}=await getDirectory();const entries=empires.map(e=>{const selected=authors.filter(a=>inPeriod(a,e.start,e.end));return {...e,period:`${e.start}–${e.end}`,authors:selected.length,books:directoryBooks(selected,books).length};});return <div className="shell page"><AtlasDirectory kind="empires" entries={entries} note="Historical periods and contemporary scholars. Overlapping lifetimes do not imply political affiliation or patronage."/><p className="browse-source"><T text="Period dates source"/>: <a href={empireSource} target="_blank" rel="noreferrer">The Metropolitan Museum of Art ↗</a> · <a href="https://www.archnet.org/collections/2377" target="_blank" rel="noreferrer">Archnet · Timurids ↗</a> · <a href="https://legacy.davidmus.dk/en/collections/islamic/dynasties/mughal-india/coins/c563" target="_blank" rel="noreferrer">The David Collection · Mughals ↗</a></p></div>;}catch{return <CatalogueUnavailable/>;}}
