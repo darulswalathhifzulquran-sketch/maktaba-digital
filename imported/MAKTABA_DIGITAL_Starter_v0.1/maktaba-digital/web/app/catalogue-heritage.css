@@ -57,3 +57,22 @@ html body .catalogue-page :is(form,nav){font-size:14px}
 @media(max-width:1100px){.browse-grid{grid-template-columns:repeat(2,minmax(0,1fr))}html body :is(.search-books-grid,.author-books-grid){grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){.browse-heading{align-items:start}.browse-count{font-size:25px}.browse-grid{grid-template-columns:1fr}.browse-tile{padding:18px}.browse-heading p{font-size:14px}.browse-tools label{flex-basis:100%}.catalogue-browse-nav{gap:4px 20px}.catalogue-browse-nav a{font-size:13px}html body :is(.search-books-grid,.author-books-grid){grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}html body .catalogue-book-cover,html body .catalogue-book-cover.has-kithab-cover{height:210px;padding:12px}.catalogue-book-caption{padding:9px 10px 12px}html body .catalogue-book-caption h3{font-size:21px}.catalogue-book-caption p{font-size:16px}.catalogue-book-caption>span{font-size:12px}.browse-timeline .browse-tile{grid-template-columns:60px 1fr;gap:12px}.browse-timeline .browse-meta{grid-column:2}.volume-picker>div{flex-wrap:wrap}.volume-picker select{flex-basis:100%}.volume-picker .btn{min-height:44px;width:100%}}
 @media(prefers-reduced-motion:reduce){.browse-tile,.catalogue-book{transition:none;transform:none!important}}
+
+.browse-tools select[multiple]{height:88px}
+.browse-tools select[multiple] option{padding:3px}
+.volume-picker select{width:100%;max-width:100%;margin-bottom:12px}
+html body .volume-picker .profile-read{margin-top:0}
+
+html[lang=en] body{font-weight:600}
+html[lang=en] body .site-footer :is(p,li,a){font-size:13px;line-height:1.8}
+html[lang=en] body .interface-controls :is(button,select){font-size:12px;font-weight:600}
+html body .collection-switch button{padding:10px 16px;min-height:44px;font-weight:700;border:1px solid var(--mh-control-border);border-radius:5px;background:var(--mh-surface);color:var(--mh-text)}
+
+html[lang=en] body .book-profile :is(.intro-source,.profile-utilities,.profile-actions .shelf-button,.format-shortcut){font-size:13px;font-weight:600}
+html[lang=en] body .profile-facts dt{font-size:12px}
+html[lang=en] body .profile-facts dd{font-size:14px;font-weight:700}
+html[lang=en] body .format-option small{font-size:13px;line-height:1.6}
+
+html body .my-library-page .card>a :is(h3,p.arabic){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .my-library-page .card>a>p.arabic{font-size:18px;line-height:1.7}
+html body .desk-card h3{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
