@@ -1,4 +1,4 @@
-import {API,Book,Category,Paginated} from './api';
+import {API,Author,Book,Category,Paginated} from './api';
 import {countSubjectBooks} from './subject-counts';
 async function all<T>(path:string):Promise<T[]>{
  const items:T[]=[];for(let page=1;page<=200;page++){
@@ -9,3 +9,5 @@ async function all<T>(path:string):Promise<T[]>{
 export const getSubjects=()=>all<Category>('/categories/');
 export const getCatalogueBooks=()=>all<Book>('/books/?collection=all');
 export async function getSubjectBookCounts(categories:Category[]){return countSubjectBooks(categories,await getCatalogueBooks());}
+
+export const getCatalogueAuthors=()=>all<Author>('/authors/');

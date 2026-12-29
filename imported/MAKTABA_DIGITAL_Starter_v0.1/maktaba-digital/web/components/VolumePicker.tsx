@@ -1,0 +1,8 @@
+"use client";
+import {useRouter} from 'next/navigation';
+import {useState} from 'react';
+import Link from 'next/link';
+import {BookOpen} from 'lucide-react';
+import {useUI} from './Interface';
+export type VolumeOption={id:number;number:number;title?:string;edition:string};
+export default function VolumePicker({volumes,title,slug,parts=[],combined=false}:{volumes:VolumeOption[];title:string;slug:string;parts?:{slug:string;title:string}[];combined?:boolean}){const router=useRouter(),{t}=useUI(),[selected,setSelected]=useState(String(volumes[0]?.id||''));const volume=volumes.find(v=>String(v.id)===selected);return <>{!!volumes.length&&<section className="volume-picker">{volumes.length>1&&<><label htmlFor="book-volume">{t('Choose a volume / Jild')}</label><select id="book-volume" value={selected} onChange={e=>setSelected(e.target.value)}>{volumes.map(v=><option key={v.id} value={v.id}>{t('Volume')} {v.number}{v.title?' · '+v.title:''}{new Set(volumes.map(x=>x.edition)).size>1?' · '+v.edition:''}</option>)}</select></>}{volume&&<Link className="btn profile-read" href={`/reader?volume=${volume.id}&title=${encodeURIComponent(title)}&book=${encodeURIComponent(slug)}`}><BookOpen size={18}/>{t('Read online now')}{volumes.length>1?` · ${t('Volume')} ${volume.number}`:''}</Link>}{combined&&<small>{t('This PDF contains combined printed parts; it opens as one file.')}</small>}</section>}{parts.length>1&&<section className="volume-picker"><label htmlFor="related-part">{t('Other parts of this work')}</label><select id="related-part" value={slug} onChange={e=>router.push('/library/'+e.target.value)}>{parts.map(p=><option key={p.slug} value={p.slug}>{p.title}</option>)}</select></section>}</>;}

@@ -1996,5 +1996,287 @@
     "es": "Movimiento reducido",
     "fr": "Mouvement réduit",
     "ur": "حرکت کم کرنے کی ترجیح فعال ہے"
+  },
+  "Regions": {
+    "ar": "المناطق",
+    "es": "Regiones",
+    "fr": "Régions",
+    "ur": "خطے"
+  },
+  "Years": {
+    "ar": "السنوات",
+    "es": "Años",
+    "fr": "Années",
+    "ur": "سال"
+  },
+  "Empires": {
+    "ar": "الدول والإمبراطوريات",
+    "es": "Imperios",
+    "fr": "Empires",
+    "ur": "سلطنتیں"
+  },
+  "Scholarly atlas": {
+    "ar": "أطلس العلماء",
+    "es": "Atlas de eruditos",
+    "fr": "Atlas des savants",
+    "ur": "علمی اطلس"
+  },
+  "Catalogue": {
+    "ar": "الفهرس",
+    "es": "Catálogo",
+    "fr": "Catalogue",
+    "ur": "فہرست"
+  },
+  "Browse scholars, their recorded dates and available works.": {
+    "ar": "تصفح العلماء وتواريخهم المسجلة ومؤلفاتهم المتاحة.",
+    "es": "Explora los eruditos, sus fechas registradas y sus obras disponibles.",
+    "fr": "Parcourez les savants, leurs dates enregistrées et leurs œuvres disponibles.",
+    "ur": "علما، ان کی درج شدہ تاریخیں اور دستیاب تصانیف دیکھیے۔"
+  },
+  "Search authors": {
+    "ar": "البحث عن مؤلف",
+    "es": "Buscar autores",
+    "fr": "Rechercher des auteurs",
+    "ur": "مصنف تلاش کریں"
+  },
+  "Name or biographical keyword": {
+    "ar": "الاسم أو كلمة من الترجمة",
+    "es": "Nombre o palabra biográfica",
+    "fr": "Nom ou mot biographique",
+    "ur": "نام یا سوانح کا لفظ"
+  },
+  "Century (death year AH)": {
+    "ar": "القرن حسب سنة الوفاة الهجرية",
+    "es": "Siglo de fallecimiento (H)",
+    "fr": "Siècle du décès (H)",
+    "ur": "صدی، سن وفات ہجری"
+  },
+  "Name A–Z": {
+    "ar": "الاسم أبجديا",
+    "es": "Nombre A–Z",
+    "fr": "Nom A–Z",
+    "ur": "نام کے لحاظ سے"
+  },
+  "Timeline": {
+    "ar": "التسلسل الزمني",
+    "es": "Cronología",
+    "fr": "Chronologie",
+    "ur": "زمانی ترتیب"
+  },
+  "Most available kithabs": {
+    "ar": "الأكثر كتبا متاحة",
+    "es": "Más libros disponibles",
+    "fr": "Plus de livres disponibles",
+    "ur": "زیادہ دستیاب کتابیں"
+  },
+  "With available kithabs": {
+    "ar": "لهم كتب متاحة",
+    "es": "Con libros disponibles",
+    "fr": "Avec des livres disponibles",
+    "ur": "دستیاب کتابوں والے"
+  },
+  "Date not recorded": {
+    "ar": "لم يسجل التاريخ",
+    "es": "Fecha no registrada",
+    "fr": "Date non renseignée",
+    "ur": "تاریخ درج نہیں"
+  },
+  "Region not recorded": {
+    "ar": "لم تسجل المنطقة",
+    "es": "Región no registrada",
+    "fr": "Région non renseignée",
+    "ur": "خطہ درج نہیں"
+  },
+  "AH": {
+    "ar": "هـ",
+    "es": "H",
+    "fr": "H",
+    "ur": "ھ"
+  },
+  "Search this directory": {
+    "ar": "البحث في هذا الدليل",
+    "es": "Buscar en este directorio",
+    "fr": "Rechercher dans ce répertoire",
+    "ur": "اس فہرست میں تلاش کریں"
+  },
+  "Directory order": {
+    "ar": "ترتيب الدليل",
+    "es": "Orden del directorio",
+    "fr": "Ordre du répertoire",
+    "ur": "فہرست کی ترتیب"
+  },
+  "No PDFs have been added to this selection yet.": {
+    "ar": "لم تضف ملفات PDF لهذا الاختيار بعد.",
+    "es": "Todavía no hay archivos PDF en esta selección.",
+    "fr": "Aucun PDF n’a encore été ajouté à cette sélection.",
+    "ur": "اس انتخاب میں ابھی پی ڈی ایف شامل نہیں کی گئی۔"
+  },
+  "Original Arabic introduction": {
+    "ar": "التعريف العربي الأصلي",
+    "es": "Introducción árabe original",
+    "fr": "Présentation arabe originale",
+    "ur": "اصل عربی تعارف"
+  },
+  "Choose a volume / Jild": {
+    "ar": "اختيار الجزء / المجلد",
+    "es": "Elegir un volumen",
+    "fr": "Choisir un volume",
+    "ur": "جلد منتخب کریں"
+  },
+  "Other parts of this work": {
+    "ar": "الأجزاء الأخرى من هذا الكتاب",
+    "es": "Otras partes de esta obra",
+    "fr": "Autres parties de cet ouvrage",
+    "ur": "اس کتاب کے دوسرے حصے"
+  },
+  "This PDF contains combined printed parts; it opens as one file.": {
+    "ar": "يضم هذا الملف عدة أجزاء مطبوعة ويفتح بوصفه ملفا واحدا.",
+    "es": "Este PDF reúne varias partes impresas y se abre como un único archivo.",
+    "fr": "Ce PDF réunit plusieurs parties imprimées et s’ouvre en un seul fichier.",
+    "ur": "اس پی ڈی ایف میں مطبوعہ حصے یکجا ہیں اور یہ ایک ہی فائل کے طور پر کھلتی ہے۔"
+  },
+  "Places named in the existing author biographies. These are scholarly connections, not nationality labels.": {
+    "ar": "المناطق المذكورة في تراجم المؤلفين المتاحة؛ تبين صلاتهم العلمية ولا تحدد جنسياتهم.",
+    "es": "Lugares citados en las biografías del catálogo: conexiones académicas, no etiquetas de nacionalidad.",
+    "fr": "Lieux cités dans les biographies du catalogue : liens savants, sans attribution de nationalité.",
+    "ur": "موجودہ سوانح میں مذکور مقامات علمی تعلقات ظاہر کرتے ہیں، قومیت نہیں۔"
+  },
+  "Browse by the recorded death year of each scholar in the Hijri calendar. Unrecorded dates are kept separate.": {
+    "ar": "التصفح بحسب سنة الوفاة الهجرية المسجلة لكل عالم، مع فصل التواريخ غير المسجلة.",
+    "es": "Explora por el año de fallecimiento registrado en el calendario hégira; las fechas desconocidas se agrupan aparte.",
+    "fr": "Parcourez les savants par année de décès enregistrée dans le calendrier hégirien ; les dates inconnues sont séparées.",
+    "ur": "علما کے درج شدہ ہجری سن وفات کے مطابق دیکھیے۔ غیر درج شدہ تاریخیں الگ رکھی گئی ہیں۔"
+  },
+  "Historical periods and contemporary scholars. Overlapping lifetimes do not imply political affiliation or patronage.": {
+    "ar": "فترات تاريخية وعلماء عاصروها؛ لا يدل تزامن حياتهم معها على انتماء سياسي أو رعاية من الدولة.",
+    "es": "Periodos históricos y eruditos contemporáneos. La coincidencia cronológica no implica afiliación política ni mecenazgo.",
+    "fr": "Périodes historiques et savants contemporains. Le chevauchement des dates n’implique ni affiliation politique ni patronage.",
+    "ur": "تاریخی ادوار اور معاصر علما۔ زمانی موافقت سیاسی وابستگی یا سرپرستی کی دلیل نہیں۔"
+  },
+  "Period dates source": {
+    "ar": "مصدر تواريخ الفترات",
+    "es": "Fuente de las fechas",
+    "fr": "Source des dates",
+    "ur": "ادوار کی تاریخوں کا ماخذ"
+  },
+  "Egypt": {
+    "ar": "مصر",
+    "es": "Egipto",
+    "fr": "Égypte",
+    "ur": "مصر"
+  },
+  "Levant": {
+    "ar": "بلاد الشام",
+    "es": "Levante",
+    "fr": "Levant",
+    "ur": "بلاد شام"
+  },
+  "Hijaz": {
+    "ar": "الحجاز",
+    "es": "Hiyaz",
+    "fr": "Hedjaz",
+    "ur": "حجاز"
+  },
+  "Iraq": {
+    "ar": "العراق",
+    "es": "Irak",
+    "fr": "Irak",
+    "ur": "عراق"
+  },
+  "Khurasan": {
+    "ar": "خراسان",
+    "es": "Jorasán",
+    "fr": "Khorassan",
+    "ur": "خراسان"
+  },
+  "Iranian scholarly centres": {
+    "ar": "مراكز العلم في إيران",
+    "es": "Centros de estudio de Irán",
+    "fr": "Centres savants d’Iran",
+    "ur": "ایران کے علمی مراکز"
+  },
+  "Central Asia": {
+    "ar": "آسيا الوسطى",
+    "es": "Asia Central",
+    "fr": "Asie centrale",
+    "ur": "وسط ایشیا"
+  },
+  "India & Malabar": {
+    "ar": "الهند ومليبار",
+    "es": "India y Malabar",
+    "fr": "Inde et Malabar",
+    "ur": "ہندوستان اور ملیبار"
+  },
+  "Al-Andalus": {
+    "ar": "الأندلس",
+    "es": "Al-Ándalus",
+    "fr": "Al-Andalus",
+    "ur": "اندلس"
+  },
+  "Maghreb": {
+    "ar": "المغرب العربي",
+    "es": "Magreb",
+    "fr": "Maghreb",
+    "ur": "مغرب عربی"
+  },
+  "Rashidun Caliphate": {
+    "ar": "الخلافة الراشدة",
+    "es": "Califato ortodoxo",
+    "fr": "Califat des Rachidoune",
+    "ur": "خلافت راشدہ"
+  },
+  "Umayyad Caliphate": {
+    "ar": "الدولة الأموية",
+    "es": "Califato omeya",
+    "fr": "Califat omeyyade",
+    "ur": "خلافت امویہ"
+  },
+  "Abbasid Caliphate · Iraq": {
+    "ar": "الخلافة العباسية في العراق",
+    "es": "Califato abasí · Irak",
+    "fr": "Califat abbasside · Irak",
+    "ur": "خلافت عباسیہ · عراق"
+  },
+  "Fatimid Caliphate": {
+    "ar": "الدولة الفاطمية",
+    "es": "Califato fatimí",
+    "fr": "Califat fatimide",
+    "ur": "خلافت فاطمیہ"
+  },
+  "Ayyubid Dynasty · Egypt": {
+    "ar": "الدولة الأيوبية في مصر",
+    "es": "Dinastía ayubí · Egipto",
+    "fr": "Dynastie ayyoubide · Égypte",
+    "ur": "سلطنت ایوبیہ · مصر"
+  },
+  "Bahri Mamluks": {
+    "ar": "المماليك البحرية",
+    "es": "Mamelucos bahri",
+    "fr": "Mamelouks bahrites",
+    "ur": "ممالیک بحریہ"
+  },
+  "Burji Mamluks": {
+    "ar": "المماليك البرجية",
+    "es": "Mamelucos buryíes",
+    "fr": "Mamelouks burjites",
+    "ur": "ممالیک برجی"
+  },
+  "Timurid Dynasty": {
+    "ar": "الدولة التيمورية",
+    "es": "Dinastía timúrida",
+    "fr": "Dynastie timouride",
+    "ur": "سلطنت تیموریہ"
+  },
+  "Ottoman Dynasty": {
+    "ar": "السلالة العثمانية",
+    "es": "Dinastía otomana",
+    "fr": "Dynastie ottomane",
+    "ur": "سلطنت عثمانیہ"
+  },
+  "Mughal Empire": {
+    "ar": "الدولة المغولية في الهند",
+    "es": "Imperio mogol",
+    "fr": "Empire moghol",
+    "ur": "سلطنت مغلیہ"
   }
 }
