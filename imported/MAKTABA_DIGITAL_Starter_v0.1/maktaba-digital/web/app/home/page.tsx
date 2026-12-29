@@ -9,18 +9,20 @@ import RecentKithabs from '@/components/RecentKithabs';
 import {getJson,Paginated,Book,Author} from '@/lib/api';
 import './home.css';
 
-export const metadata:Metadata={title:'Maktaba Digital — Where Knowledge Transcends Time',description:'Discover classical Islamic texts, distinguished scholars and subjects. Search the catalogue and read original editions in Maktaba Digital.'};
+export const metadata:Metadata={title:'Maktaba Digital — The Legacy of Knowledge',description:'Discover classical Islamic texts, distinguished scholars and subjects. Search the catalogue and read original editions in Maktaba Digital.'};
 export default async function SubjectHome(){
  const [b,c,a]=await Promise.allSettled([getJson<Paginated<Book>>('/books/?collection=all&sort=recent'),getSubjects(),getJson<Paginated<Author>>('/authors/')]);
  const data=b.status==='fulfilled'?b.value:null,books=data?.results||[],categories=c.status==='fulfilled'?c.value:[],roots=categories.filter(c=>!c.parent),authorCount=a.status==='fulfilled'?a.value.count:null;
  const [bookCounts,shelfKithabs]=await Promise.all([getSubjectBookCounts(categories).catch(()=>undefined),getCatalogueBooks().catch(()=>books)]);
  return <div className="subject-home heritage-home">
+  <link rel="preload" as="font" type="font/woff" href="/fonts/heritage-cormorant-500.woff" crossOrigin="anonymous"/>
+  <link rel="preload" as="font" type="font/woff" href="/fonts/heritage-cormorant-500-italic.woff" crossOrigin="anonymous"/>
   <section className="home-hero" aria-labelledby="discovery-title">
    <div className="home-container home-hero-inner">
     <div className="home-hero-copy">
      <p className="home-arabic-identity" lang="ar" dir="rtl">المكتبة الإسلامية الرقمية</p>
-     <h1 id="discovery-title"><span><T text="Where Knowledge"/></span><em><T text="Transcends Time."/></em></h1>
-     <p className="home-introduction"><T text="Discover the enduring legacy of Islamic scholarship through classical texts, distinguished scholars, and the timeless pursuit of knowledge."/></p>
+     <h1 id="discovery-title"><span><T text="The Legacy of Knowledge."/></span><em><T text="Beyond generations."/></em></h1>
+     <p className="home-introduction"><T text="Explore classical texts and the enduring heritage of Islamic scholarship through a digital library dedicated to learning, discovery and preservation."/></p>
      <SmartLibrarySearch categories={categories}/>
     </div>
     <small className="home-photo-credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Duke_Humfrey%27s_Library_Interior_5,_Bodleian_Library,_Oxford,_UK_-_Diliff.jpg" target="_blank" rel="noreferrer">DAVID ILIFF</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noreferrer">CC BY-SA 3.0</a></small>
