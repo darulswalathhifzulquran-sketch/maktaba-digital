@@ -1,3 +1,5 @@
+import RelatedKithabs from '@/components/RelatedKithabs';
+import {relatedBooks} from '@/lib/related-books';
 import BookAbout from '@/components/BookAbout';
 import VolumePicker from '@/components/VolumePicker';
 import {getCatalogueBooks} from '@/lib/subject-catalogue';
@@ -15,6 +17,7 @@ export default async function BookDetail({params}:{params:Promise<{slug:string}>
  const editions=(book.editions||[]) as PDFEdition[],volumes=editions.flatMap(e=>e.volumes||[]),first=volumes[0],intro=bookIntroduction(book);
  const partBase=(title:string)=>title.replace(/\s*[—–-]\s*الجزء\s+.+$/,'').trim();
  let parts:{slug:string;title:string}[]=[];if(partBase(book.title_ar)!==book.title_ar){try{parts=(await getCatalogueBooks()).filter(b=>b.author.id===book.author.id&&partBase(b.title_ar)===partBase(book!.title_ar)).map(b=>({slug:b.slug,title:b.title_ar}));}catch{}}
+ const related=await relatedBooks(book).catch(()=>[]);
  const reader=(id:number)=>`/reader?volume=${id}&title=${encodeURIComponent(book.title_ar)}&book=${encodeURIComponent(book.slug)}`;
  return <div className="book-detail-page book-profile"><div className="shell page">
   <Link className="back-link" href="/library"><T text="← Back to Library"/></Link>
@@ -36,5 +39,6 @@ export default async function BookDetail({params}:{params:Promise<{slug:string}>
   </article>
   <div className="profile-editions"><section className="volume-collection"><h2><T text="Read this kithab"/></h2><p className="muted"><T text="Select a volume to open the original PDF."/></p>{editions.flatMap(e=>(e.volumes||[]).map(v=><article className="volume-row" key={`${e.id}-${v.id}`}><div><strong className="volume-number"><T text="Volume"/> {v.number}</strong><p className="arabic" lang="ar" dir="rtl">{v.title||e.name}</p></div><Link className="btn" href={reader(v.id)}><BookOpen size={16}/><T text="Read PDF →"/></Link></article>))}{!first&&<p className="notice"><T text="No PDF volumes are currently listed."/></p>}</section>
    <section className="profile-edition-details"><h2><T text="Edition details"/></h2>{book.description&&<p className="edition-catalogue-note arabic" lang="ar" dir="rtl">{book.description}</p>}{editions.map(e=><details className="edition-card" key={e.id}><summary lang="ar">{e.name}</summary><dl>{[['Publisher',e.publisher],['Editor',e.editor],['Publication year',e.year]].map(([label,value])=>value&&<div key={label}><dt><T text={label!}/></dt><dd dir="auto">{value}</dd></div>)}{e.source_url&&<div><dt><T text="Source"/></dt><dd><a href={e.source_url} target="_blank" rel="noreferrer"><T text="View source ↗"/></a></dd></div>}{e.rights_note&&<div><dt><T text="Edition provenance"/></dt><dd dir="auto">{e.rights_note}</dd></div>}</dl><p className="muted"><T text="PDF page numbers can differ from the printed page numbering."/></p></details>)}</section></div>
+ <RelatedKithabs books={related}/>
  </div></div>;
 }
