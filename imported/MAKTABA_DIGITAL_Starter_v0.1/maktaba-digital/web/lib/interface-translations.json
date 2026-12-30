@@ -2464,5 +2464,35 @@
     "es": "Seleccionados por autor o materias registradas.",
     "fr": "Sélectionnés selon l’auteur ou les sujets enregistrés.",
     "ur": "مصنف یا درج شدہ موضوعات کی بنیاد پر انتخاب۔"
+  },
+  "Page fit": {
+    "ar": "ملاءمة الصفحة",
+    "es": "Ajuste de página",
+    "fr": "Ajustement de page",
+    "ur": "صفحے کی ترتیب"
+  },
+  "Fit width": {
+    "ar": "ملاءمة العرض",
+    "es": "Ajustar al ancho",
+    "fr": "Ajuster à la largeur",
+    "ur": "چوڑائی کے مطابق"
+  },
+  "Fit page": {
+    "ar": "ملاءمة الصفحة",
+    "es": "Ajustar página",
+    "fr": "Ajuster à la page",
+    "ur": "صفحے کے مطابق"
+  },
+  "Reset zoom": {
+    "ar": "إعادة ضبط التكبير",
+    "es": "Restablecer zoom",
+    "fr": "Réinitialiser le zoom",
+    "ur": "زوم بحال کریں"
+  },
+  "You are offline. Reconnect to load books and PDFs. Your saved notes remain on this device.": {
+    "ar": "أنت غير متصل. أعد الاتصال لتحميل الكتب وملفات PDF. تبقى ملاحظاتك المحفوظة على هذا الجهاز.",
+    "es": "Sin conexión. Vuelve a conectarte para cargar libros y PDF. Tus notas guardadas permanecen en este dispositivo.",
+    "fr": "Hors connexion. Reconnectez-vous pour charger les livres et PDF. Vos notes enregistrées restent sur cet appareil.",
+    "ur": "آپ آف لائن ہیں۔ کتابیں اور PDF لوڈ کرنے کے لیے دوبارہ رابطہ کریں۔ محفوظ نوٹس اسی آلے پر رہیں گے۔"
   }
 }
