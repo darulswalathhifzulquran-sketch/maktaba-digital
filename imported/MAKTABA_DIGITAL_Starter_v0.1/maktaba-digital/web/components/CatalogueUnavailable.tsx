@@ -1,3 +1,4 @@
 import Link from 'next/link';
 import {T} from './Interface';
-export default function CatalogueUnavailable(){return <section className="shell page"><h1><T text="Catalogue"/></h1><p role="alert"><T text="The catalogue is temporarily unavailable. Please try again."/></p><Link href="/library"><T text="← Back to Library"/></Link></section>;}
+import CatalogueRecovery from './CatalogueRecovery';
+export default function CatalogueUnavailable(){return <section className="shell page"><h1><T text="Catalogue"/></h1><CatalogueRecovery/><p><Link href="/library"><T text="← Back to Library"/></Link></p></section>;}
