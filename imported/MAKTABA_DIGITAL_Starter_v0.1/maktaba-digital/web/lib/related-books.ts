@@ -1,3 +1,12 @@
-import type {Book,Paginated} from './api';
+import type {Book, Paginated} from './api';
 import {editorialJson} from './home-editorial';
-export async function relatedBooks(book:Book):Promise<Book[]>{const subjects=book.categories.map(c=>c.slug).join(',');if(!subjects)return [];const data=await editorialJson<Paginated<Book>>('/books/?collection=all&category='+encodeURIComponent(subjects));const ids=new Set(book.categories.map(c=>c.id));const family=(b:Book)=>b.title_ar.replace(/\s*[—–-]\s*الجزء\s+.+$/,'').trim();const score=(b:Book)=>(b.author.id===book.author.id?5:0)+b.categories.reduce((sum,c)=>sum+(ids.has(c.id)?(c.parent?3:1):0),0);return data.results.filter(b=>b.id!==book.id&&!(b.author.id===book.author.id&&family(b)===family(book))).sort((a,b)=>score(b)-score(a)||a.id-b.id).slice(0,4);}
+
+import {hasKnownAuthor, selectRelatedBooks} from './related-selection';
+
+export async function relatedBooks(book: Book): Promise<Book[]> {
+  const queries = hasKnownAuthor(book) ? ['/books/?collection=all&author=' + book.author.id] : [];
+  const subjects = book.categories.map(c => c.slug).join(',');
+  if (subjects) queries.push('/books/?collection=all&category=' + encodeURIComponent(subjects));
+  const results = await Promise.allSettled(queries.map(query => editorialJson<Paginated<Book>>(query)));
+  return selectRelatedBooks(book, results.flatMap(result => result.status === 'fulfilled' ? result.value.results : []));
+}
