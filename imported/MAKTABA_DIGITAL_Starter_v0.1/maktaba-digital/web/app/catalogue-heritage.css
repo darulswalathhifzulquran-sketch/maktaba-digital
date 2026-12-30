@@ -76,3 +76,9 @@ html[lang=en] body .format-option small{font-size:13px;line-height:1.6}
 html body .my-library-page .card>a :is(h3,p.arabic){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html body .my-library-page .card>a>p.arabic{font-size:18px;line-height:1.7}
 html body .desk-card h3{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+
+/* Editorial pages use readable body weights, with emphasis reserved for headings and controls. */
+html[lang=en] body .heritage-home{font-weight:400}
+html[lang=en] body .heritage-home :is(p,small){font-weight:400}
+
+.related-kithabs{border-top:1px solid var(--mh-border);padding-top:26px;margin-top:36px}

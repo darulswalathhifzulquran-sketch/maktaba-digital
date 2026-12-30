@@ -2284,5 +2284,185 @@
     "es": "Abriendo el catálogo…",
     "fr": "Ouverture du catalogue…",
     "ur": "فہرست کھولی جا رہی ہے…"
+  },
+  "CURATED PATHWAYS": {
+    "ar": "مسارات مختارة",
+    "es": "ITINERARIOS SELECCIONADOS",
+    "fr": "PARCOURS CHOISIS",
+    "ur": "منتخب علمی راستے"
+  },
+  "Featured collections": {
+    "ar": "مجموعات مختارة",
+    "es": "Colecciones destacadas",
+    "fr": "Collections à découvrir",
+    "ur": "منتخب مجموعے"
+  },
+  "View all collections": {
+    "ar": "عرض جميع المجموعات",
+    "es": "Ver todas las colecciones",
+    "fr": "Toutes les collections",
+    "ur": "تمام مجموعے دیکھیے"
+  },
+  "The Shafi’i heritage": {
+    "ar": "التراث الشافعي",
+    "es": "El legado shafií",
+    "fr": "Le patrimoine chaféite",
+    "ur": "شافعی علمی ورثہ"
+  },
+  "Classical Qur’anic studies": {
+    "ar": "الدراسات القرآنية التراثية",
+    "es": "Estudios coránicos clásicos",
+    "fr": "Études coraniques classiques",
+    "ur": "کلاسیکی علوم قرآن"
+  },
+  "Hadith and its sciences": {
+    "ar": "الحديث وعلومه",
+    "es": "El hadiz y sus ciencias",
+    "fr": "Le hadith et ses sciences",
+    "ur": "حدیث اور اس کے علوم"
+  },
+  "The Arabic language": {
+    "ar": "اللغة العربية",
+    "es": "La lengua árabe",
+    "fr": "La langue arabe",
+    "ur": "عربی زبان"
+  },
+  "Foundations of jurisprudence": {
+    "ar": "أصول الفقه",
+    "es": "Fundamentos de jurisprudencia",
+    "fr": "Fondements du droit",
+    "ur": "اصول فقہ"
+  },
+  "Faith and theology": {
+    "ar": "العقيدة وعلم الكلام",
+    "es": "Creencia y teología",
+    "fr": "Croyance et théologie",
+    "ur": "عقیدہ اور علم کلام"
+  },
+  "Spirituality and ethics": {
+    "ar": "التزكية والأخلاق",
+    "es": "Espiritualidad y ética",
+    "fr": "Spiritualité et éthique",
+    "ur": "تزکیہ اور اخلاق"
+  },
+  "Islamic astronomy": {
+    "ar": "الفلك في التراث الإسلامي",
+    "es": "Astronomía islámica",
+    "fr": "Astronomie islamique",
+    "ur": "اسلامی فلکیات"
+  },
+  "kithabs": {
+    "ar": "كتب",
+    "es": "libros",
+    "fr": "livres",
+    "ur": "کتابیں"
+  },
+  "FROM THE READING DESK": {
+    "ar": "من مكتب المطالعة",
+    "es": "DESDE LA MESA DE LECTURA",
+    "fr": "DEPUIS LA TABLE DE LECTURE",
+    "ur": "میز مطالعہ سے"
+  },
+  "Kithab of the day": {
+    "ar": "كتاب اليوم",
+    "es": "Libro del día",
+    "fr": "Livre du jour",
+    "ur": "آج کی کتاب"
+  },
+  "Browse the library": {
+    "ar": "تصفح المكتبة",
+    "es": "Explorar la biblioteca",
+    "fr": "Parcourir la bibliothèque",
+    "ur": "کتب خانہ دیکھیے"
+  },
+  "Available PDF volumes": {
+    "ar": "الأجزاء المصورة المتاحة",
+    "es": "Volúmenes PDF disponibles",
+    "fr": "Volumes PDF disponibles",
+    "ur": "دستیاب پی ڈی ایف جلدیں"
+  },
+  "Read Kithab": {
+    "ar": "قراءة الكتاب",
+    "es": "Leer el libro",
+    "fr": "Lire le livre",
+    "ur": "کتاب پڑھیں"
+  },
+  "View book details": {
+    "ar": "تفاصيل الكتاب",
+    "es": "Detalles del libro",
+    "fr": "Détails du livre",
+    "ur": "کتاب کی تفصیلات"
+  },
+  "PEOPLE, PLACES & PERIODS": {
+    "ar": "العلماء والأماكن والعصور",
+    "es": "PERSONAS, LUGARES Y ÉPOCAS",
+    "fr": "SAVANTS, LIEUX ET ÉPOQUES",
+    "ur": "علما، مقامات اور ادوار"
+  },
+  "Scholar spotlight": {
+    "ar": "عالم من المكتبة",
+    "es": "Un erudito destacado",
+    "fr": "Un savant à découvrir",
+    "ur": "تعارف عالم"
+  },
+  "Explore all authors": {
+    "ar": "تصفح جميع المؤلفين",
+    "es": "Explorar todos los autores",
+    "fr": "Tous les auteurs",
+    "ur": "تمام مصنفین دیکھیے"
+  },
+  "Profile and available works": {
+    "ar": "الترجمة والكتب المتاحة",
+    "es": "Perfil y obras disponibles",
+    "fr": "Biographie et œuvres disponibles",
+    "ur": "تعارف اور دستیاب تصانیف"
+  },
+  "Across centuries and regions": {
+    "ar": "عبر القرون والمناطق",
+    "es": "A través de siglos y regiones",
+    "fr": "À travers les siècles et les régions",
+    "ur": "صدیوں اور خطوں کا سفر"
+  },
+  "Follow the places and recorded dates of scholars in the catalogue.": {
+    "ar": "استكشف الأماكن والتواريخ المسجلة لعلماء الفهرس.",
+    "es": "Explora los lugares y las fechas registradas de los eruditos del catálogo.",
+    "fr": "Explorez les lieux et les dates enregistrés des savants du catalogue.",
+    "ur": "فہرست میں موجود علما کے مقامات اور درج شدہ تاریخیں دیکھیے۔"
+  },
+  "Hijri centuries": {
+    "ar": "القرون الهجرية",
+    "es": "Siglos de la hégira",
+    "fr": "Siècles de l’hégire",
+    "ur": "ہجری صدیاں"
+  },
+  "All regions": {
+    "ar": "جميع المناطق",
+    "es": "Todas las regiones",
+    "fr": "Toutes les régions",
+    "ur": "تمام خطے"
+  },
+  "Historical periods": {
+    "ar": "العصور التاريخية",
+    "es": "Periodos históricos",
+    "fr": "Périodes historiques",
+    "ur": "تاریخی ادوار"
+  },
+  "Curated pathways through the available catalogue.": {
+    "ar": "مسارات مختارة في كتب الفهرس المتاحة.",
+    "es": "Itinerarios seleccionados por las obras disponibles.",
+    "fr": "Des parcours choisis parmi les ouvrages disponibles.",
+    "ur": "دستیاب کتابوں میں منتخب علمی راستے۔"
+  },
+  "Related kithabs": {
+    "ar": "كتب ذات صلة",
+    "es": "Libros relacionados",
+    "fr": "Livres associés",
+    "ur": "متعلقہ کتابیں"
+  },
+  "Selected from the same author or documented subjects.": {
+    "ar": "اختيرت بحسب المؤلف أو الموضوعات المسجلة.",
+    "es": "Seleccionados por autor o materias registradas.",
+    "fr": "Sélectionnés selon l’auteur ou les sujets enregistrés.",
+    "ur": "مصنف یا درج شدہ موضوعات کی بنیاد پر انتخاب۔"
   }
 }

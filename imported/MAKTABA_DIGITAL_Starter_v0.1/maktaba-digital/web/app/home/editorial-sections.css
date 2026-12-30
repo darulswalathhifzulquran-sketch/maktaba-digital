@@ -1,0 +1,51 @@
+/* Heritage editorial additions: only sections backed by available catalogue records render. */
+.heritage-home :is(.featured-collections,.daily-kithab,.scholar-discovery){padding-block:44px;border-bottom:1px solid var(--mh-border)}
+.heritage-home .editorial-kicker{font:500 11px/1.5 var(--home-ui);letter-spacing:.12em;text-transform:uppercase;color:var(--mh-link);margin:0 0 8px}
+.heritage-home .editorial-all,.heritage-home .editorial-text-link{font:500 13px/1.7 var(--home-ui);color:var(--mh-link);min-height:44px;display:inline-flex;align-items:center}
+.editorial-collection-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}
+.editorial-collection{display:grid;grid-template-columns:32px 1fr auto;align-items:center;gap:18px;padding:22px 0;border-top:1px solid var(--mh-border);min-width:0}
+.collection-index{font:400 16px var(--home-display);color:var(--mh-link)}
+.heritage-home .editorial-collection h3{font:500 clamp(24px,2.1vw,29px)/1.2 var(--home-display);letter-spacing:-.015em;margin:0;color:var(--mh-text)}
+.editorial-collection p{font:400 19px/1.7 var(--home-arabic);text-align:start;margin:5px 0 0;color:var(--mh-muted)}
+.collection-count{font:500 12px/1.5 var(--home-ui);color:var(--mh-muted);white-space:nowrap}
+.editorial-collection:hover h3{color:var(--mh-link)}
+.daily-grid{display:grid;grid-template-columns:210px minmax(0,1fr);gap:44px;align-items:center;padding:26px 0 10px}
+.daily-cover{width:100%;height:300px;display:flex;justify-content:center;align-items:center;padding:24px;background:var(--mh-deep);color:var(--mh-ivory);font:400 30px/1.7 var(--home-arabic);text-align:center;border:1px solid var(--mh-border)}
+html body .daily-cover.has-kithab-cover{height:300px;padding:0;background:transparent!important;border:0}
+html body .daily-cover.has-kithab-cover img{height:100%;width:100%;object-fit:contain;object-position:center}
+.daily-copy{min-width:0}
+.heritage-home .daily-copy h3{font:700 clamp(29px,3vw,39px)/1.55 var(--home-arabic);margin:7px 0 0;text-align:start;color:var(--mh-text)}
+.daily-author{font:400 22px/1.7 var(--home-arabic);text-align:start;color:var(--mh-muted);margin:0 0 12px}
+.daily-subjects{display:flex;flex-wrap:wrap;gap:10px;color:var(--mh-link);font:400 18px/1.6 var(--home-arabic)}
+.editorial-synopsis{font:400 16px/1.8 var(--home-ui);max-width:760px;margin:12px 0;color:var(--mh-text)}
+.editorial-synopsis[lang=ar]{font:400 23px/1.85 var(--home-naskh)}
+.editorial-synopsis[lang=ur]{font:400 19px/2.3 HomeNastaliq,serif}
+.daily-volume-count{font:500 12px/1.7 var(--home-ui);color:var(--mh-muted)}
+.daily-actions{display:flex;align-items:center;flex-wrap:wrap;gap:16px 24px;margin-top:18px}
+.daily-actions .btn{font:500 14px/1.5 var(--home-ui);display:inline-flex;align-items:center;min-height:46px;padding:11px 22px}
+.scholar-discovery-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:48px}
+.spotlight-copy h3{font:700 31px/1.6 var(--home-arabic);text-align:start;margin:0;color:var(--mh-text)}
+.spotlight-dates{font:500 13px/1.7 var(--home-ui);color:var(--mh-link);margin:6px 0}
+.spotlight-bio{font:400 22px/1.9 var(--home-naskh);text-align:start;color:var(--mh-text);margin:12px 0}
+.spotlight-specialties{font:400 19px/1.7 var(--home-arabic);text-align:start;color:var(--mh-muted)}
+.spotlight-actions{display:flex;flex-wrap:wrap;gap:8px 24px}
+.discovery-panel{border-inline-start:1px solid var(--mh-border);padding-inline-start:32px}
+.heritage-home .discovery-panel h3{font:500 27px/1.2 var(--home-display);color:var(--mh-text);margin:4px 0 14px}
+.discovery-panel p{font:400 15px/1.8 var(--home-ui);color:var(--mh-muted);margin:0 0 18px}
+.discovery-panel h4{font:600 13px/1.6 var(--home-ui);margin:18px 0 8px;color:var(--mh-text)}
+.discovery-links{display:flex;flex-wrap:wrap;gap:6px 18px}
+.discovery-links a{min-height:44px;display:inline-flex;align-items:center;border-bottom:1px solid var(--mh-border);font:500 13px/1.6 var(--home-ui);color:var(--mh-text)}
+.discovery-links a:hover{border-color:var(--mh-link);color:var(--mh-link)}
+.discovery-all{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:24px}
+.discovery-all a{font:500 13px/1.6 var(--home-ui);min-height:44px;display:inline-flex;align-items:center;color:var(--mh-link)}
+.heritage-home .strip-author{font:400 18px/1.6 var(--home-arabic);text-align:start;margin:0;color:var(--mh-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.collections-page{padding-block:35px 65px}
+.collections-page>.page-intro{padding-bottom:0;margin-bottom:0}
+.collections-page .featured-collections{padding-top:12px}
+html[dir=rtl] .heritage-home :is(.editorial-collection h3,.discovery-panel h3){font-family:var(--home-arabic);letter-spacing:0}
+html[lang=ur] .heritage-home :is(.editorial-collection h3,.discovery-panel h3){font-family:HomeNastaliq;line-height:2}
+@media(max-width:1000px){.editorial-collection{grid-template-columns:24px 1fr;gap:12px}.collection-count{grid-column:2}.daily-grid{gap:30px;grid-template-columns:190px minmax(0,1fr)}.scholar-discovery-grid{gap:28px}.discovery-panel{padding-inline-start:24px}}
+@media(max-width:700px){.heritage-home :is(.featured-collections,.daily-kithab,.scholar-discovery){padding-block:30px}.editorial-collection-grid{grid-template-columns:1fr}.editorial-collection{grid-template-columns:22px 1fr auto;gap:10px;padding-block:18px}.collection-count{grid-column:auto;font-size:11px}.heritage-home .editorial-collection h3{font-size:25px}.daily-grid{grid-template-columns:1fr;gap:22px;padding-top:10px}.daily-portrait{width:150px;margin-inline:auto}.daily-cover,html body .daily-cover.has-kithab-cover{height:220px}.heritage-home .daily-copy h3{font-size:30px}.daily-author{font-size:21px}.editorial-synopsis{font-size:15px}.daily-actions{gap:10px 20px}.scholar-discovery-grid{grid-template-columns:1fr;gap:24px}.discovery-panel{border-inline-start:0;border-top:1px solid var(--mh-border);padding:24px 0 0}.spotlight-bio{font-size:21px}.heritage-home .editorial-all{font-size:12px}.collections-page{padding-block:20px 40px}}
+@media(max-width:380px){.editorial-collection{grid-template-columns:18px 1fr}.collection-count{grid-column:2}.heritage-home .editorial-collection h3{font-size:24px}}
+
+.spotlight-bio{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}

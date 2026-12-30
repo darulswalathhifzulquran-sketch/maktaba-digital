@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import {T} from './Interface';
 const columns=[
- {title:'Explore',items:[['/home#subjects','Subjects'],['/library?collection=all','Library'],['/authors','Authors'],['/regions','Regions'],['/years','Years'],['/empires','Empires'],['/search','Advanced search']]},
+ {title:'Explore',items:[['/collections','Featured collections'],['/home#subjects','Subjects'],['/library?collection=all','Library'],['/authors','Authors'],['/regions','Regions'],['/years','Years'],['/empires','Empires'],['/search','Advanced search']]},
  {title:'Your reading',items:[['/reading-rooms','Reading rooms'],['/my-library','My library'],['/help#reading','Reader guide'],['/help#backups','My library and backups']]},
  {title:'Information',items:[['/help#about','About the library'],['/help#sources','Sources and corrections'],['/enquiries','Enquiries & corrections'],['/help#privacy','Privacy & local storage']]}
 ];
