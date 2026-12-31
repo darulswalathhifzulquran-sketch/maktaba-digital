@@ -137,3 +137,13 @@ body:has(.heritage-home) .top :is(select,button),body:has(.heritage-home) .site-
 html[lang=ml] .heritage-home{font-family:HomeMalayalam,sans-serif}
 
 @media(max-width:1024px){.subject-home.heritage-home{--home-scene:url('/branding/library-interior-1200.webp')}}
+/* Compact centred library identity, keeping the original photograph and search. */
+html body .subject-home.heritage-home.centered-home>.home-hero{background-image:linear-gradient(90deg,#000c2666,#000c26b8 35%,#000c26b8 65%,#000c2666),var(--home-scene,url('/branding/library-interior.webp'));background-position:center 52%}
+html body .heritage-home.centered-home .home-hero-inner{justify-content:center;min-height:460px;padding-block:58px 54px}
+html body .heritage-home.centered-home .home-hero-copy{width:min(700px,100%);max-width:100%;text-align:center}
+.heritage-home.centered-home .home-hero-label{font:700 11px/1.6 Inter,system-ui,sans-serif;letter-spacing:.24em;color:var(--mh-ivory);margin:0 0 14px}
+html body .heritage-home.centered-home .home-hero-copy h1{font:400 clamp(36px,4.5vw,64px)/1.6 HomeAmiri,Amiri,serif!important;letter-spacing:0;margin:0 0 24px!important;color:var(--mh-ivory)!important}
+.heritage-home.centered-home .smart-library-search{width:min(620px,100%);margin-inline:auto;text-align:start}
+.heritage-home.centered-home .home-search-choices{justify-content:center}
+.heritage-home.centered-home .smart-search-note{text-align:center;font-size:11px!important}
+@media(max-width:600px){html body .heritage-home.centered-home .home-hero-inner{min-height:0;padding-block:38px 46px}html body .heritage-home.centered-home .home-hero-copy h1{font-size:34px!important;line-height:1.7!important;margin-bottom:18px!important}.heritage-home.centered-home .home-hero-label{font-size:10px;letter-spacing:.19em;margin-bottom:10px}.heritage-home.centered-home .home-photo-credit{font-size:7px}}
