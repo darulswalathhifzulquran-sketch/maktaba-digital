@@ -13,6 +13,7 @@ import './reading-experience.css';
 import './midnight-heritage.css';
 import './catalogue-heritage.css';
 import './responsive-refinements.css';
+import './catalogue-boxes.css';
 import { API } from '@/lib/api';
 
 export const viewport: Viewport = {width:'device-width',initialScale:1,viewportFit:'cover',themeColor:[{media:'(prefers-color-scheme: light)',color:'#FFFEFF'},{media:'(prefers-color-scheme: dark)',color:'#000C26'}]};

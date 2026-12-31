@@ -1,0 +1,42 @@
+/* Bounded category tiles and book captions, shared across discovery routes. */
+:root{--catalogue-gold:#C9A454;--catalogue-gold-text:#89592F}
+html[data-theme=dark]{--catalogue-gold-text:#E1BD73}
+html body #main-content .fann-browser .fann-grid{gap:14px;grid-template-columns:repeat(3,minmax(0,1fr))}
+html body #main-content .fann-browser .fann-card{min-height:104px;padding:17px 22px;padding-inline-end:44px;gap:6px;border:1px solid var(--mh-border);border-radius:8px;background:var(--mh-card)!important;box-shadow:none!important;transform:none!important;color:var(--mh-text);transition:border-color .18s ease,box-shadow .18s ease,color .18s ease}
+html body #main-content .fann-browser .fann-name{font:700 24px/1.6 Amiri,serif;color:inherit;text-align:start}
+html body #main-content .fann-browser .fann-meta{font-size:13px;line-height:1.65;color:var(--mh-muted)}
+html body #main-content .fann-browser .fann-arrow{inset-inline-end:19px;top:27px;color:var(--mh-muted)}
+html body #main-content .fann-browser .fann-card:focus-visible,html body #main-content .fann-browser .fann-card:active{border-color:var(--catalogue-gold)!important;color:var(--catalogue-gold-text);box-shadow:inset 0 -2px 0 var(--catalogue-gold)!important;outline:2px solid var(--catalogue-gold);outline-offset:3px}
+html body #main-content .subject-more{justify-content:flex-start}
+html body #main-content .subject-more button{padding:6px 0;border:0;background:transparent!important;color:var(--mh-link)!important;box-shadow:none;font-size:13px;min-height:44px}
+/* Full names stay in the DOM and title attributes; long captions use one line. */
+html body #main-content :is(.catalogue-book-caption h3,.heritage-home .home-recent .bookcard h3,.heritage-home .reading-strip-item h3){font:700 22px/1.65 Amiri,serif!important;margin:10px 0 2px!important;min-height:0!important;min-width:0;max-width:100%;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis;overflow-wrap:normal!important;color:var(--mh-text)!important;text-align:start}
+html body #main-content :is(.catalogue-book-caption p,.heritage-home .home-recent .bookcard p,.heritage-home .reading-strip-item .strip-author){font:400 16px/1.65 Amiri,serif!important;margin:0 0 8px!important;min-height:0!important;min-width:0;max-width:100%;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;color:var(--mh-muted)!important;text-align:start}
+html body #main-content .catalogue-book{border-radius:7px;border:1px solid var(--mh-border);background:var(--mh-card);box-shadow:none;transform:none}
+html body #main-content .catalogue-book-caption{padding:0 10px 12px}
+html body #main-content .catalogue-book-caption>span{font-size:11px}
+html body #main-content .heritage-home .home-recent .bookcard{padding:10px 10px 42px!important;border:1px solid var(--mh-border);border-radius:7px;background:var(--mh-card)!important;box-shadow:none;transform:none}
+html body #main-content .heritage-home .home-recent .bookcard>a{min-width:0}
+html body #main-content .heritage-home .home-recent .bookcard .dismiss-kithab{inset-inline-end:10px;bottom:0}
+html body #main-content .heritage-home .home-recent .bookcard .tag{font-size:11px}
+html body #main-content .heritage-home .reading-strip-link{padding:9px;border:1px solid var(--mh-border);border-radius:7px;background:var(--mh-card);min-width:0;box-shadow:none}
+html body #main-content .heritage-home .reading-strip-item .strip-cover{height:226px;max-width:100%}
+html body #main-content .heritage-home .reading-strip-item h3{font-size:21px!important}
+html body #main-content .heritage-home .reading-strip-item .reading-strip-position{font-size:11px;white-space:normal}
+html body #main-content .heritage-home .strip-dismiss{top:13px;inset-inline-end:13px}
+html body #main-content .catalogue-book:focus-visible,html body #main-content .heritage-home .reading-strip-link:focus-visible,html body #main-content .heritage-home .home-recent .bookcard:focus-within{border-color:var(--catalogue-gold)!important;outline:2px solid var(--catalogue-gold);outline-offset:3px}
+@media(hover:hover){
+ html body #main-content .fann-browser .fann-card:hover{border-color:var(--catalogue-gold)!important;color:var(--catalogue-gold-text);box-shadow:inset 0 -2px 0 var(--catalogue-gold)!important}
+ html body #main-content .fann-browser .fann-card:hover .fann-arrow{color:var(--catalogue-gold-text)}
+ html body #main-content .catalogue-book:hover,html body #main-content .heritage-home .home-recent .bookcard:hover,html body #main-content .heritage-home .reading-strip-link:hover{border-color:var(--catalogue-gold)!important;box-shadow:inset 0 -2px 0 var(--catalogue-gold)}
+ html body #main-content .catalogue-book:hover .catalogue-book-caption h3,html body #main-content .heritage-home .home-recent .bookcard:hover h3,html body #main-content .heritage-home .reading-strip-link:hover h3{color:var(--catalogue-gold-text)!important}
+}
+@media(max-width:900px){html body #main-content .fann-browser .fann-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){html body #main-content .fann-browser .fann-grid{grid-template-columns:minmax(0,1fr);gap:12px}html body #main-content .fann-browser .fann-card{min-height:96px;padding:15px 18px;padding-inline-end:40px}html body #main-content :is(.catalogue-book-caption h3,.heritage-home .home-recent .bookcard h3){font-size:20px!important}html body #main-content .heritage-home .reading-strip-item .strip-cover{height:200px}}
+@media(prefers-reduced-motion:reduce){html body #main-content :is(.fann-card,.catalogue-book,.reading-strip-link){transition:none}}
+/* Curated subject links use the same contained discovery language. */
+html body #main-content .editorial-collection-grid{gap:14px}
+html body #main-content .editorial-collection{padding:18px;border:1px solid var(--mh-border);border-radius:8px;background:var(--mh-card);min-width:0}
+html body #main-content .editorial-collection h3{font:700 16px/1.5 Inter,Amiri,system-ui,sans-serif;letter-spacing:0}
+html body #main-content .editorial-collection:focus-visible{border-color:var(--catalogue-gold);outline:2px solid var(--catalogue-gold);outline-offset:3px}
+@media(hover:hover){html body #main-content .editorial-collection:hover{border-color:var(--catalogue-gold);box-shadow:inset 0 -2px 0 var(--catalogue-gold)}html body #main-content .editorial-collection:hover h3{color:var(--catalogue-gold-text)}}

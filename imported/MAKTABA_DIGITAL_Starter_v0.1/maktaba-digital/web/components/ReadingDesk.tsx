@@ -18,7 +18,7 @@ export default function ReadingDesk({shelf=false,bare=false,hideWhenEmpty=false,
  const bareCover=(e:ReadingEntry)=>{const book=coverBooks.find(b=>b.title_ar===e.title);const progress=Math.max(0,Math.min(100,e.total?e.page/e.total*100:0));return <article className="reading-strip-item" key={e.volume}>
   <Link className="reading-strip-link" href={`/reader?volume=${e.volume}&title=${encodeURIComponent(e.title)}&page=${e.page}`}>
    <KithabCover book={book||{slug:'',title_ar:e.title}} className="strip-cover"><div className="home-cover-fallback"><span lang="ar" dir="rtl">{e.title}</span></div></KithabCover>
-   <h3 lang="ar" dir="rtl" title={e.title}>{e.title}</h3>{book&&<p className="strip-author" lang="ar" dir="rtl">{book.author.name_ar}</p>}
+   <h3 lang="ar" dir="rtl" title={e.title}>{e.title}</h3>{book&&<p className="strip-author" lang="ar" dir="rtl" title={book.author.name_ar}>{book.author.name_ar}</p>}
    <p className="reading-strip-position"><T text="Page"/> {e.page}{e.total>0&&<> <T text="of"/> {e.total}</>}</p>
    {e.total>0&&<div className="desk-progress" role="progressbar" aria-label={e.title} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress)}><span style={{width:`${progress}%`}}/></div>}
    <span className="home-reading-action"><T text="Continue reading →"/></span>
